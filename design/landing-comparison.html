@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение лендингов</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--
+  Сравнение действующей главной komplid.ru с альтернативным лендингом,
+  собранным по скиллу landing-page-design. Снимки — design/comparison/,
+  сняты Playwright 30.10.2026: главная — из `next dev` (код ветки на тот день),
+  эталон и альтернатива — статикой из design/.
+-->
+<style>
+:root{--bg:#FAFAF9;--panel:#FFFFFF;--inset:#F2F1EE;--line:#E4E3DF;--t1:#151514;--t2:#3B3B39;--t3:#6A6965;--acc:oklch(0.72 0.16 62);--accT:#B8650C;--good:#2F7D4F;--bad:#B42318}
+@media (prefers-color-scheme:dark){:root{--bg:#181818;--panel:#1F1F1F;--inset:#272727;--line:#313131;--t1:#F5F5F4;--t2:#D6D6D3;--t3:#A3A3A0;--accT:oklch(0.78 0.15 66);--good:#5FBF85;--bad:#F97066}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t1);font:16px/1.6 'Onest',system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:48px 32px 96px}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.02em;margin:12px 0 16px;font-weight:600}
+h2{font-size:26px;line-height:1.2;margin:64px 0 16px;font-weight:600}
+h3{font-size:18px;margin:24px 0 8px;font-weight:600}
+p{margin:0 0 12px;color:var(--t2);max-width:820px}
+.eyebrow{font:500 12px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accT)}
+code{font:13px 'JetBrains Mono',monospace;background:var(--inset);padding:2px 6px;border-radius:4px}
+a{color:var(--accT)}
+.verdict{margin-top:24px;padding:24px;border:1px solid var(--acc);border-radius:12px;background:var(--panel)}
+.verdict p{margin:0 0 8px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+figure img{display:block;width:100%;height:auto}
+figure.tall{max-height:720px;overflow:auto}
+figcaption{padding:10px 14px;font-size:13px;color:var(--t3);border-top:1px solid var(--line)}
+figcaption b{color:var(--t1);font-weight:600}
+.mobiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:var(--inset);font-weight:600}
+td:first-child{font-weight:500;width:20%}
+tr:last-child td{border-bottom:none}
+.num{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.win{color:var(--good);font-weight:600}
+.lose{color:var(--bad)}
+ul{margin:8px 0 0;padding-left:20px;color:var(--t2)}
+li{margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.box{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:20px 24px}
+.box h3{margin-top:0}
+.scroll{overflow-x:auto}
+@media (max-width:900px){.trio,.duo,.cols{grid-template-columns:1fr}.mobiles{grid-template-columns:1fr 1fr}h1{font-size:30px}.wrap{padding:32px 16px 64px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="eyebrow">Сравнение · 30.10.2026</div>
+<h1>Действующая главная против лендинга по скиллу <span style="white-space:nowrap">landing-page-design</span></h1>
+<p>Сравниваются три вещи: <b>действующая главная</b> (то, что собирается из кода сейчас, снято из <code>next dev</code>), <b>эталон</b> <code>design/landing-reference.html</code> (по CLAUDE.md §2 источник правды для дизайна; файл десктопный, мобильная вёрстка есть только в коде) и <b>альтернатива</b> <code>design/landing-alt.html</code>, собранная по скиллу <a href="https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design">elayadesign/landing-page-design</a>.</p>
+<p>Условия: визуальная система скилла взята целиком (шрифт Geist, шкала размеров Tailwind, отступы 2…96 px, плоские фоны, иконки Phosphor). От бренда оставлены амбра знака и сам знак. Правило скилла о выдуманных отзывах и цифрах <b>не применялось</b>, потому что его запрещает CLAUDE.md §21: все числа на странице проверяемые.</p>
+
+<div class="verdict">
+  <p class="eyebrow">Вывод</p>
+  <p><b>Целиком главную не заменять. Перенести пять удачных решений альтернативы в действующую главную.</b> Альтернатива сильнее как посадочная: одно действие, понятный «до и после», честный блок доказательств, дисциплина размеров и отступов (8 размеров шрифта против 25). Но она проигрывает по объёму смысла: нет этапов объекта, 21 модуля, матрицы ролей и свежих статей блога. Без них теряется перелинковка (§7.5), и сайт перестаёт объяснять продукт целиком. Кроме того, полный переход ломает брендбук: Geologica в начертании «Комплид», lucide-react по CLAUDE.md §10.</p>
+  <p>Что переносить, по убыванию пользы: заголовок с ключевыми словами вместо образного; блок «Как сейчас / Как в „Комплид“»; блок «Что можно проверить сегодня» (323 / 26 / 22 / 12) рядом с «Пока в разработке»; одна кнопка в герое вместо двух равновесных; ссылка «Перейти к содержимому» и сведение размеров шрифта к шкале. Отдельно от лендинга: у сайта нет своей страницы 404.</p>
+</div>
+
+<h2>Первый экран, десктоп 1440 px</h2>
+<div class="trio">
+  <figure><img src="comparison/site-desktop-light-fold.jpg" alt="Действующая главная, первый экран" loading="lazy"><figcaption><b>Действующая главная.</b> Образный H1, две равновесные кнопки, десять пунктов, два снимка, счётчики.</figcaption></figure>
+  <figure><img src="comparison/reference-desktop-light-fold.jpg" alt="Эталон, первый экран" loading="lazy"><figcaption><b>Эталон.</b> То же, что в коде; в файле вместо счётчика мест стоит подстановка <code>{seatsLeft}</code>.</figcaption></figure>
+  <figure><img src="comparison/alt-desktop-light-fold.jpg" alt="Альтернатива, первый экран" loading="lazy"><figcaption><b>Альтернатива.</b> H1 про результат, одна кнопка, одна строка доказательства, снимок приложения ниже.</figcaption></figure>
+</div>
+
+<h2>Тёмная тема</h2>
+<div class="duo">
+  <figure><img src="comparison/site-desktop-dark-fold.jpg" alt="Действующая главная, тёмная тема" loading="lazy"><figcaption><b>Действующая главная.</b> Холодные OKLch-фоны, свечения и сетка на фоне.</figcaption></figure>
+  <figure><img src="comparison/alt-desktop-dark-fold.jpg" alt="Альтернатива, тёмная тема" loading="lazy"><figcaption><b>Альтернатива.</b> Фоны только из шести цветов скилла, заголовок залит градиентом от белого к серому.</figcaption></figure>
+</div>
+
+<h2>Мобильный, 390 px</h2>
+<div class="mobiles">
+  <figure><img src="comparison/site-mobile-light-fold.jpg" alt="Действующая главная на телефоне" loading="lazy"><figcaption><b>Главная.</b> Две полноширинные кнопки, список из десяти пунктов, снимков на первом экране нет.</figcaption></figure>
+  <figure><img src="comparison/reference-mobile-light-fold.jpg" alt="Эталон на телефоне" loading="lazy"><figcaption><b>Эталон.</b> Мобильной вёрстки нет (<code>min-width:1180px</code>), страница уезжает вбок. Так и задумано: это десктопный файл.</figcaption></figure>
+  <figure><img src="comparison/alt-mobile-light-fold.jpg" alt="Альтернатива на телефоне" loading="lazy"><figcaption><b>Альтернатива.</b> Плавающая шапка, одна кнопка, снимок сразу под ней.</figcaption></figure>
+  <figure><img src="comparison/alt-mobile-menu.jpg" alt="Мобильное меню альтернативы" loading="lazy"><figcaption><b>Меню альтернативы.</b> Панель на всю высоту, пункты въезжают по очереди, бургер превращается в крестик.</figcaption></figure>
+</div>
+
+<h2>Детали, которых у действующей главной нет</h2>
+<div class="duo">
+  <figure><img src="comparison/alt-tagline-reveal.jpg" alt="Слоган проявляется по словам" loading="lazy"><figcaption><b>Слоган по словам</b> (обязательный блок скилла B11): слова загораются по одному по мере прокрутки.</figcaption></figure>
+  <figure><img src="comparison/alt-form-done.jpg" alt="Форма после отправки" loading="lazy"><figcaption><b>Форма:</b> проверка почты и согласия рядом с полем, состояние «Отправляем заявку», спокойное подтверждение с адресом.</figcaption></figure>
+</div>
+
+<h2>Страница целиком</h2>
+<p>Полные снимки длинные, внутри рамки они прокручиваются.</p>
+<div class="mobiles">
+  <figure class="tall"><img src="comparison/site-desktop-light.jpg" alt="Действующая главная целиком, десктоп" loading="lazy"><figcaption><b>Главная</b>, десктоп</figcaption></figure>
+  <figure class="tall"><img src="comparison/alt-desktop-light.jpg" alt="Альтернатива целиком, десктоп" loading="lazy"><figcaption><b>Альтернатива</b>, десктоп</figcaption></figure>
+  <figure class="tall"><img src="comparison/site-mobile-light.jpg" alt="Действующая главная целиком, телефон" loading="lazy"><figcaption><b>Главная</b>, телефон</figcaption></figure>
+  <figure class="tall"><img src="comparison/alt-mobile-light.jpg" alt="Альтернатива целиком, телефон" loading="lazy"><figcaption><b>Альтернатива</b>, телефон</figcaption></figure>
+</div>
+
+<h2>Замеры</h2>
+<p>Сняты Playwright в светлой теме по вычисленным стилям видимых элементов. «Размеры шрифта» — число разных значений <code>font-size</code> у элементов с текстом; «отступы» — разных значений padding, margin и gap.</p>
+<div class="scroll">
+<table>
+  <tr><th>Показатель</th><th>Главная (код)</th><th>Эталон (файл)</th><th>Альтернатива</th></tr>
+  <tr><td>Высота страницы, десктоп / телефон</td><td class="num">7 618 / 15 614 px</td><td class="num">5 433 / —</td><td class="num">7 071 / 11 029 px</td></tr>
+  <tr><td>Узлов в DOM</td><td class="num">977</td><td class="num">714</td><td class="num win">497</td></tr>
+  <tr><td>Гарнитур</td><td class="num">3</td><td class="num">3</td><td class="num">2 (Geist + Geist Mono для цифр)</td></tr>
+  <tr><td>Разных размеров шрифта</td><td class="num lose">25 (от 9 до 46 px, шаг 0,5)</td><td class="num lose">26</td><td class="num win">8 (только шкала Tailwind)</td></tr>
+  <tr><td>Разных значений отступов</td><td class="num">36</td><td class="num">36</td><td class="num win">12 (только шкала скилла)</td></tr>
+  <tr><td>Разных радиусов</td><td class="num">12</td><td class="num">13</td><td class="num win">6</td></tr>
+  <tr><td>Кнопок с основным действием на первом экране</td><td class="num">2 + конкурирующая «Открыть базу СП»</td><td class="num">2 + та же</td><td class="num win">2 (шапка и герой, одно действие)</td></tr>
+  <tr><td>Горизонтальная прокрутка на 390 px</td><td class="num win">нет</td><td class="num lose">есть (так задумано)</td><td class="num win">нет</td></tr>
+  <tr><td>Разметка JSON-LD</td><td class="win">Organization, SoftwareApplication, FAQPage</td><td>нет</td><td>FAQPage (Organization даёт общий layout сайта)</td></tr>
+  <tr><td>Ссылка «Перейти к содержимому»</td><td class="lose">нет</td><td>нет</td><td class="win">есть</td></tr>
+  <tr><td>Кликабельные div вместо ссылок</td><td class="num">0</td><td class="num lose">31 (заглушки файла)</td><td class="num">0</td></tr>
+  <tr><td>Ошибки в консоли</td><td>только вебсокет горячей перезагрузки dev-сервера</td><td>нет</td><td>нет</td></tr>
+</table>
+</div>
+
+<h2>Содержание и подход</h2>
+<div class="scroll">
+<table>
+  <tr><th>Критерий</th><th>Действующая главная</th><th>Альтернатива</th></tr>
+  <tr><td>Главная мысль (H1)</td><td>«Вся стройка на одном столе.» Образно, но без ключевых слов: решение владельца от 22.08.2026, риск для SEO и AEO записан в памяти проекта.</td><td>«Акты собираются из журнала смены, а не из четырёх папок». Результат плюс боль, в заголовке есть «акты» и «журнал».</td></tr>
+  <tr><td>Аудитория</td><td>Две точки входа: переключатель «Я специалист / Мы компания» с разными тарифами.</td><td>Одна общая: все, кто ведёт документы стройки. Обе группы тарифов на одном экране.</td></tr>
+  <tr><td>Основное действие</td><td>Заявка в бету, но рядом равновесная кнопка «Открыть базу СП и ГОСТ».</td><td>Только заявка в бету. База СП — строкой доказательства, не кнопкой.</td></tr>
+  <tr><td>Объяснение продукта</td><td class="win">Глубокое: пять этапов объекта, 21 модуль в двух контурах, десять ролей и восемь сторон по ГрК, бегущая строка нормативов.</td><td>Короче: «как сейчас / как в „Комплид“», пять выгод, три шага. Модули и роли упомянуты одной фразой.</td></tr>
+  <tr><td>Доказательства</td><td>Счётчики про устройство контура (5 / 10 / 8 / 344/пр) и блок «Что пока в разработке».</td><td class="win">Блок «Отзывов пока нет. Есть то, что открыто уже сейчас»: 323 СП, 26 бланков, 22 калькулятора, 12 схем, каждая цифра ведёт на страницу. Рядом «Пока в разработке».</td></tr>
+  <tr><td>Снятие рисков</td><td>Скидка 20%, без карты, перенос объектов — в нижнем блоке.</td><td>То же, но уже под главной кнопкой на первом экране и списком в финале.</td></tr>
+  <tr><td>FAQ</td><td>8 вопросов, FaqSchema.</td><td>10 вопросов, добавлены «Когда откроется доступ?», «Что даёт бета?», «Нужно ли платить за заказчика?».</td></tr>
+  <tr><td>Перелинковка</td><td class="win">Блок последних статей, ссылки на посадочные ролей.</td><td class="lose">Нет статей блога. Ссылки на /normativ, /shablony, /kalkulyator и роли — только в доказательствах и подвале.</td></tr>
+  <tr><td>Визуальный характер</td><td class="win">Узнаваемый «строительный»: сетка чертежа, косая штриховка, бегущая строка, моноширинные метки. Совпадает с приложением.</td><td>Спокойный, «продуктовый»: много воздуха, плоские фоны. Аккуратно, но ближе к типовому SaaS, меньше связи с приложением.</td></tr>
+  <tr><td>Анимации</td><td>Пульсации, сканирующая полоса, бегущая строка.</td><td>Появление секций при прокрутке, слоган по словам, анимированный бургер; всё на transform и opacity, с учётом prefers-reduced-motion.</td></tr>
+  <tr><td>Цена переноса в код</td><td>—</td><td class="lose">Высокая, если брать целиком: шрифты конфликтуют с брендбуком (§2.5), иконки с §10, нужен пересмотр эталона по правилу «сначала эталон, потом код».</td></tr>
+</table>
+</div>
+
+<h2>Бриф по скиллу (обязательный вывод перед вёрсткой)</h2>
+<div class="cols">
+  <div class="box">
+    <h3>1. Структура и 7. Тип раскладки</h3>
+    <p>Тип <b>A</b>, классический герой с секциями: продукт понятен по снимку экрана, а снимки живого приложения уже есть.</p>
+    <ul>
+      <li>Герой → Как сейчас / Как в «Комплид» → Пять выгод → Слоган по словам → Три шага → Что можно проверить сегодня + В разработке → Цены → 10 вопросов → Финальная заявка.</li>
+    </ul>
+    <h3>2. Текст героя</h3>
+    <ul>
+      <li>H1: «Акты собираются из журнала смены, а не из четырёх папок»</li>
+      <li>Подзаголовок: прораб пишет смену без связи, ПТО получает АОСР пачкой по 344/пр, КС-2 считается из тех же объёмов.</li>
+      <li>Кнопка: «Занять место в бете». Под ней: скидка 20% первым 100, карта не нужна.</li>
+      <li>Доказательство: 323 свода правил открыты без регистрации.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>3. Выгоды · 4. Шаги</h3>
+    <ul>
+      <li>Журнал пишется на площадке · Акты собираются из записей · Сметы сверяются построчно · Подписи без поездок · Сдача без замка на данных</li>
+      <li>Завести объект и пригласить стороны → Вести смену с телефона → Собрать пакет к сдаче</li>
+    </ul>
+    <h3>5. FAQ · 6. SEO</h3>
+    <p>10 вопросов, разметка FAQPage собирается из видимого текста. Файл в <code>design/</code> закрыт <code>noindex</code>. Если вариант пойдёт на главную, индексировать: title «Комплид — исполнительная документация из журнала смены», description из подзаголовка.</p>
+  </div>
+</div>
+
+<h2>Что сознательно отклонено от скилла</h2>
+<ul>
+  <li><b>Выдуманные отзывы, имена и «правдоподобные» метрики (B8).</b> Запрещены CLAUDE.md §21 и ст. 5 ФЗ «О рекламе». Вместо них — проверяемые цифры со ссылками.</li>
+  <li><b>«Никаких дефисов».</b> Соблюдено в обычных словах; в названиях КС-2, ФЗ-152, ФСНБ-2022, Гранд-Смета дефис оставлен — без него это другие документы.</li>
+  <li><b>Своя 404, баннер cookie.</b> К одному файлу не относятся. Но проверка показала: <b>своей 404 у сайта нет</b> — на несуществующий адрес отдаётся стандартная страница Next без шапки и формы. Это пробел, на который указывает скилл (B10), и его стоит закрыть независимо от выбора лендинга. Баннер cookie — отдельное решение по 152-ФЗ.</li>
+  <li><b>Скелетон при загрузке.</b> На странице нечего подгружать; у кнопки формы есть состояние отправки.</li>
+</ul>
+
+<h2>Как открыть самому</h2>
+<p>Оба HTML открываются прямо из папки <code>design/</code> в браузере, живая главная — через <code>docker compose up</code> на <code>localhost:3200</code>. Снимки в <code>design/comparison/</code> — разовые: скрипт Playwright, которым они сняты, в репозиторий не добавлялся.</p>
+
+</div>
+</body>
+</html>
