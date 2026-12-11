@@ -3,6 +3,7 @@ import {
   BRAND_SUFFIX,
   DESCRIPTION_LIMIT,
   TITLE_LIMIT,
+  fitTitle,
   fullTitle,
   seoDescription,
   seoTitle,
@@ -61,5 +62,15 @@ describe('seoDescription', () => {
     for (const sample of samples) {
       expect(seoDescription(sample).length).toBeLessThanOrEqual(DESCRIPTION_LIMIT);
     }
+  });
+});
+
+describe('fitTitle', () => {
+  it('берёт первый вариант, который помещается', () => {
+    expect(fitTitle(['я'.repeat(70), 'Короткий', 'Ещё короче'])).toBe('Короткий');
+  });
+
+  it('если не помещается ни один — самый короткий', () => {
+    expect(fitTitle(['я'.repeat(80), 'я'.repeat(70)])).toBe('я'.repeat(70));
   });
 });

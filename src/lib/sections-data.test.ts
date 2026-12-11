@@ -224,8 +224,8 @@ describe('пункты сводов правил', () => {
   });
 
   it('номер пункта переводится в адрес однозначно', () => {
-    const clause = SP_CLAUSES.find((c) => c.clause === '6.13');
-    expect(clause && clauseUrlPart(clause)).toBe('p-6-13');
+    const clause = SP_CLAUSES.find((c) => c.clause === '14.5.8');
+    expect(clause && clauseUrlPart(clause)).toBe('p-14-5-8');
   });
 
   it('пункт находится по адресу, из которого собран', () => {
@@ -249,10 +249,5 @@ describe('пункты сводов правил', () => {
     }
   });
 
-  it('СП 70 помечен как отсутствующий в корпусе', () => {
-    // Документа в корпусе нет, поэтому ссылки на его страницу быть не должно —
-    // иначе хлебная крошка ведёт в 404.
-    expect(CLAUSE_DOCS['sp-70']?.slug).toBeNull();
-    expect(CLAUSE_DOCS['sp-48']?.slug).toBe('sp-48-13330-2019');
-  });
+  // Сверка номеров и цитат с корпусом — в normativ-clauses.test.ts
 });

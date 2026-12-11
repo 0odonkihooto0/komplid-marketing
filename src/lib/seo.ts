@@ -53,3 +53,15 @@ export function seoDescription(text: string, limit: number = DESCRIPTION_LIMIT):
   const body = (lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.:;—–-]+$/, '');
   return `${body}…`;
 }
+
+/**
+ * Первый из вариантов заголовка, который помещается в предел; если не помещается
+ * ни один — самый короткий. Варианты передаются от полного к краткому: так
+ * длинное название документа («Акт освидетельствования участков сетей…») теряет
+ * хвост вроде «: что это», а не обрезается поисковиком посередине.
+ */
+export function fitTitle(candidates: readonly string[]): string {
+  const clean = candidates.map((c) => c.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (clean.length === 0) return '';
+  return clean.find((c) => c.length <= TITLE_LIMIT) ?? clean.reduce((a, b) => (b.length < a.length ? b : a));
+}

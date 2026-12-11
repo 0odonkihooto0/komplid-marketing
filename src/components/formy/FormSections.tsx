@@ -134,8 +134,8 @@ export function FormReturns({ form }: { form: DocForm }) {
           <span className="eyebrow-ref">Возвраты</span>
           <h2>Из-за чего эту форму возвращают</h2>
           <p>
-            Порядок причин — по опыту составителей документации, а не по нашим замерам:
-            своей статистики возвратов у нас пока нет.
+            Частые причины по опыту составителей документации, а не наша статистика:
+            замеров возвратов у нас пока нет, поэтому и цифр здесь нет.
           </p>
         </div>
         <div style={{ display: 'grid', gap: 10 }}>
@@ -145,7 +145,7 @@ export function FormReturns({ form }: { form: DocForm }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 16,
+                gap: 14,
                 padding: '15px 20px',
                 background: 'var(--panel)',
                 border: '1px solid var(--line2)',
@@ -153,17 +153,9 @@ export function FormReturns({ form }: { form: DocForm }) {
               }}
             >
               <span
-                style={{
-                  flex: 'none',
-                  minWidth: 52,
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: 'var(--acc)',
-                }}
-              >
-                {r.share}
-              </span>
+                aria-hidden="true"
+                style={{ flex: 'none', width: 6, height: 6, borderRadius: '50%', background: 'var(--acc)' }}
+              />
               <span style={{ fontSize: 14, color: 'var(--t2)' }}>{r.text}</span>
             </div>
           ))}

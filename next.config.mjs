@@ -49,6 +49,21 @@ const nextConfig = {
       { source: '/isup/ks2', destination: '/isup', permanent: true },
       { source: '/isup/ks3', destination: '/isup', permanent: true },
       { source: '/isup/geo', destination: '/isup', permanent: true },
+      // До 11.12.2026 разборы пунктов СП висели на чужих номерах: «п. 6.13 СП 48»
+      // рассказывал о скрытых работах, а сам пункт 6.13 — о ППР в неполном объёме.
+      // Разборы перенесены на пункты, где эти требования действительно стоят
+      // (сверено с корпусом). Старые адреса были в sitemap и в ссылках сайта —
+      // ведут на разбор той же темы, а не в 404.
+      { source: '/normativ/sp-48-13330-2019/p-6-13', destination: '/normativ/sp-48-13330-2019/p-8-3-1', permanent: true },
+      { source: '/normativ/sp-48-13330-2019/p-6-14', destination: '/normativ/sp-48-13330-2019/p-9-26', permanent: true },
+      { source: '/normativ/sp-48-13330-2019/p-7-6', destination: '/normativ/sp-48-13330-2019/p-9-17', permanent: true },
+      { source: '/normativ/sp-45-13330-2017/p-6-4', destination: '/normativ/sp-45-13330-2017/p-11-13', permanent: true },
+      { source: '/normativ/sp-126-13330-2017/p-5-12', destination: '/normativ/sp-126-13330-2017/p-4-14', permanent: true },
+      // СП 70.13330.2012 в корпусе нет, а номера не подтвердились: 5.18 в нём —
+      // заголовок подраздела о приёмке конструкций, пункта 5.25 нет вовсе.
+      // Темы перенесены в СП 435.1325800.2018, который есть в корпусе.
+      { source: '/normativ/sp-70-13330-2012/p-5-18', destination: '/normativ/sp-435-1325800-2018/p-14-5-8', permanent: true },
+      { source: '/normativ/sp-70-13330-2012/p-5-25', destination: '/normativ/sp-435-1325800-2018/p-10-13', permanent: true },
     ];
   },
   async rewrites() {

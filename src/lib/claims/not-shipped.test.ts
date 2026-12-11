@@ -3,6 +3,8 @@ import { collectStrings, findUnshipped } from './not-shipped';
 import * as home from '../home-data';
 import * as audience from '../audience-data';
 import { ROLE_SOLUTIONS } from '../solutions-data';
+import { DOC_FORMS } from '../formy-data';
+import { GLOSSARY_TERMS } from '../glossariy-data';
 
 /**
  * Тексты продукта не обещают того, чего в приложении нет (CLAUDE.md §21).
@@ -55,5 +57,29 @@ describe('тексты сайта', () => {
 
   it('страницы ролей', () => {
     expectHonest('solutions-data', ROLE_SOLUTIONS);
+  });
+});
+
+/**
+ * «Примерные доли» без источника — то, на чём сайт уже обжёгся: в формах ИД
+ * и разборах пунктов СП до 11.12.2026 стояли «~40% возвратов» — оценка автора
+ * прототипа, показанная как статистика (CLAUDE.md §21).
+ */
+describe('примерные доли без источника', () => {
+  const APPROX_SHARE = /[~≈]\s?\d+\s?%|около \d+\s?%|примерно \d+\s?%/i;
+
+  it('нет в формах ИД, глоссарии, на главной и в тарифах', () => {
+    const texts = collectStrings([DOC_FORMS, GLOSSARY_TERMS, Object.values(audience)]);
+    for (const value of Object.values(home)) {
+      if (typeof value !== 'function') collectStrings(value, texts);
+    }
+    expect(texts.filter((text) => APPROX_SHARE.test(text))).toEqual([]);
+  });
+});
+
+describe('тексты форм и глоссария', () => {
+  it('не обещают непоставленных функций', () => {
+    expectHonest('formy-data', DOC_FORMS);
+    expectHonest('glossariy-data', GLOSSARY_TERMS);
   });
 });

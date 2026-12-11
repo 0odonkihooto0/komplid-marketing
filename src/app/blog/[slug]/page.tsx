@@ -103,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             <h1
-              className="mb-5 text-4xl font-semibold leading-tight"
+              className="mb-5 text-[clamp(26px,7vw,36px)] font-semibold leading-tight [overflow-wrap:anywhere] [hyphens:auto]"
               style={{ letterSpacing: '-0.025em', color: 'var(--ink)' }}
             >
               {post.title}
