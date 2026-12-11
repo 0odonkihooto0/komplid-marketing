@@ -5,25 +5,26 @@ import type { ChangeEvent } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { fmt, selectStyle } from './shared';
-import { computeKs2, type VatRate } from './logic';
+import { computeKs2, parseVatRate, DEFAULT_VAT_RATE, VAT_LABELS, VAT_RATES, type VatRate } from './logic';
 import { ResultRow } from './ResultRow';
 import { CopyLinkButton } from './CopyLinkButton';
 import { useCalcUrlState, readParam } from './useCalcUrlState';
 
 export function Ks2Calculator() {
   const [amountExVat, setAmountExVat] = useState<string>('');
-  const [vatRate, setVatRate] = useState<VatRate>(20);
+  const [vatRate, setVatRate] = useState<VatRate>(DEFAULT_VAT_RATE);
 
-  // Постоянная ссылка на расчёт: ?sum=…&vat=… (дефолтную ставку 20 не пишем)
+  // Постоянная ссылка на расчёт: ?sum=…&vat=… (ставку по умолчанию не пишем)
   useCalcUrlState({
     onLoad: sp => {
       setAmountExVat(readParam(sp, 'sum'));
       const vat = readParam(sp, 'vat');
-      if (vat === '20' || vat === '10' || vat === '0') setVatRate(Number(vat) as VatRate);
+      const rate = parseVatRate(vat);
+      if (rate !== null) setVatRate(rate);
     },
     params: {
       sum: amountExVat,
-      vat: vatRate === 20 ? '' : String(vatRate),
+      vat: vatRate === DEFAULT_VAT_RATE ? '' : String(vatRate),
     },
   });
 
@@ -32,8 +33,8 @@ export function Ks2Calculator() {
   const hasResult = amount > 0;
 
   function handleVatChange(e: ChangeEvent<HTMLSelectElement>) {
-    const v = Number(e.target.value);
-    if (v === 20 || v === 10 || v === 0) setVatRate(v as VatRate);
+    const rate = parseVatRate(e.target.value);
+    if (rate !== null) setVatRate(rate);
   }
 
   return (
@@ -71,9 +72,11 @@ export function Ks2Calculator() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <Label htmlFor="ks2-vat">Ставка НДС</Label>
             <select id="ks2-vat" style={selectStyle} value={vatRate} onChange={handleVatChange}>
-              <option value={20}>20% (ОСНО, стандартная для СМР)</option>
-              <option value={10}>10%</option>
-              <option value={0}>0% / без НДС (подрядчик на УСН)</option>
+              {VAT_RATES.map((rate) => (
+                <option key={rate} value={rate}>
+                  {VAT_LABELS[rate]}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -100,14 +103,15 @@ export function Ks2Calculator() {
             <>
               <ResultRow label="Всего по акту (без НДС)" value={`${fmt(amount)} ₽`} />
               <ResultRow
-                label={vatRate === 0 ? 'НДС не облагается' : `НДС ${vatRate}%`}
+                label={vatRate === 0 ? 'Без НДС' : `НДС ${vatRate}%`}
                 value={vatRate === 0 ? '—' : `${fmt(vatAmount)} ₽`}
               />
               <div style={{ borderTop: '2px solid var(--border)', paddingTop: 12, marginTop: 4 }} />
               <ResultRow label="Итого к оплате (с НДС)" value={`${fmt(totalInclVat)} ₽`} large />
               {vatRate === 0 && (
                 <p style={{ margin: 0, fontSize: 12, color: 'var(--ink-mute)' }}>
-                  Подрядчик применяет УСН. НДС не начисляется, в акте указывается «НДС не облагается».
+                  Подрядчик освобождён от НДС — например, на УСН с доходом за прошлый год до 20 млн ₽
+                  (порог 2026 года). НДС не начисляется, в акте указывается «Без НДС».
                 </p>
               )}
             </>

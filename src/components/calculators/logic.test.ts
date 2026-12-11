@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { parseISO, format } from 'date-fns';
 import {
+  parseVatRate,
+  DEFAULT_VAT_RATE,
   clampPercent,
   computeAvans,
   computeKs2,
@@ -104,5 +106,28 @@ describe('nthWorkingDay (РФ 2026)', () => {
 
   it('возвращает null, если рабочих дней меньше N', () => {
     expect(nthWorkingDay(d('2026-01-01'), d('2026-01-11'), 3)).toBeNull();
+  });
+});
+
+describe('ставки НДС', () => {
+  it('по умолчанию — основная ставка 2026 года, 22%', () => {
+    expect(DEFAULT_VAT_RATE).toBe(22);
+    expect(computeKs2(1_000_000, 22)).toEqual({ vatAmount: 220_000, totalInclVat: 1_220_000 });
+  });
+
+  it('старые ссылки с ?vat=20 открываются как раньше', () => {
+    expect(parseVatRate('20')).toBe(20);
+  });
+
+  it('пониженные ставки УСН и «без НДС» распознаются', () => {
+    expect(parseVatRate('5')).toBe(5);
+    expect(parseVatRate('7')).toBe(7);
+    expect(parseVatRate('0')).toBe(0);
+  });
+
+  it('чужое значение отвергается, пустое — тоже', () => {
+    expect(parseVatRate('18')).toBeNull();
+    expect(parseVatRate('')).toBeNull();
+    expect(parseVatRate('abc')).toBeNull();
   });
 });

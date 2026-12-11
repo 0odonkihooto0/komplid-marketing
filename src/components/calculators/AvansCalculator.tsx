@@ -5,7 +5,7 @@ import type { ChangeEvent } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { fmt, selectStyle } from './shared';
-import { computeAvans, type VatRate } from './logic';
+import { computeAvans, parseVatRate, DEFAULT_VAT_RATE, VAT_LABELS, VAT_RATES, type VatRate } from './logic';
 import { ResultRow } from './ResultRow';
 import { CopyLinkButton } from './CopyLinkButton';
 import { useCalcUrlState, readParam } from './useCalcUrlState';
@@ -13,7 +13,7 @@ import { useCalcUrlState, readParam } from './useCalcUrlState';
 export function AvansCalculator() {
   const [contractAmount, setContractAmount] = useState<string>('');
   const [advancePct, setAdvancePct] = useState<string>('20');
-  const [vatRate, setVatRate] = useState<VatRate>(20);
+  const [vatRate, setVatRate] = useState<VatRate>(DEFAULT_VAT_RATE);
 
   // Постоянная ссылка на расчёт: ?sum=…&pct=…&vat=… (дефолты в URL не пишем)
   useCalcUrlState({
@@ -22,12 +22,13 @@ export function AvansCalculator() {
       const pct = readParam(sp, 'pct');
       if (pct) setAdvancePct(pct);
       const vat = readParam(sp, 'vat');
-      if (vat === '20' || vat === '10' || vat === '0') setVatRate(Number(vat) as VatRate);
+      const rate = parseVatRate(vat);
+      if (rate !== null) setVatRate(rate);
     },
     params: {
       sum: contractAmount,
       pct: advancePct === '20' ? '' : advancePct,
-      vat: vatRate === 20 ? '' : String(vatRate),
+      vat: vatRate === DEFAULT_VAT_RATE ? '' : String(vatRate),
     },
   });
 
@@ -41,8 +42,8 @@ export function AvansCalculator() {
   const hasResult = amount > 0;
 
   function handleVatChange(e: ChangeEvent<HTMLSelectElement>) {
-    const v = Number(e.target.value);
-    if (v === 20 || v === 10 || v === 0) setVatRate(v as VatRate);
+    const rate = parseVatRate(e.target.value);
+    if (rate !== null) setVatRate(rate);
   }
 
   return (
@@ -96,9 +97,11 @@ export function AvansCalculator() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
             <Label htmlFor="calc-vat">Ставка НДС</Label>
             <select id="calc-vat" style={selectStyle} value={vatRate} onChange={handleVatChange}>
-              <option value={20}>20% (ОСНО, стандартная для СМР)</option>
-              <option value={10}>10%</option>
-              <option value={0}>0% / без НДС (УСН)</option>
+              {VAT_RATES.map((rate) => (
+                <option key={rate} value={rate}>
+                  {VAT_LABELS[rate]}
+                </option>
+              ))}
             </select>
           </div>
         </div>
