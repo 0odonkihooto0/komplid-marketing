@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: post.modifiedAt,
       authors: [post.author],
       tags: post.tags,
-      images: post.image ? [{ url: post.image, width: 1200, height: 630 }] : undefined,
+      // images не задаём: карточку с заголовком собирает opengraph-image.tsx рядом
     },
   };
 }
@@ -79,7 +79,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         title={post.title}
         description={post.description}
         url={url}
-        imageUrl={post.image}
+        imageUrl={post.image ? `https://komplid.ru${post.image}` : `${url}/opengraph-image`}
         publishedAt={post.publishedAt}
         modifiedAt={post.modifiedAt}
         authorName={post.author}
