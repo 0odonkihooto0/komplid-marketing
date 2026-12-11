@@ -8,11 +8,12 @@ import {
 } from '@/components/legal/LegalDocument';
 import { company } from '@/lib/company';
 import { TERMS_SECTIONS, TERMS_VERSION } from '@/lib/legal/terms';
+import { seoTitle } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Пользовательское соглашение — правила использования сайта',
+  title: seoTitle('Пользовательское соглашение — правила использования сайта'),
   description:
-    'Правила использования сайта komplid.ru: условия применения бесплатных шаблонов документов, статус текстов сводов правил, цитирование материалов и ограничение ответственности.',
+    'Правила использования сайта komplid.ru: условия применения бесплатных шаблонов, статус текстов сводов правил, цитирование материалов, ограничение ответственности.',
   alternates: { canonical: 'https://komplid.ru/legal/terms' },
 };
 

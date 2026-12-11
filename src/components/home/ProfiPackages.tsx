@@ -113,7 +113,12 @@ export function ProfiPackages() {
             {PROFI_NOTE}
           </p>
           <div style={{ marginTop: 'auto', paddingTop: 18, display: 'grid', gap: 8 }}>
-            <a href={primaryCtaHref('https://app.komplid.ru/signup')} className="btn-accent">
+            <a
+              href={primaryCtaHref('https://app.komplid.ru/signup')}
+              className="btn-accent"
+              data-goal="pricing_click"
+              data-goal-plan={role.pack}
+            >
               Занять место в бете
             </a>
             <Link href={role.href} className="btn-outline">

@@ -14,6 +14,7 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { ClausePractice, ClauseDocs, ClauseReturns } from '@/components/normativ/ClauseSections';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 interface Params {
   params: Promise<{ doc: string; clause: string }>;
@@ -30,8 +31,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const meta = CLAUSE_DOCS[item.docKey];
   return {
-    title: `${meta?.label} п. ${item.clause} — ${item.short}`,
-    description: item.teaser,
+    title: seoTitle(`${meta?.label} п. ${item.clause} — ${item.short}`),
+    description: seoDescription(item.teaser),
     alternates: { canonical: `https://komplid.ru${clauseUrl(item)}` },
   };
 }

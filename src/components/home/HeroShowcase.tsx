@@ -1,149 +1,55 @@
-import { Smartphone, Monitor } from 'lucide-react';
-import { readPublicImage } from '@/lib/public-image';
-import { HeroShot } from './HeroShot';
+import { readHomeShot } from '@/lib/public-image';
+import { HERO_STEPS } from '@/lib/home-data';
+import { HeroStage } from './HeroStage';
+import type { ThemedShot } from './HeroShot';
 
-/** Ширина карточки телефона — как в эталоне. */
-const PHONE_WIDTH = 184;
-/** Снимок веба показывается в натуральную величину и уезжает за правый край. */
-const WEB_WIDTH = 1400;
-
-function ColumnLabel({
-  icon: Icon,
-  text,
-  className,
-}: {
-  icon: typeof Smartphone;
-  text: string;
-  className?: string;
-}) {
-  return (
-    // Раскладка подписи — классом, а не инлайном: инлайновый display перебил бы
-    // правило, которое прячет колонку телефона на узком экране.
-    <div className={className ? `hero-showcase__label ${className}` : 'hero-showcase__label'}>
-      <Icon size={13} style={{ flex: 'none', color: 'var(--acc)' }} />
-      <span
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 10,
-          fontWeight: 500,
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color: 'var(--t3)',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {text}
-      </span>
-      <span style={{ flex: 1, height: 1, background: 'var(--line2)' }} />
-    </div>
-  );
+/** Кадр в двух темах: файлы `<имя>-light.png` и `<имя>-dark.png` в public/images/home. */
+function themed(name: string, alt: string): ThemedShot {
+  return {
+    light: readHomeShot(`${name}-light`),
+    dark: readHomeShot(`${name}-dark`),
+    alt,
+  };
 }
 
 /**
- * Правая часть первого экрана: два снимка живого приложения — мобильный экран
- * с офлайн-очередью и веб-обзор договора. Веб-снимок намеренно шире своей колонки
- * и уходит за правый край окна: так видно, что интерфейс продолжается.
+ * Показ продукта на первом экране: цепочка «запись смены → АОСР → КС-2»
+ * настоящими снимками приложения на демо-объекте «ЖК „Северный“».
  *
- * Блок декоративный по смыслу, но подписи в нём осмысленные, поэтому целиком
- * от скринридеров не прячем — у снимков есть alt.
+ * Снимки сняты со стенда скриптом scripts/capture-hero-shots.cjs и обрезаны
+ * до главного — чтобы текст в них читался, а не угадывался. Прежние два снимка
+ * показывали весь экран целиком в четверть масштаба, и окно уезжало за край.
+ *
+ * Здесь только чтение файлов (нужен доступ к диску, значит серверный компонент);
+ * переключение шагов живёт в клиентском HeroStage.
  */
 export function HeroShowcase() {
-  const phone = readPublicImage('images/home/hero-phone.png');
-  const web = readPublicImage('images/home/hero-web.png');
+  // Телефон: по кадру на каждый шаг цепочки. На широком экране виден только
+  // первый — запись смены; остальные два работают на телефоне, где окна нет.
+  const phone: ThemedShot[] = [
+    themed(
+      'phone-entry',
+      'Мобильное приложение «Комплид»: форма записи смены — работа, объём и место'
+    ),
+    themed(
+      'phone-aosr',
+      'Мобильное приложение «Комплид»: акты скрытых работ со ссылками на записи общего журнала'
+    ),
+    themed('phone-ks2', 'Мобильное приложение «Комплид»: акт КС-2 с периодом и итоговой суммой'),
+  ];
 
-  return (
-    <div className="hero-showcase">
-      <ColumnLabel icon={Smartphone} text="мобильный" className="hero-showcase__label--phone" />
-      <ColumnLabel icon={Monitor} text="веб · контур объекта" />
+  // Окно браузера: акты и КС-2. Шаг «запись смены» окна не меняет — на нём
+  // говорит телефон, а в окне остаются акты, в которые запись превращается.
+  const web: ThemedShot[] = [
+    themed(
+      'web-aosr',
+      'Раздел «ИД» в «Комплид»: карточки актов скрытых работ, у каждого указана запись общего журнала'
+    ),
+    themed(
+      'web-ks2',
+      'Акт КС-2 в «Комплид»: позиции с объёмами и суммами, ниже — справка КС-3'
+    ),
+  ];
 
-      <div className="hero-showcase__phone">
-        <div
-          className="anim-rise"
-          style={{
-            width: PHONE_WIDTH,
-            borderRadius: 22,
-            overflow: 'hidden',
-            boxShadow: '0 26px 60px var(--shadow)',
-            animationDelay: '0.15s',
-          }}
-        >
-          <HeroShot
-            image={phone}
-            alt="Мобильное приложение «Комплид»: список дел на день и очередь действий без сети"
-            width={PHONE_WIDTH}
-            fallbackRatio={2.1}
-          />
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 8,
-            fontFamily: 'var(--font-mono)',
-            fontSize: 10.5,
-            lineHeight: 1.5,
-            letterSpacing: '0.05em',
-            color: 'var(--t4)',
-          }}
-        >
-          <span
-            className="anim-pulse"
-            style={{
-              flex: 'none',
-              marginTop: 5,
-              width: 5,
-              height: 5,
-              borderRadius: '50%',
-              background: 'var(--acc)',
-            }}
-          />
-          без связи · 4 действия ждут отправки
-        </div>
-      </div>
-
-      <div className="hero-showcase__web">
-        <div className="browser-frame">
-          <div className="browser-frame__bar">
-            <span className="browser-frame__dot" />
-            <span className="browser-frame__dot" />
-            <span className="browser-frame__dot" />
-            <span className="browser-frame__url">
-              komplid.ru / ЖК «Северный» корпус 2 / договор №2 · обзор
-            </span>
-          </div>
-          <div className="browser-frame__viewport">
-            <div className="browser-frame__shot">
-              <HeroShot
-                image={web}
-                alt="Обзор договора в «Комплид»: работы, документы, финансы и лента событий"
-                width={WEB_WIDTH}
-                fallbackRatio={0.56}
-                priority
-              />
-            </div>
-            {/* Полоса сканера — подсказка, что снимок живой, а не картинка в рамке */}
-            <div
-              className="anim-scan"
-              style={{
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                height: 64,
-                background: 'linear-gradient(var(--glow1), transparent)',
-                pointerEvents: 'none',
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="hero-callout anim-rise" style={{ animationDelay: '0.25s' }}>
-          <span
-            className="anim-pulse"
-            style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--acc)' }}
-          />
-          <span>21 модуль объекта</span>
-        </div>
-      </div>
-    </div>
-  );
+  return <HeroStage steps={HERO_STEPS} phone={phone} web={web} />;
 }

@@ -71,21 +71,28 @@ input{font-family:'Onest',sans-serif}
   Их надо перенести в новую сборку, иначе эталон снова станет картинкой,
   по которой нельзя проверить ни одно состояние кроме исходного.
 
-  ПЕРВЫЙ ЭКРАН обновлён 22.08.2026 по прототипу «Komplid Landing» (файл
-  145dd4a7-Komplid_Landing.dc.html). Изменились только герой и счётчики под ним:
-  заголовок «Вся стройка на одном столе», десять буллетов вместо строки доверия,
-  справа — два снимка живого приложения вместо нарисованной цепочки документа,
-  счётчики про устройство контура (5 этапов, 10 ролей, 8 сторон по ГрК, 344/пр).
-  Остальные секции прототипа от эталона не отличаются.
+  ПЕРВЫЙ ЭКРАН переделан 11.12.2026 по маркетинговому плану (до этого — версия
+  22.08.2026 по прототипу «Komplid Landing»: заголовок «Вся стройка на одном
+  столе», десять буллетов, два снимка приложения, уезжавших за край экрана).
+  Теперь один экран — одно обещание, одно доказательство, одно действие:
+  · надзаголовок называет аудиторию, фирменная строка стоит в нём второй;
+  · заголовок — результат («Исполнительная документация собирается из журнала
+    смены»), а не образ;
+  · под кнопками три факта вместо десяти и оффер раннего доступа без числа мест;
+  · справа — цепочка «запись смены → АОСР → КС-2» настоящими снимками приложения
+    в читаемом масштабе: телефон с формой записи и окно с актами, шаги
+    переключаются щелчком и сами;
+  · счётчики под героем — проверяемая польза (323 документа в открытой базе,
+    21 модуль в любом тарифе, 38 видов ИД в XML, бесплатные гости), а не
+    устройство системы.
 
   Отличия от прототипа, внесённые сознательно:
   · «ФГИС ЦС» → «справочники ФСНБ-2022»: живого хода во внешний реестр нет
     (docs/memory/app-feature-reality.md, правило честности CLAUDE.md §21);
   · счётчик мест беты — подстановка {seatsLeft} вместо захардкоженного «34»:
-    на сайте он считается из реальных заявок;
-  · в шапке почта вместо «Войти» — app.komplid.ru закрыт на пре-лонче;
-  · два буллета героя приведены к реальному состоянию продукта — см. комментарий
-    у самой секции «Герой».
+    на сайте он считается из реальных заявок и показывается только после того,
+    как занято 60 мест из 100 (до этого число работает против нас);
+  · в шапке почта вместо «Войти» — app.komplid.ru закрыт на пре-лонче.
 -->
 <!-- Обёртка страницы. data-theme здесь НЕ ставим: атрибут на этом узле перебивал бы
      переключатель темы на <html> — светлая палитра описана селектором [data-theme="light"],
@@ -124,103 +131,94 @@ input{font-family:'Onest',sans-serif}
   </div>
 </div>
 
-<!-- ГЕРОЙ обновлён по прототипу «Komplid Landing» от 22.08.2026. Отличия от него:
-     · {seatsLeft} вместо захардкоженного числа — счётчик мест считается из заявок;
-     · снимки приложения лежат в public/images/home/ (в прототипе — assets/);
-     · «323 СП и ГОСТ — ссылка в акте» → «открыты без регистрации»: перехода
-       на пункт норматива из акта в приложении не подтверждено, а открытый
-       раздел /normativ проверяется сегодня (CLAUDE.md §21);
-     · «АОСР пачкой + XSD Минстроя» → «XML по схемам Минстроя»: пакет мы
-       формируем, а подаёт его пользователь сам. -->
+<!-- ГЕРОЙ переделан 11.12.2026 (см. комментарий в начале файла).
+     · Снимки приложения — public/images/home/, по два на кадр: -light и -dark.
+       Сняты со стенда скриптом scripts/capture-hero-shots.cjs на демо-объекте
+       «ЖК „Северный“»; служебные строки стенда перед съёмкой скрыты.
+     · Три шага: 01 — говорит телефон (форма записи смены), в окне остаются акты;
+       02 — окно с карточками АОСР, у каждой видна запись ОЖР; 03 — окно с КС-2.
+       На телефоне окна нет, шаги листает сам телефон (три его кадра).
+     · Число мест не показывается, пока занято меньше 60 из 100; оффер виден всегда.
+     · Заявления сверены с кодом приложения 11.12.2026: АОСР создаётся из записи
+       ОЖР, КС-2 — из подписанных актов и сметы, КС-3 — из КС-2; XML по схемам
+       Минстроя выгружается для 38 видов документов. -->
 <div data-screen-label="Герой" style="position:relative;overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px">
     <div style="position:absolute;inset:0;background:radial-gradient(880px 420px at 74% -12%,var(--glow1),transparent 62%),radial-gradient(560px 320px at -6% 66%,var(--glow2),transparent 70%);pointer-events:none"></div>
 
-    <div style="position:relative;display:grid;grid-template-columns:minmax(560px,0.8fr) minmax(0,1fr);gap:34px;padding:56px 0 52px 48px;align-items:start">
+    <div style="position:relative;display:grid;grid-template-columns:minmax(380px,500px) minmax(0,1fr);column-gap:46px;padding:52px 48px 54px;align-items:center;max-width:1500px;margin:0 auto">
 
-      <div style="max-width:560px">
-        <div style="display:inline-flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)">
-          <span style="width:20px;height:1px;background:var(--acc)"></span>Закрытая бета
-          <span style="width:5px;height:5px;border-radius:50%;background:var(--acc);animation:k-pulse 1.8s ease-in-out infinite"></span>
-          <span style="color:var(--t4)">{seatsLeft} из 100</span>
+      <div>
+        <div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)">
+          <span style="width:20px;height:1px;background:var(--acc)"></span>Подрядчику, ПТО и прорабу
+          <span style="width:4px;height:4px;border-radius:50%;background:var(--line3)"></span>
+          <span style="color:var(--t4)">Вся стройка на одном столе</span>
         </div>
-        <h1 style="margin:22px 0 18px;font:500 40px/1.05 'Geologica',sans-serif;letter-spacing:-.038em;color:var(--t1);white-space:nowrap">Вся стройка на одном столе.</h1>
-        <p style="margin:0 0 28px;font:16.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">«Комплид» ведёт объект от сметы до ввода в эксплуатацию: журнал смены с телефона превращается в АОСР, АОСР — в КС-2. Поля, подписи и связи между документами — как требует приказ Минстроя 344/пр.</p>
+        <h1 style="margin:20px 0 18px;font:500 34px/1.1 'Geologica',sans-serif;letter-spacing:-.036em;color:var(--t1);text-wrap:balance">Исполнительная документация собирается из журнала смены</h1>
+        <p style="margin:0 0 26px;font:16.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Прораб отмечает смену с телефона — из записи создаётся АОСР, из подписанных актов и сметы — КС-2 и КС-3. Подписи, приложения и XML по схемам Минстроя — в одном месте.</p>
         <div style="display:flex;gap:11px;align-items:center;flex-wrap:wrap">
           <a href="#cta" style="display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px;border-radius:9px;background:var(--acc);color:var(--accT);font:600 15px 'Onest',sans-serif;white-space:nowrap" style-hover="background:var(--accH);color:var(--accT)">Получить ранний доступ<span style="font-family:'JetBrains Mono',monospace">→</span></a>
-          <a href="#base" style="display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:9px;border:1px solid var(--line3);color:var(--t2);font:500 15px 'Onest',sans-serif;white-space:nowrap" style-hover="background:var(--panel3);color:var(--t1)">Открыть базу СП и ГОСТ</a>
+          <!-- Вторая кнопка оставляет на странице: ведёт к секции этапов. На телефоне её нет —
+               показ продукта там стоит сразу под первой кнопкой. -->
+          <a href="#stages" style="display:inline-flex;align-items:center;height:50px;padding:0 24px;border-radius:9px;border:1px solid var(--line3);color:var(--t2);font:600 15px 'Onest',sans-serif;white-space:nowrap" style-hover="background:var(--panel3);color:var(--t1)">Как это работает</a>
         </div>
-        <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:11px">
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>21 модуль — во всех тарифах</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>323 СП и ГОСТ — открыты без регистрации</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Работает без связи</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Маршруты подписания и ПЭП</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Импорт из Гранд-Сметы и РИК</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>АОСР пачкой, XML по схемам Минстроя</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Гости без места в тарифе</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Фото с координатами в акте</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Данные в РФ · ФЗ-152 · без карты</div>
-          <div style="display:flex;align-items:flex-start;gap:10px;font:13px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;margin-top:6px;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Выгрузка архивом и XML для ИСУП</div>
+        <div style="margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:9px 22px">
+          <div style="display:flex;align-items:center;gap:9px;font:13.5px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Данные в РФ · ФЗ-152</div>
+          <div style="display:flex;align-items:center;gap:9px;font:13.5px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Работает без связи на объекте</div>
+          <div style="display:flex;align-items:center;gap:9px;font:13.5px/1.35 'Onest',sans-serif;color:var(--t3)"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:var(--ok)"></span>Акты по формам приказа 344/пр</div>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)">
+          <span>Ранний доступ · −20% на первый год первым ста</span>
+          <!-- После 60 занятых мест здесь появляется «осталось {seatsLeft} из 100» -->
         </div>
       </div>
 
-      <!-- Правая колонка — два снимка живого приложения: мобильный экран с
-           офлайн-очередью и веб-обзор договора. Веб-снимок намеренно шире
-           колонки (calc(100% + 130px)) и уезжает за правый край экрана,
-           поэтому у секции нулевой правый отступ. -->
-      <div style="display:grid;grid-template-columns:184px minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:start">
-
-        <div style="display:flex;align-items:center;gap:8px;min-width:0">
-          <span style="flex:none;display:grid;place-items:center;color:var(--acc)"><svg viewBox="0 0 16 16" width="13" height="13" style="display:block;fill:none;stroke:currentColor;stroke-width:1.4"><rect x="4.5" y="1.5" width="7" height="13" rx="2"></rect><path d="M7 3.4h2"></path></svg></span>
-          <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);white-space:nowrap">мобильный</span>
-          <span style="flex:1;height:1px;background:var(--line2)"></span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;min-width:0">
-          <span style="flex:none;display:grid;place-items:center;color:var(--acc)"><svg viewBox="0 0 16 16" width="13" height="13" style="display:block;fill:none;stroke:currentColor;stroke-width:1.4"><rect x="1.5" y="2.5" width="13" height="9" rx="1.6"></rect><path d="M6 14h4"></path><path d="M8 11.5V14"></path></svg></span>
-          <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--t3);white-space:nowrap">веб · контур объекта</span>
-          <span style="flex:1;height:1px;background:var(--line2)"></span>
+      <!-- Показ продукта: шаги, окно браузера, телефон внахлёст в левом нижнем углу.
+           Телефон выступает за окно на 132px, остальной шириной лежит на полоске
+           меню приложения, а не на содержимом. -->
+      <div data-ref="hero-show" style="min-width:0">
+        <div data-ref="hero-steps" style="display:flex;flex-wrap:wrap;gap:6px">
+          <div data-step="0" style="cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--accT);font:500 13.5px 'Onest',sans-serif;transition:background .2s,color .2s,border-color .2s"><span style="font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;opacity:.75">01</span>Запись смены</div>
+          <div data-step="1" style="cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--t3);font:500 13.5px 'Onest',sans-serif;transition:background .2s,color .2s,border-color .2s"><span style="font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;opacity:.75">02</span>АОСР</div>
+          <div data-step="2" style="cursor:pointer;display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--t3);font:500 13.5px 'Onest',sans-serif;transition:background .2s,color .2s,border-color .2s"><span style="font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;opacity:.75">03</span>КС-2 и КС-3</div>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:11px;width:184px">
-          <div style="width:184px;border-radius:22px;overflow:hidden;box-shadow:0 26px 60px var(--shadow);animation:k-rise .6s ease-out .15s both">
-            <img src="/images/home/hero-phone.png" alt="Мобильное приложение" style="width:184px;display:block">
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:8px;font:10.5px/1.5 'JetBrains Mono',monospace;letter-spacing:.05em;color:var(--t4)">
-            <span style="flex:none;margin-top:5px;width:5px;height:5px;border-radius:50%;background:var(--acc);animation:k-pulse 1.8s ease-in-out infinite"></span>без связи · 4 действия ждут отправки
-          </div>
-        </div>
-
-        <div style="position:relative;height:472px">
-          <div style="position:absolute;left:0;top:0;width:calc(100% + 130px);border:1px solid var(--line3);border-right:none;border-radius:12px 0 0 12px;background:var(--panel);box-shadow:0 34px 90px var(--shadow);overflow:hidden">
+        <div style="position:relative;margin-top:16px;padding:0 0 34px 132px">
+          <div style="border:1px solid var(--line3);border-radius:12px;background:var(--panel);box-shadow:0 34px 90px var(--shadow);overflow:hidden">
             <div style="display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:var(--panel3);border-bottom:1px solid var(--line2)">
               <span style="width:8px;height:8px;border-radius:50%;background:var(--line3)"></span>
               <span style="width:8px;height:8px;border-radius:50%;background:var(--line3)"></span>
               <span style="width:8px;height:8px;border-radius:50%;background:var(--line3)"></span>
-              <span style="margin-left:10px;padding:3px 10px;border-radius:5px;background:var(--inset);font:10.5px 'JetBrains Mono',monospace;color:var(--t4);white-space:nowrap">komplid.ru / ЖК «Северный» корпус 2 / договор №2 · обзор</span>
+              <span data-ref="hero-address" style="margin-left:10px;padding:3px 10px;border-radius:5px;background:var(--inset);font:10.5px 'JetBrains Mono',monospace;color:var(--t4);white-space:nowrap">ЖК «Северный», корпус 4 / ИД / документы</span>
             </div>
-            <div style="position:relative;height:436px;overflow:hidden">
-              <img src="/images/home/hero-web.png" alt="Обзор объекта: модули и договор" style="position:absolute;left:0;top:0;width:1400px;display:block">
-              <div style="position:absolute;left:0;right:0;height:64px;background:linear-gradient(var(--glow1),transparent);animation:k-scan 5.4s cubic-bezier(.4,0,.6,1) infinite;pointer-events:none"></div>
+            <div style="position:relative;aspect-ratio:934/560;overflow:hidden;background:var(--panel)">
+              <img data-ref="hero-web" data-shot="web-aosr" src="../public/images/home/web-aosr-light.png" alt="Раздел «ИД»: карточки актов скрытых работ, у каждого указана запись общего журнала" style="display:block;width:100%;height:auto;transition:opacity .45s ease">
             </div>
           </div>
 
-          <div style="position:absolute;left:110px;top:56px;display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:9px;white-space:nowrap;background:var(--bg2);border:1px solid var(--acc);box-shadow:0 14px 34px var(--shadow);animation:k-rise .6s ease-out .25s both">
-            <span style="width:6px;height:6px;border-radius:50%;background:var(--acc);animation:k-pulse 1.8s ease-in-out infinite"></span>
-            <span style="font:500 11.5px 'JetBrains Mono',monospace;color:var(--t1)">21 модуль объекта</span>
+          <div data-ref="hero-phone" style="position:absolute;left:0;bottom:0;width:204px;padding:5px;border-radius:30px;background:var(--tick);border:1px solid var(--line3);box-shadow:0 0 0 2px var(--acc),0 26px 60px var(--shadow);transform:translateY(-4px);transition:box-shadow .35s ease,transform .35s ease">
+            <div style="position:relative;aspect-ratio:390/760;border-radius:25px;overflow:hidden;background:var(--panel)">
+              <img data-shot="phone-entry" src="../public/images/home/phone-entry-light.png" alt="Мобильное приложение: форма записи смены — работа, объём и место" style="display:block;width:100%;height:auto">
+            </div>
           </div>
         </div>
+
+        <p style="margin:0;min-height:42px;display:flex;align-items:flex-start;gap:10px;font:13.5px/1.5 'Onest',sans-serif;color:var(--t3)">
+          <span data-ref="hero-caption-no" style="flex:none;margin-top:3px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--acc)">01</span>
+          <span data-ref="hero-caption">Прораб записывает смену с телефона: работа, объём, место — одной формой.</span>
+        </p>
       </div>
     </div>
 
     <div style="height:10px;background-image:repeating-linear-gradient(115deg,var(--acc) 0 15px,var(--bg) 15px 30px)"></div>
 
-    <!-- Счётчики про устройство контура: 5 этапов, 10 ролей пространства и
-       8 сторон по ГрК берутся из длин STAGES / SPACE_ROLES / ORG_ROLES
-       в src/lib/home-data.ts, а не вписываются руками. -->
+    <!-- Счётчики — польза, которую можно проверить. 323 считается из реестра корпуса,
+       21 — из длин OBJECT_MODULES и ORG_MODULES, 38 — MINSTROY_XML в src/lib/proof-data.ts
+       (сверено по коду приложения), гости бесплатны на платных тарифах. -->
   <div data-screen-label="Счётчики" style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg2)">
-      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">5</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">этапов объекта — от сметы до ввода</div></div>
-      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">10</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">ролей и матрица прав по разделам</div></div>
-      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">8</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">сторон по ГрК с правом подписи</div></div>
-      <div style="padding:30px 40px"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc)">344/пр</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">формы по приказу минстроя</div></div>
+      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">323</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">СП и ГОСТ в открытой базе</div></div>
+      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">21</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">модуль — в любом тарифе</div></div>
+      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">38</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">видов ИД — в XML по схемам Минстроя</div></div>
+      <div style="padding:30px 40px"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">0 ₽</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">гости: заказчик и стройконтроль</div></div>
     </div>
   </div>
 
@@ -298,7 +296,7 @@ input{font-family:'Onest',sans-serif}
     <div style="padding:36px 38px 34px;border-right:1px solid var(--line2)">
       <div style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)">Этап 03</div>
       <h3 style="margin:16px 0 14px;font:500 34px/1.08 'Geologica',sans-serif;letter-spacing:-.032em;color:var(--t1)">СМР</h3>
-      <p style="margin:0 0 26px;font:15.5px/1.6 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Журнал смены с телефона — без связи, голосом, с фото и координатами. Предписание ставится точкой на плане или на элементе модели, а срок устранения виден всем сторонам.</p>
+      <p style="margin:0 0 26px;font:15.5px/1.6 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Журнал смены с телефона — без связи, с фото и координатами; голосом — когда есть сеть. Недостаток фиксируется с фото и сроком, замечание по проекту — на элементе модели, и срок устранения виден всем сторонам.</p>
       <div style="display:flex;gap:34px;padding-top:22px;border-top:1px solid var(--line)">
         <div><div style="font:500 26px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--t1)">без связи</div><div style="margin-top:8px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">запись на площадке</div></div>
         <div><div style="font:500 26px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--t1)">Модель</div><div style="margin-top:8px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">замечания по модели</div></div>
@@ -328,7 +326,7 @@ input{font-family:'Onest',sans-serif}
         
           <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--panel3);border:1px solid var(--line2);border-radius:8px" style-hover="border-color:var(--acc)">
             <span style="width:6px;height:6px;background:var(--acc)"></span>
-            <span style="font:500 14px 'Onest',sans-serif;color:var(--t2)">Коллизии и замечания</span>
+            <span style="font:500 14px 'Onest',sans-serif;color:var(--t2)">Замечания на элементе модели</span>
             <span style="margin-left:auto;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t4)">Проект</span>
           </div>
         
@@ -363,11 +361,11 @@ input{font-family:'Onest',sans-serif}
           <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Исполнительная документация</div>
         </div>
       </div>
-      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Акты собираются из записей журналов, приложения подтягиваются сами, комплект выгружается одним нажатием.</div>
+      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Акт скрытых работ создаётся из записи общего журнала, перед выгрузкой проверяется по схеме Минстроя. Реестр и XML — из того же раздела.</div>
       <div style="position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
-        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">АОСР пакетом</span>
+        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">АОСР из записи</span>
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Реестры</span>
-        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Комплект по 344/пр</span>
+        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Формы по 344/пр</span>
       </div>
     </div>
 
@@ -580,7 +578,7 @@ input{font-family:'Onest',sans-serif}
   <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:9px">
     <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:12.5px 'Onest',sans-serif;color:var(--t3)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Обсуждения внутри самого документа</span>
     <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:12.5px 'Onest',sans-serif;color:var(--t3)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Мобильное приложение с офлайн-режимом</span>
-    <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:12.5px 'Onest',sans-serif;color:var(--t3)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Обмен с ИСУП, 1С и Гранд-Сметой</span>
+    <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:12.5px 'Onest',sans-serif;color:var(--t3)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Импорт смет из Гранд-Сметы и РИК</span>
     <span style="display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line2);font:12.5px 'Onest',sans-serif;color:var(--t3)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc)"></span>Единый поиск по объектам и документам</span>
   </div>
 </div>
@@ -716,7 +714,7 @@ input{font-family:'Onest',sans-serif}
   <div style="display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:40px;margin-top:22px;align-items:start">
     <div style="min-height:472px">
       <h2 data-ref="aud-title" style="margin:0;min-height:88px;font:500 40px/1.06 'Geologica',sans-serif;letter-spacing:-.032em;color:var(--t1)">Ваш опыт наконец видно.</h2>
-      <p data-ref="aud-sub" style="margin:14px 0 26px;min-height:104px;font:16.5px/1.6 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Бесплатный тариф без карты: нормативы, справочники и калькуляторы. Профиль специалиста собирается сам из объектов и сданных актов — компании ищут людей уже по нему, а не по резюме.</p>
+      <p data-ref="aud-sub" style="margin:14px 0 26px;min-height:104px;font:16.5px/1.6 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Нормативы и калькуляторы на сайте открыты без регистрации. В приложении профиль специалиста собирается сам из объектов и сданных актов — его можно показать по ссылке вместо резюме.</p>
       <div data-ref="aud-items" style="display:grid;gap:12px">
         
           <div style="display:flex;gap:12px;align-items:flex-start;font:14.5px/1.45 'Onest',sans-serif;color:var(--t2)">
@@ -724,7 +722,7 @@ input{font-family:'Onest',sans-serif}
           </div>
         
           <div style="display:flex;gap:12px;align-items:flex-start;font:14.5px/1.45 'Onest',sans-serif;color:var(--t2)">
-            <span style="flex:none;margin-top:2px;width:18px;height:18px;border-radius:5px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 10px 'JetBrains Mono',monospace">✓</span>Бесплатно навсегда: 323 СП и ГОСТ, 22 калькулятора, комментарии
+            <span style="flex:none;margin-top:2px;width:18px;height:18px;border-radius:5px;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 10px 'JetBrains Mono',monospace">✓</span>Без регистрации: 323 СП и ГОСТ и 22 калькулятора на сайте
           </div>
         
           <div style="display:flex;gap:12px;align-items:flex-start;font:14.5px/1.45 'Onest',sans-serif;color:var(--t2)">
@@ -799,7 +797,7 @@ input{font-family:'Onest',sans-serif}
           <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px 20px">
             
               <div style="display:flex;gap:11px;align-items:flex-start;font:13.5px/1.45 'Onest',sans-serif;color:var(--t2)">
-                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>50 документов в месяц, приложения сами
+                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>АОСР из записи общего журнала, документов без лимита
               </div>
             
               <div style="display:flex;gap:11px;align-items:flex-start;font:13.5px/1.45 'Onest',sans-serif;color:var(--t2)">
@@ -807,11 +805,11 @@ input{font-family:'Onest',sans-serif}
               </div>
             
               <div style="display:flex;gap:11px;align-items:flex-start;font:13.5px/1.45 'Onest',sans-serif;color:var(--t2)">
-                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>Файл для Минстроя и маршруты — в «Про»
+                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>XML для Минстроя и маршруты согласования — уже в «Базовом»
               </div>
             
               <div style="display:flex;gap:11px;align-items:flex-start;font:13.5px/1.45 'Onest',sans-serif;color:var(--t2)">
-                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>3 гостя на согласование бесплатно
+                <span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px 'JetBrains Mono',monospace">✓</span>Гости на согласование — бесплатно, без ограничения числа
               </div>
             
           </div>
@@ -822,7 +820,7 @@ input{font-family:'Onest',sans-serif}
             <span style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.035em;color:var(--t1)">1 900</span>
             <span style="font:500 13px 'Onest',sans-serif;color:var(--t4)">₽ / мес</span>
           </div>
-          <div style="margin-top:11px;font:12.5px/1.5 'Onest',sans-serif;color:var(--t4)">2 объекта, 5 ГБ. Годовая −20% · 18 240 ₽. В «Про» за 2 900 ₽ — документы без лимита, 5 объектов, 25 ГБ и файл для Минстроя.</div>
+          <div style="margin-top:11px;font:12.5px/1.5 'Onest',sans-serif;color:var(--t4)">1 объект, 10 ГБ. Годовая −20% · 18 240 ₽. В «Про» за 2 900 ₽ — те же функции, до 5 объектов и 25 ГБ.</div>
           <a href="#cta" style="margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:9px;background:var(--acc);color:var(--accT);font:600 14px 'Onest',sans-serif" style-hover="background:var(--accH);color:var(--accT)">Занять место в бете</a>
         </div>
       </div>
@@ -836,7 +834,7 @@ input{font-family:'Onest',sans-serif}
 <div data-screen-label="Доверие" id="base" style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--lineSoft);scroll-margin-top:66px">
   <div style="padding:34px 40px;border-right:1px solid var(--lineSoft)"><div style="font:500 15px 'Onest',sans-serif;color:var(--t1)">База нормативки</div><div style="margin-top:9px;font:13px/1.5 'Onest',sans-serif;color:var(--t4)">323 свода правил и ГОСТ с поиском по тексту — открыто без регистрации</div></div>
   <div style="padding:34px 40px;border-right:1px solid var(--lineSoft)"><div style="font:500 15px 'Onest',sans-serif;color:var(--t1)">Работа без связи</div><div style="margin-top:9px;font:13px/1.5 'Onest',sans-serif;color:var(--t4)">Приложение пишет журнал без интернета и синхронизирует смену, когда сеть появится</div></div>
-  <div style="padding:34px 40px;border-right:1px solid var(--lineSoft)"><div style="font:500 15px 'Onest',sans-serif;color:var(--t1)">Данные в РФ</div><div style="margin-top:9px;font:13px/1.5 'Onest',sans-serif;color:var(--t4)">ФЗ-152, серверы в российских центрах обработки данных, свой контур в корпоративном тарифе</div></div>
+  <div style="padding:34px 40px;border-right:1px solid var(--lineSoft)"><div style="font:500 15px 'Onest',sans-serif;color:var(--t1)">Данные в РФ</div><div style="margin-top:9px;font:13px/1.5 'Onest',sans-serif;color:var(--t4)">ФЗ-152, серверы в российских центрах обработки данных — заявки и файлы не покидают страну</div></div>
   <div style="padding:34px 40px"><div style="font:500 15px 'Onest',sans-serif;color:var(--t1)">Выгрузка без замка</div><div style="margin-top:9px;font:13px/1.5 'Onest',sans-serif;color:var(--t4)">Комплект исполнительной выгружается архивом и на печать в любой момент — данные ваши</div></div>
 </div>
 
@@ -844,7 +842,7 @@ input{font-family:'Onest',sans-serif}
   <div style="position:absolute;inset:0;background:radial-gradient(720px 340px at 78% 0%,var(--glow1),transparent 65%);pointer-events:none"></div>
   <div style="position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:center">
     <div>
-      <div style="display:inline-flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)"><span style="width:5px;height:5px;border-radius:50%;background:var(--acc);animation:k-pulse 1.8s ease-in-out infinite"></span>Закрытая бета · {seatsLeft} мест из 100</div>
+      <div style="display:inline-flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)">Ранний доступ · −20% на первый год первым ста<!-- после 60 занятых мест добавляется «осталось {seatsLeft} из 100» с пульсирующей точкой --></div>
       <h2 style="margin:20px 0 16px;font:500 46px/1.04 'Geologica',sans-serif;letter-spacing:-.035em;color:var(--t1);text-wrap:balance">Заведите первый объект на следующей неделе.</h2>
       <p style="margin:0;font:16px/1.6 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Участники беты получают 20% скидки на первый год, перенос текущих объектов силами команды и прямую линию с продуктом. Карта не нужна.</p>
     </div>
@@ -909,13 +907,36 @@ input{font-family:'Onest',sans-serif}
 </div>
 <script type="application/json" id="reference-data">
 {
+  "heroSteps": [
+    {
+      "no": "01",
+      "label": "Запись смены",
+      "caption": "Прораб записывает смену с телефона: работа, объём, место — одной формой.",
+      "web": "web-aosr",
+      "address": "ЖК «Северный», корпус 4 / ИД / документы"
+    },
+    {
+      "no": "02",
+      "label": "АОСР",
+      "caption": "Акты скрытых работ ссылаются на записи общего журнала — видно, из какой собран каждый.",
+      "web": "web-aosr",
+      "address": "ЖК «Северный», корпус 4 / ИД / документы"
+    },
+    {
+      "no": "03",
+      "label": "КС-2 и КС-3",
+      "caption": "Объёмы и суммы сведены в КС-2, справка КС-3 считается из того же акта.",
+      "web": "web-ks2",
+      "address": "ЖК «Северный», корпус 4 / ИД / акт КС-2-002"
+    }
+  ],
   "stages": [
     {
       "no": "01",
       "name": "ПИР и смета",
       "desc": "Импорт смет из Гранд-Сметы и РИК, построчное сравнение двух версий, ссылка заказчику на согласование. Ресурсная база ГЭСН и ФСНБ-2022 под рукой.",
-      "statN": "4 клика",
-      "statL": "до сравнения версий",
+      "statN": "Построчно",
+      "statL": "сравнение двух версий",
       "stat2N": "Обмен",
       "stat2L": "гранд-смета · рик",
       "docs": [
@@ -943,8 +964,8 @@ input{font-family:'Onest',sans-serif}
       "desc": "Договор с приложениями, ППР, входной контроль материалов, разрешительная документация. Всё привязано к объекту, а не к папке на диске.",
       "statN": "1 объект",
       "statL": "один источник правды",
-      "stat2N": "0",
-      "stat2L": "дублей документов",
+      "stat2N": "Паспорта",
+      "stat2L": "входной контроль материалов",
       "docs": [
         {
           "t": "Договор и приложения",
@@ -967,7 +988,7 @@ input{font-family:'Onest',sans-serif}
     {
       "no": "03",
       "name": "СМР",
-      "desc": "Журнал смены с телефона — без связи, голосом, с фото и координатами. Предписание ставится точкой на плане или на элементе модели, а срок устранения виден всем сторонам.",
+      "desc": "Журнал смены с телефона — без связи, с фото и координатами; голосом — когда есть сеть. Недостаток фиксируется с фото и сроком, замечание по проекту — на элементе модели, и срок устранения виден всем сторонам.",
       "statN": "без связи",
       "statL": "запись на площадке",
       "stat2N": "Модель",
@@ -986,7 +1007,7 @@ input{font-family:'Onest',sans-serif}
           "m": "Фото"
         },
         {
-          "t": "Коллизии и замечания",
+          "t": "Замечания на элементе модели",
           "m": "Проект"
         }
       ]
@@ -994,14 +1015,14 @@ input{font-family:'Onest',sans-serif}
     {
       "no": "04",
       "name": "Закрытие",
-      "desc": "АОСР собираются из журналов пакетом, приложения подтягиваются сами, реестры и КС-2/КС-3 считаются по форме приказа 344/пр. Подпись — ПЭП с геозоной объекта.",
+      "desc": "АОСР создаётся из записи общего журнала по форме приказа 344/пр: работы, объём и место подставляются сами. КС-2 заполняется из сметы и подписанных актов, КС-3 — из КС-2. Подпись — простая электронная, с геозоной объекта.",
       "statN": "344/пр",
       "statL": "формы по приказу",
       "stat2N": "ПЭП + место",
       "stat2L": "подпись с координатами",
       "docs": [
         {
-          "t": "АОСР пакетом",
+          "t": "АОСР из записи журнала",
           "m": "ИД"
         },
         {
@@ -1040,7 +1061,7 @@ input{font-family:'Onest',sans-serif}
           "m": "Документы"
         },
         {
-          "t": "Передача заказчику и ИСУП",
+          "t": "Передача заказчику и файл для ИСУП",
           "m": "Обмен"
         }
       ]
@@ -1161,10 +1182,10 @@ input{font-family:'Onest',sans-serif}
       "price": "1 900",
       "pain": "Пятьдесят АОСР к сдаче этапа, и каждый — ручная сборка приложений из четырёх папок.",
       "items": [
-        "50 документов в месяц, приложения сами",
+        "АОСР из записи общего журнала, документов без лимита",
         "Акты и журналы по 344/пр и 1026/пр",
-        "Файл для Минстроя и маршруты — в «Про»",
-        "3 гостя на согласование бесплатно"
+        "XML для Минстроя и маршруты согласования — уже в «Базовом»",
+        "Гости на согласование — бесплатно, без ограничения числа"
       ]
     },
     {
@@ -1174,8 +1195,8 @@ input{font-family:'Onest',sans-serif}
       "pain": "Смена закончилась в 19:00, журнал ещё в тетради — и связи на объекте нет.",
       "items": [
         "Общий журнал с телефона, работа без связи",
-        "Фото с координатами и временем в приложение к акту",
-        "Скрытые работы и предписания на плане",
+        "Фото с координатами и временем съёмки",
+        "Скрытые работы и недостатки с фото и сроком",
         "Голосовой ввод записи о смене"
       ]
     }
@@ -1184,10 +1205,10 @@ input{font-family:'Onest',sans-serif}
     {
       "tab": "Я специалист",
       "title": "Ваш опыт наконец видно.",
-      "sub": "Бесплатный тариф без карты: нормативы, справочники и калькуляторы. Профиль специалиста собирается сам из объектов и сданных актов — компании ищут людей уже по нему, а не по резюме.",
+      "sub": "Нормативы и калькуляторы на сайте открыты без регистрации. В приложении профиль специалиста собирается сам из объектов и сданных актов — его можно показать по ссылке вместо резюме.",
       "items": [
         "«Базовый» 1 900 ₽/мес или «Про» 2 900 ₽ — платите за себя, не за компанию",
-        "Бесплатно навсегда: 323 СП и ГОСТ, 22 калькулятора, комментарии",
+        "Без регистрации: 323 СП и ГОСТ и 22 калькулятора на сайте",
         "Портфолио объектов и сданных актов вместо резюме в текстовом файле",
         "Профиль остаётся вашим при смене работы"
       ]
@@ -1195,12 +1216,12 @@ input{font-family:'Onest',sans-serif}
     {
       "tab": "Мы компания",
       "title": "Команда приходит уже обученной.",
-      "sub": "Ваши сметчики и ПТО работают в «Комплид» ещё до внедрения — со своими профилями и привычками. Вы заводите объект и приглашаете их ссылкой, а не тратите квартал на обучение и настройку.",
+      "sub": "Если ваши сметчики и ПТО уже ведут объекты в «Комплид» на своих тарифах, они приходят в пространство компании со своими профилями и привычками. Вы заводите объект и приглашаете людей ссылкой — интегратор для внедрения не нужен.",
       "items": [
         "21 модуль в любом тарифе, «Команда Старт» — 12 000 ₽/мес",
         "Заказчик, стройконтроль и проектировщик — бесплатно, без места в тарифе",
         "10 ролей пространства и матрица прав по разделам",
-        "Данные в РФ, ФЗ-152, ИСУП и свой контур в корпоративном"
+        "Данные в РФ, ФЗ-152, XML по схемам Минстроя для подачи в ИСУП"
       ]
     }
   ],
@@ -1227,9 +1248,9 @@ input{font-family:'Onest',sans-serif}
       "unit": "₽ / мес",
       "desc": "Генподряд: несколько строек и свой субподряд. Рабочий тариф.",
       "items": [
-        "Маршруты подписания и файл для Минстроя",
-        "Справочники ФСНБ-2022 и обмен с Гранд-Сметой",
-        "Приоритетная поддержка и перенос данных",
+        "Всё из «Старта» — набор модулей тот же",
+        "Ассистент: 200 вопросов в месяц (в «Старте» — 50)",
+        "Гости и внешние — бесплатно",
         "Хранилище 1 ТБ"
       ],
       "btn": "Занять место в бете",
@@ -1243,7 +1264,7 @@ input{font-family:'Onest',sans-serif}
       "desc": "Несколько юрлиц, свои требования безопасности и госзаказ.",
       "items": [
         "Люди и объекты без лимита",
-        "Коннектор ИСУП и интеграции по запросу",
+        "Файл для ИСУП и интеграции по запросу",
         "Оплата по счёту и договору, ЭДО",
         "Хранилище без лимита"
       ],
@@ -1266,7 +1287,8 @@ input{font-family:'Onest',sans-serif}
     "КС-2 · КС-3 · КС-6а",
     "ГЭСН · ФСНБ-2022",
     "СП 34.13330.2021"
-  ]
+  ],
+  "profiNote": "1 объект, 10 ГБ. Годовая −20% · 18 240 ₽. В «Про» за 2 900 ₽ — те же функции, до 5 объектов и 25 ГБ."
 }
 </script>
 <script>
@@ -1317,6 +1339,10 @@ input{font-family:'Onest',sans-serif}
       if (label) label.textContent = t === 'light' ? 'Тёмная' : 'Светлая';
       if (swatch) swatch.style.background = t === 'light'
         ? 'oklch(0.2 0.008 255)' : 'oklch(0.98 0.002 85)';
+      /* Снимки приложения — в теме страницы: у каждого кадра два файла */
+      Array.prototype.forEach.call(document.querySelectorAll('img[data-shot]'), function (img) {
+        img.src = '../public/images/home/' + img.getAttribute('data-shot') + '-' + t + '.png';
+      });
     };
     var saved = null;
     try { saved = localStorage.getItem('komplid_ref_theme'); } catch (e) {}
@@ -1527,7 +1553,7 @@ input{font-family:'Onest',sans-serif}
       + '<div style="margin-top:14px;display:flex;align-items:baseline;gap:7px;white-space:nowrap">'
       + '<span style="font:500 38px/1 ' + DISPLAY + ';letter-spacing:-.035em;color:var(--t1)">' + esc(r.price) + '</span>'
       + '<span style="font:500 13px ' + UI + ';color:var(--t4)">₽ / мес</span></div>'
-      + '<div style="margin-top:11px;font:12.5px/1.5 ' + UI + ';color:var(--t4)">2 объекта, 5 ГБ. Годовая −20% · 18 240 ₽. В «Про» за 2 900 ₽ — документы без лимита, 5 объектов, 25 ГБ и файл для Минстроя.</div>'
+      + '<div style="margin-top:11px;font:12.5px/1.5 ' + UI + ';color:var(--t4)">' + esc(D.profiNote) + '</div>'
       + '<a href="#cta" class="ref-cta" style="margin-top:auto;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:9px;background:var(--acc);color:var(--accT);font:600 14px ' + UI + '">Занять место в бете</a>'
       + '</div></div>';
     pills(host.querySelector('[data-ref="profi-tabs"]'),
@@ -1583,6 +1609,44 @@ input{font-family:'Onest',sans-serif}
     price.innerHTML = '';
     price.appendChild(specialist ? profiWidget() : tariffCards());
   }
+
+  /* ── первый экран: шаги цепочки ────────────────────────────────────── */
+  (function () {
+    var host = $('hero-steps');
+    if (!host) return;
+    var step = 0, timer = null;
+    var theme = function () { return document.documentElement.getAttribute('data-theme') || 'light'; };
+    var show = function (i) {
+      step = i;
+      var st = D.heroSteps[i];
+      Array.prototype.forEach.call(host.children, function (el, n) {
+        var on = n === i;
+        el.style.background = on ? 'var(--acc)' : 'var(--panel)';
+        el.style.borderColor = on ? 'var(--acc)' : 'var(--line2)';
+        el.style.color = on ? 'var(--accT)' : 'var(--t3)';
+      });
+      var web = $('hero-web');
+      web.setAttribute('data-shot', st.web);
+      web.src = '../public/images/home/' + st.web + '-' + theme() + '.png';
+      $('hero-address').textContent = st.address;
+      $('hero-caption-no').textContent = st.no;
+      $('hero-caption').textContent = st.caption;
+      /* На первом шаге говорит телефон — он подсвечен и чуть приподнят */
+      var phone = $('hero-phone');
+      phone.style.boxShadow = (i === 0 ? '0 0 0 2px var(--acc),' : '') + '0 26px 60px var(--shadow)';
+      phone.style.transform = i === 0 ? 'translateY(-4px)' : 'none';
+    };
+    Array.prototype.forEach.call(host.children, function (el, n) {
+      el.addEventListener('click', function () {
+        /* Выбор щелчком выключает автосмену насовсем */
+        if (timer) { clearInterval(timer); timer = null; }
+        show(n);
+      });
+    });
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(function () { show((step + 1) % D.heroSteps.length); }, 4200);
+    }
+  })();
 
   renderStages();
   renderRoles();

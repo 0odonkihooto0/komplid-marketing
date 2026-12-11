@@ -86,9 +86,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     strong: ({ children }) => (
       <strong className="font-semibold text-[var(--ink)]">{children}</strong>
     ),
+    // overflow-wrap:anywhere: формула без пробелов («=ВПР(A2;Лист2!A:F;6;ЛОЖЬ)»)
+    // иначе не переносится и растягивает статью шире экрана телефона. Внутри <pre>
+    // это правило не действует — там white-space: pre и своя прокрутка.
     code: ({ children }) => (
       <code
-        className="rounded px-1.5 py-0.5 font-mono text-[0.85em]"
+        className="rounded px-1.5 py-0.5 font-mono text-[0.85em] [overflow-wrap:anywhere]"
         style={{ background: 'var(--bg-inset)', color: 'var(--ink)' }}
       >
         {children}

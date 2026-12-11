@@ -1,24 +1,46 @@
 import { describe, it, expect } from 'vitest';
-import { readPublicImage } from './public-image';
+import path from 'node:path';
+import { readHomeShot, readPngSize } from './public-image';
 
-describe('readPublicImage', () => {
-  it('читает размеры настоящего PNG из public', () => {
-    expect(readPublicImage('icons/icon-192.png')).toEqual({
-      src: '/icons/icon-192.png',
-      width: 192,
-      height: 192,
-    });
-  });
+const publicFile = (...parts: string[]) => path.join(process.cwd(), 'public', ...parts);
 
-  it('ведущий слэш в пути не мешает', () => {
-    expect(readPublicImage('/icons/icon-512.png')?.src).toBe('/icons/icon-512.png');
+describe('readPngSize', () => {
+  it('читает размеры настоящего PNG', () => {
+    expect(readPngSize(publicFile('icons', 'icon-192.png'))).toEqual({ width: 192, height: 192 });
   });
 
   it('отсутствующий файл — null, а не исключение', () => {
-    expect(readPublicImage('images/home/nothing-here.png')).toBeNull();
+    expect(readPngSize(publicFile('images', 'home', 'nothing-here.png'))).toBeNull();
   });
 
   it('не-PNG отвергается: размеры из него не прочитать', () => {
-    expect(readPublicImage('brand/komplid-mark.svg')).toBeNull();
+    expect(readPngSize(publicFile('brand', 'komplid-mark.svg'))).toBeNull();
+  });
+});
+
+describe('readHomeShot', () => {
+  /** Кадры первого экрана: по два на шаг, в светлой и тёмной теме. */
+  const SHOTS = ['phone-entry', 'phone-aosr', 'phone-ks2', 'web-aosr', 'web-ks2'];
+
+  it('все кадры первого экрана лежат на месте в обеих темах', () => {
+    for (const shot of SHOTS) {
+      for (const theme of ['light', 'dark']) {
+        const image = readHomeShot(`${shot}-${theme}`);
+        expect(image, `${shot}-${theme}.png`).not.toBeNull();
+        expect(image?.src).toBe(`/images/home/${shot}-${theme}.png`);
+      }
+    }
+  });
+
+  it('светлая и тёмная версии кадра одного размера — иначе при смене темы прыгнет вёрстка', () => {
+    for (const shot of SHOTS) {
+      const light = readHomeShot(`${shot}-light`);
+      const dark = readHomeShot(`${shot}-dark`);
+      expect([dark?.width, dark?.height], shot).toEqual([light?.width, light?.height]);
+    }
+  });
+
+  it('нет файла — null', () => {
+    expect(readHomeShot('nothing-here')).toBeNull();
   });
 });

@@ -1,78 +1,76 @@
-import Link from 'next/link';
 import { HeroShowcase } from './HeroShowcase';
 import { SeatsCounter } from './SeatsCounter';
 import { SiteCounters } from './SiteCounters';
-import { HERO_BULLETS } from '@/lib/home-data';
-import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
+import { HERO_COPY, HERO_FACTS } from '@/lib/home-data';
+import { primaryCtaHref, primaryCtaLabel, WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
 
-export function HomeHero() {
+/**
+ * Первый экран: одно обещание, одно доказательство, одно действие.
+ *
+ * Три блока лежат в одной сетке (.hero-grid, раскладка — в globals.css):
+ * текст с кнопками, показ продукта и доводы под кнопками. На широком экране
+ * показ стоит справа во всю высоту; на телефоне он встаёт сразу под кнопки,
+ * а доводы уходят под него — иначе до первого снимка приложения нужно было
+ * листать целый экран.
+ */
+export function HomeHero({ normativCount }: { normativCount: number }) {
   return (
     <div className="grid-bg">
-      {/* Правый отступ нулевой: снимок интерфейса должен уходить за край окна */}
       <div className="hero-bleed">
         <div className="hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow-ref">
-              Закрытая бета
-              <SeatsCounter />
+            <div className="eyebrow-ref hero-eyebrow">
+              <span>{HERO_COPY.audience}</span>
+              <span className="hero-eyebrow__motto">{HERO_COPY.motto}</span>
             </div>
 
-            {/* Прямой ответ «что это» — сразу под заголовком, для AEO */}
-            <h1 className="hero-title">Вся стройка на одном столе.</h1>
+            {/* Заголовок — результат; прямой ответ «что это» — абзацем ниже, для AEO */}
+            <h1 className="hero-title">{HERO_COPY.title}</h1>
 
-            <p
-              style={{
-                margin: '0 0 28px',
-                fontSize: 16.5,
-                lineHeight: 1.55,
-                color: 'var(--t3)',
-                textWrap: 'pretty',
-              }}
-            >
-              «Комплид» ведёт объект от сметы до ввода в эксплуатацию: журнал смены с телефона
-              превращается в АОСР, АОСР — в КС-2. Поля, подписи и связи между документами — как
-              требует приказ Минстроя 344/пр.
-            </p>
+            <p className="hero-sub">{HERO_COPY.subtitle}</p>
 
-            <div style={{ display: 'flex', gap: 11, alignItems: 'center', flexWrap: 'wrap' }}>
+            <div className="hero-actions">
               <a
                 href={primaryCtaHref('https://app.komplid.ru/signup')}
-                className="btn-accent"
-                style={{ height: 50, padding: '0 24px', fontSize: 15, fontWeight: 600 }}
+                className="btn-accent hero-btn"
+                data-goal="cta_click"
+                data-goal-source="hero"
               >
                 {primaryCtaLabel('Попробовать бесплатно')}
                 <span style={{ fontFamily: 'var(--font-mono)' }}>→</span>
               </a>
-              <Link
-                href="/normativ"
-                className="btn-outline"
-                style={{ height: 50, padding: '0 22px', fontSize: 15 }}
-              >
-                Открыть базу СП и ГОСТ
-              </Link>
+              {/* Вторая кнопка оставляет человека на странице: база СП уводила
+                  с главной и по-прежнему стоит в меню и в блоке ниже. */}
+              <a href="#stages" className="btn-outline hero-btn hero-btn--more">
+                Как это работает
+              </a>
             </div>
-
-            <ul className="hero-bullets">
-              {HERO_BULLETS.map((bullet) => (
-                <li key={bullet.text}>
-                  <span
-                    className="hero-bullets__dot"
-                    style={{ background: bullet.tone === 'acc' ? 'var(--acc)' : 'var(--ok)' }}
-                  />
-                  {bullet.text}
-                </li>
-              ))}
-            </ul>
           </div>
 
           <HeroShowcase />
+
+          <div className="hero-proof">
+            <ul className="hero-facts">
+              {HERO_FACTS.map((fact) => (
+                <li key={fact}>
+                  <span className="hero-facts__dot" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+
+            <p className="hero-offer">
+              <span>{WAITLIST_OFFER_SHORT}</span>
+              <SeatsCounter />
+            </p>
+          </div>
         </div>
       </div>
 
       {/* Отбивка «стройплощадка» между героем и счётчиками — как в эталоне */}
       <div className="hatch-rule" />
 
-      <SiteCounters />
+      <SiteCounters normativCount={normativCount} />
     </div>
   );
 }

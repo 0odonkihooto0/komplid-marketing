@@ -9,11 +9,12 @@ import {
 import { company } from '@/lib/company';
 import { OFFER_SECTIONS, OFFER_VERSION } from '@/lib/legal/offer';
 import { WAITLIST_MODE } from '@/lib/waitlist';
+import { seoTitle } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Публичная оферта — условия доступа к сервису Комплид',
+  title: seoTitle('Публичная оферта — условия доступа к сервису Комплид'),
   description:
-    'Публичная оферта на предоставление доступа к сервису «Комплид»: предмет договора, порядок акцепта, оплата, возврат средств, ответственность сторон и реквизиты исполнителя.',
+    'Публичная оферта на доступ к сервису «Комплид»: предмет договора, порядок акцепта, оплата, возврат средств, ответственность сторон и реквизиты исполнителя.',
   alternates: { canonical: 'https://komplid.ru/legal/oferta' },
 };
 

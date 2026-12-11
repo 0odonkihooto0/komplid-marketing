@@ -42,6 +42,13 @@ const nextConfig = {
         destination: '/legal/privacy',
         permanent: true,
       },
+      // До 11.12.2026 в разделе /isup были страницы «XSD-схем» КС-2, КС-3
+      // и исполнительной съёмки с выдуманными полями. Среди XSD исполнительной
+      // документации Минстроя таких схем нет, страницы удалены. Адреса успели
+      // попасть в sitemap, поэтому ведут на хаб раздела, а не в 404.
+      { source: '/isup/ks2', destination: '/isup', permanent: true },
+      { source: '/isup/ks3', destination: '/isup', permanent: true },
+      { source: '/isup/geo', destination: '/isup', permanent: true },
     ];
   },
   async rewrites() {

@@ -1,7 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { seatsPhrase, globalCtaHref, WAITLIST_ANCHOR, WAITLIST_MODE } from './waitlist';
+import {
+  seatsPhrase,
+  globalCtaHref,
+  shouldShowSeats,
+  BETA_SEATS_TOTAL,
+  SEATS_COUNTER_MIN_TAKEN,
+  WAITLIST_ANCHOR,
+  WAITLIST_MODE,
+} from './waitlist';
 
 describe('seatsPhrase', () => {
   it('склоняет единственное число', () => {
@@ -29,6 +37,27 @@ describe('seatsPhrase', () => {
     expect(seatsPhrase(13)).toBe('13 мест');
     expect(seatsPhrase(14)).toBe('14 мест');
     expect(seatsPhrase(111)).toBe('111 мест');
+  });
+});
+
+/**
+ * Остаток мест честен всегда, но показывать его рано — значит сообщать, что
+ * заявок мало. Порог один на весь сайт; тест держит его границы.
+ */
+describe('shouldShowSeats', () => {
+  it('молчит, пока занято меньше порога', () => {
+    expect(shouldShowSeats(BETA_SEATS_TOTAL)).toBe(false);
+    expect(shouldShowSeats(91)).toBe(false);
+    expect(shouldShowSeats(BETA_SEATS_TOTAL - SEATS_COUNTER_MIN_TAKEN + 1)).toBe(false);
+  });
+
+  it('показывает остаток с порога и до последнего места', () => {
+    expect(shouldShowSeats(BETA_SEATS_TOTAL - SEATS_COUNTER_MIN_TAKEN)).toBe(true);
+    expect(shouldShowSeats(1)).toBe(true);
+  });
+
+  it('не обещает мест, когда их не осталось', () => {
+    expect(shouldShowSeats(0)).toBe(false);
   });
 });
 

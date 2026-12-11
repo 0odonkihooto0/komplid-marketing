@@ -4,11 +4,12 @@ import { GLOSSARY_TERMS } from '@/lib/glossariy-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { ItemListSchema } from '@/components/seo/ItemListSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Глоссарий исполнительной документации — термины с примером из практики',
+  title: seoTitle('Глоссарий исполнительной документации — термины стройки'),
   description:
-    'Термины ИД простыми словами: АОСР, АООК, ОЖР, исполнительная схема, захватка, предписание. По каждому — определение, как выглядит на объекте, с чем путают и как называют на стройке.',
+    'Термины ИД простыми словами: АОСР, АООК, ОЖР, исполнительная схема, захватка, предписание. Определение, пример с объекта и с чем путают.',
   alternates: { canonical: 'https://komplid.ru/glossariy' },
 };
 

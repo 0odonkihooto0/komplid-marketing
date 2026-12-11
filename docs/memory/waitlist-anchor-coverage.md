@@ -42,4 +42,4 @@ metadata:
 сборки так: страница, где есть `href="#ranniy-dostup"`, обязана содержать
 и `id="ranniy-dostup"`.
 
-См. также [[prelaunch-status]], [[home-hero-2026-08-22]].
+См. также [[prelaunch-status]], [[home-hero]].

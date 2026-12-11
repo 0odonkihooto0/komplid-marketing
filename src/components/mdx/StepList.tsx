@@ -27,7 +27,13 @@ export function Step({ number, title, children }: StepProps) {
           {number}
         </div>
       </div>
-      <div className="flex-1 pb-4" style={{ borderBottom: '1px solid var(--border)' }}>
+      {/* min-w-0: flex-элемент по умолчанию не уже своего содержимого, и длинная
+          формула Excel в шаге растягивала статью шире экрана телефона.
+          break-words — чтобы такая формула переносилась, а не уезжала за край. */}
+      <div
+        className="min-w-0 flex-1 break-words pb-4"
+        style={{ borderBottom: '1px solid var(--border)' }}
+      >
         <div className="mb-1 font-semibold text-[var(--ink)]">{title}</div>
         <div className="text-sm text-[var(--ink-soft)] [&>p]:mb-2 [&>p:last-child]:mb-0">
           {children}

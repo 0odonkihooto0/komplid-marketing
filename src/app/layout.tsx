@@ -4,6 +4,7 @@ import { MarketingHeader } from '@/components/layout/MarketingHeader';
 import { MarketingFooter } from '@/components/layout/MarketingFooter';
 import { OrganizationSchema } from '@/components/seo/OrganizationSchema';
 import { YandexMetrika } from '@/components/analytics/YandexMetrika';
+import { MetrikaEvents } from '@/components/analytics/MetrikaEvents';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import '@/styles/globals.css';
 
@@ -59,14 +60,9 @@ export const metadata: Metadata = {
     siteName: 'Комплид',
     title: 'Комплид — управление строительными проектами',
     description: 'Вся стройка от сметы до КС-2 в одном контуре',
-    images: [
-      {
-        url: '/og-images/default.png',
-        width: 1200,
-        height: 630,
-        alt: 'Комплид',
-      },
-    ],
+    // images здесь нет намеренно: картинку даёт файл src/app/opengraph-image.tsx.
+    // Пока она была задана в этом объекте, файловая картинка корня не доставалась
+    // вложенным страницам — конфиг layout перебивал её на своём уровне.
   },
   robots: {
     index: true,
@@ -118,6 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main style={{ flex: 1 }}>{children}</main>
         <MarketingFooter />
         <YandexMetrika />
+        <MetrikaEvents />
       </body>
     </html>
   );

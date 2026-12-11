@@ -1,17 +1,18 @@
-import { HERO_COUNTERS } from '@/lib/home-data';
+import { heroCounters } from '@/lib/home-data';
 
 /**
- * Счётчики под героем: как устроен контур объекта — этапы, роли, стороны по ГрК
- * и приказ, по формам которого собираются документы.
+ * Счётчики под героем — четыре довода, которые можно проверить: открытая база
+ * нормативов, все модули в любом тарифе, акты по формам приказа и бесплатные
+ * гости.
  *
- * Значения берутся из HERO_COUNTERS (src/lib/home-data.ts), где первые три
- * считаются из самих наборов данных. Своих чисел здесь нет намеренно: цифра
- * на первом экране не должна расходиться с секциями ниже (CLAUDE.md §21).
+ * Значения собирает heroCounters() (src/lib/home-data.ts): своих чисел здесь нет
+ * намеренно — цифра на первом экране не должна расходиться с секциями ниже
+ * (CLAUDE.md §21). Число документов приходит снаружи, из реестра корпуса.
  */
-export function SiteCounters() {
+export function SiteCounters({ normativCount }: { normativCount: number }) {
   return (
     <div className="counters">
-      {HERO_COUNTERS.map((counter) => (
+      {heroCounters(normativCount).map((counter) => (
         <div key={counter.label}>
           <div className="counter-value">{counter.value}</div>
           <div className="counter-label">{counter.label}</div>

@@ -216,9 +216,9 @@ export const GLOSSARY_TERMS: readonly GlossaryTerm[] = [
         url: '/normativ/sp-126-13330-2017/p-5-12',
       },
       {
-        kind: 'ИСУП',
-        text: 'XSD-схема GEO: отклонение и допуск',
-        url: '/isup/geo',
+        kind: 'Форма',
+        text: 'Исполнительная геодезическая схема: кто подписывает и что прикладывать',
+        url: '/formy/ispolnitelnaya-shema',
       },
     ],
     synonyms: [

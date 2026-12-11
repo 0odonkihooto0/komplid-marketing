@@ -1,18 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { BETA_SEATS_TOTAL, seatsPhrase } from '@/lib/waitlist';
+import { BETA_SEATS_TOTAL, seatsPhrase, shouldShowSeats } from '@/lib/waitlist';
 
 /**
  * Остаток мест в закрытой бете. Число подтягивается с /api/waitlist-seats
  * уже в браузере: страница статическая, и посчитанное при сборке значение
  * застряло бы до следующего деплоя.
  *
- * Пока число не приехало — не показываем ничего. Заглушка вроде «осталось
- * мало мест» была бы ровно тем недостоверным дефицитом, которого мы избегаем.
- *
- * Слово «бета» живёт в надзаголовке рядом, поэтому здесь остаются только места:
- * «34 места из 100».
+ * Показывается не всегда: пока занято меньше SEATS_COUNTER_MIN_TAKEN мест,
+ * компонент не рисует ничего (см. комментарий у константы в src/lib/waitlist.ts).
+ * Заглушка вроде «осталось мало мест» была бы ровно тем недостоверным дефицитом,
+ * которого мы избегаем, — поэтому либо настоящее число, либо тишина.
  */
 export function SeatsCounter() {
   const [left, setLeft] = useState<number | null>(null);
@@ -26,7 +25,7 @@ export function SeatsCounter() {
         if (!cancelled && typeof data?.left === 'number') setLeft(data.left);
       })
       .catch(() => {
-        // Счётчик необязателен: без него секция просто короче.
+        // Счётчик необязателен: без него строка оффера просто короче.
       });
 
     return () => {
@@ -34,7 +33,7 @@ export function SeatsCounter() {
     };
   }, []);
 
-  if (left === null) return null;
+  if (left === null || !shouldShowSeats(left)) return null;
 
   return (
     <>
@@ -51,7 +50,7 @@ export function SeatsCounter() {
         }}
       />
       <span style={{ color: 'var(--t4)' }}>
-        {seatsPhrase(left)} из {BETA_SEATS_TOTAL}
+        осталось {seatsPhrase(left)} из {BETA_SEATS_TOTAL}
       </span>
     </>
   );

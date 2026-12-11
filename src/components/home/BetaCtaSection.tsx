@@ -1,5 +1,6 @@
 import { BetaAccessForm } from '@/components/forms/BetaAccessForm';
 import { SeatsCounter } from './SeatsCounter';
+import { WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
 
 /**
  * Финальный экран главной. Заменяет общий WaitlistSection именно здесь:
@@ -8,6 +9,9 @@ import { SeatsCounter } from './SeatsCounter';
  *
  * Счётчик мест — реальный (`/api/waitlist-seats`), в прототипе на его месте
  * стояла захардкоженная цифра. Выдуманный дефицит — ст. 5 ФЗ «О рекламе».
+ * Остаток показывается только после порога занятых мест (SEATS_COUNTER_MIN_TAKEN),
+ * поэтому надзаголовок держится на оффере, а не на счётчике: до порога
+ * строка не должна оставаться пустой.
  */
 export function BetaCtaSection() {
   return (
@@ -29,6 +33,7 @@ export function BetaCtaSection() {
                 color: 'var(--acc)',
               }}
             >
+              <span>{WAITLIST_OFFER_SHORT}</span>
               <SeatsCounter />
             </div>
 

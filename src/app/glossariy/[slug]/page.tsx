@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { TermBlock, TermUsageList } from '@/components/glossariy/TermSections';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const title = term.abbr ? `${term.abbr} — ${term.term}: что это` : `${term.term}: что это`;
   return {
-    title,
-    description: term.teaser,
+    title: seoTitle(title),
+    description: seoDescription(term.teaser),
     keywords: [term.term, term.abbr, ...term.synonyms].filter(Boolean),
     alternates: { canonical: `https://komplid.ru/glossariy/${slug}` },
   };

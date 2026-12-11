@@ -13,6 +13,7 @@ import { TemplateDownloadForm } from '@/components/forms/TemplateDownloadForm';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WAITLIST_MODE, WAITLIST_OFFER } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 /**
  * Куда ведёт CTA со страницы бланка — по категории каталога.
@@ -40,13 +41,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!tpl) return {};
 
   return {
-    title: tpl.title,
-    description: tpl.description,
+    title: seoTitle(tpl.title),
+    description: seoDescription(tpl.description),
     alternates: { canonical: `https://komplid.ru/shablony/${slug}` },
     openGraph: {
       type: 'website',
       title: tpl.title,
-      description: tpl.description,
+      description: seoDescription(tpl.description),
     },
   };
 }

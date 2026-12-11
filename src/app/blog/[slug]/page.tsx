@@ -14,6 +14,8 @@ import { ShareButtons } from '@/components/blog/ShareButtons';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { seoTitle, seoDescription } from '@/lib/seo';
+import { RSS_PATH, RSS_TITLE } from '@/lib/rss';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -30,10 +32,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   return {
-    title: post.title,
-    description: post.description,
+    title: seoTitle(post.title),
+    description: seoDescription(post.description),
     keywords: post.tags,
-    alternates: { canonical: `https://komplid.ru/blog/${slug}` },
+    alternates: {
+      canonical: `https://komplid.ru/blog/${slug}`,
+      types: { 'application/rss+xml': [{ url: RSS_PATH, title: RSS_TITLE }] },
+    },
     openGraph: {
       type: 'article',
       title: post.title,

@@ -13,148 +13,94 @@ interface HeroProps {
   subtitle: string;
   primaryCta: CtaLink;
   secondaryCta?: CtaLink;
+  /**
+   * Короткие проверяемые факты под кнопками («Данные в РФ · ФЗ-152»).
+   * Нет фактов — нет и строки: подставлять сюда что-то по умолчанию нельзя.
+   */
+  facts?: readonly string[];
+  /** Показ продукта справа — настоящий снимок приложения (RoleShot). Без него — одна колонка. */
+  visual?: React.ReactNode;
   variant?: 'default' | 'compact';
 }
 
-export function Hero({ eyebrow, title, subtitle, primaryCta, secondaryCta, variant = 'default' }: HeroProps) {
-  const paddingY = variant === 'compact' ? '48px 0' : '80px 0 72px';
+function CtaButton({ cta, kind }: { cta: CtaLink; kind: 'primary' | 'secondary' }) {
+  const className = kind === 'primary' ? 'btn-accent' : 'btn-outline';
+  const content =
+    kind === 'primary' ? (
+      <>
+        {cta.label}
+        <ArrowRight size={14} />
+      </>
+    ) : (
+      <>
+        <Play size={13} />
+        {cta.label}
+      </>
+    );
+  // Цель Метрики — только у главной кнопки: вторая ведёт на шаблоны, а не к заявке
+  const goal = kind === 'primary' ? { 'data-goal': 'cta_click', 'data-goal-source': 'role-hero' } : {};
+  return isExternal(cta.href) ? (
+    <a href={cta.href} className={className} {...goal}>
+      {content}
+    </a>
+  ) : (
+    <Link href={cta.href} className={className} {...goal}>
+      {content}
+    </Link>
+  );
+}
 
+/**
+ * Первый экран посадочных (/pto, /prorab, /smetchik) и реферальной страницы.
+ *
+ * До 11.12.2026 под кнопками была зашита строка «★★★★★ 4.8/5 · пробный период
+ * без карты» — рейтинг без единого отзыва и пробный период, которого до запуска
+ * нет. Это ст. 5 ФЗ «О рекламе» на четырёх страницах сразу (CLAUDE.md §21).
+ * Теперь строка собирается только из фактов, которые передала страница.
+ * Справа вместо заглушки «Dashboard Preview» — снимок приложения, если он есть.
+ *
+ * Раскладка — классами в globals.css (.role-hero*): инлайновый grid
+ * не перестроить медиазапросом.
+ */
+export function Hero({
+  eyebrow,
+  title,
+  subtitle,
+  primaryCta,
+  secondaryCta,
+  facts,
+  visual,
+  variant = 'default',
+}: HeroProps) {
   return (
-    <section
-      style={{
-        padding: paddingY,
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      {/* Radial gradient background из design/landing-reference.html секция .hero::before */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: `
-            radial-gradient(1000px 500px at 82% -10%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 60%),
-            radial-gradient(600px 300px at -5% 40%, color-mix(in oklch, var(--info) 12%, transparent), transparent 70%)
-          `,
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
+    <section className={`role-hero${variant === 'compact' ? ' role-hero--compact' : ''}`}>
+      {/* Радиальный фон из design/landing-reference.html, секция .hero::before */}
+      <div aria-hidden="true" className="role-hero__glow" />
 
       <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: variant === 'compact' ? '1fr' : 'clamp(320px, 55%, 680px) 1fr',
-            gap: 48,
-            alignItems: 'center',
-          }}
-        >
+        <div className={visual ? 'role-hero__grid role-hero__grid--visual' : 'role-hero__grid'}>
           <div>
             {eyebrow && <span className="eyebrow">{eyebrow}</span>}
 
-            <h1
-              style={{
-                margin: '18px 0 20px',
-                fontSize: 'clamp(36px, 5.2vw, 64px)',
-                lineHeight: 1.03,
-                letterSpacing: '-0.03em',
-                fontWeight: 500,
-              }}
-            >
-              {title}
-            </h1>
+            <h1 className="role-hero__title">{title}</h1>
 
-            <p
-              style={{
-                maxWidth: 520,
-                fontSize: 16.5,
-                color: 'var(--ink-soft)',
-                lineHeight: 1.55,
-                margin: '0 0 32px',
-              }}
-            >
-              {subtitle}
-            </p>
+            <p className="role-hero__sub">{subtitle}</p>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              {isExternal(primaryCta.href) ? (
-                <a href={primaryCta.href} className="btn-accent">
-                  {primaryCta.label}
-                  <ArrowRight size={14} />
-                </a>
-              ) : (
-                <Link href={primaryCta.href} className="btn-accent">
-                  {primaryCta.label}
-                  <ArrowRight size={14} />
-                </Link>
-              )}
-
-              {secondaryCta && (
-                isExternal(secondaryCta.href) ? (
-                  <a href={secondaryCta.href} className="btn-outline">
-                    <Play size={13} />
-                    {secondaryCta.label}
-                  </a>
-                ) : (
-                  <Link href={secondaryCta.href} className="btn-outline">
-                    <Play size={13} />
-                    {secondaryCta.label}
-                  </Link>
-                )
-              )}
+              <CtaButton cta={primaryCta} kind="primary" />
+              {secondaryCta && <CtaButton cta={secondaryCta} kind="secondary" />}
             </div>
 
-            <div
-              style={{
-                marginTop: 32,
-                paddingTop: 20,
-                borderTop: '1px solid var(--border)',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 20,
-                fontSize: 12,
-                color: 'var(--ink-mute)',
-              }}
-            >
-              <span style={{ color: 'var(--accent-strong)' }}>★★★★★</span>
-              <span>
-                <strong style={{ color: 'var(--ink-soft)', fontWeight: 600 }}>4.8/5</strong>
-                {' · '}пробный период без карты{' · '}данные в РФ
-              </span>
-            </div>
+            {facts && facts.length > 0 && (
+              <ul className="role-hero__facts">
+                {facts.map((fact) => (
+                  <li key={fact}>{fact}</li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          {variant !== 'compact' && (
-            <div
-              aria-hidden="true"
-              style={{
-                background: 'var(--bg-elev)',
-                border: '1px solid var(--border)',
-                borderRadius: 12,
-                boxShadow: 'var(--shadow-3)',
-                overflow: 'hidden',
-                transform: 'perspective(1800px) rotateY(-4deg) rotateX(2deg)',
-                minHeight: 340,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: 11,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink-mute)',
-                }}
-              >
-                Dashboard Preview
-              </span>
-            </div>
-          )}
+          {visual && <div className="role-hero__visual">{visual}</div>}
         </div>
       </div>
     </section>

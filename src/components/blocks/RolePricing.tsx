@@ -201,6 +201,8 @@ export function RolePricing({ eyebrow, title, description, tiers }: RolePricingP
               <a
                 href={primaryCtaHref(tier.ctaHref)}
                 className={tier.featured ? 'btn-accent' : 'btn-outline'}
+                data-goal="pricing_click"
+                data-goal-plan={tier.name}
                 style={{
                   marginTop: 'auto',
                   textAlign: 'center',

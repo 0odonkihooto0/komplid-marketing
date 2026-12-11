@@ -1,5 +1,5 @@
 # ─── Stage 1: builder ───────────────────────────────────────────────────────
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -42,7 +42,7 @@ ENV COMPANY_PRIVACY_EMAIL=$COMPANY_PRIVACY_EMAIL
 RUN npm run build
 
 # ─── Stage 2: runner ────────────────────────────────────────────────────────
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 
@@ -54,6 +54,10 @@ COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
 # content/ читается через fs в runtime (getAllBlogPosts, getAllTemplates и т.д.)
 COPY --from=builder /app/content ./content
+# Шрифты для картинок ссылок (src/lib/og/render.tsx читает их с диска по пути
+# от корня проекта). Картинки собираются на сборке, но запрос к картинке страницы,
+# которой на сборке не было, без этих файлов упал бы.
+COPY --from=builder /app/src/assets ./src/assets
 COPY --from=builder /app/package.json ./package.json
 COPY --from=builder /app/package-lock.json ./package-lock.json
 

@@ -6,7 +6,8 @@ import { getRoleSolution } from '@/lib/solutions-data';
 const ROLE_ID = 'technical-supervisor';
 
 export const metadata: Metadata = {
-  title: 'Замечание не теряется, устранение видно — «Комплид» для технадзора',
+  // absolute: марка стоит в начале заголовка, шаблон layout дописал бы её второй раз
+  title: { absolute: '«Комплид» для технадзора — предписания и сроки устранения' },
   description:
     'Предписания с фото и пином на плане, срок устранения в системе, а не в переписке. Комплект ИД приходит на согласование по ходу работ. Данные в РФ, ФЗ-152.',
   alternates: { canonical: 'https://komplid.ru/solutions/technical-supervisor' },

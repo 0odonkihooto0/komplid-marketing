@@ -78,6 +78,8 @@ export function TariffCards() {
             <a
               href={primaryCtaHref('https://app.komplid.ru/signup')}
               className={t.featured ? 'btn-accent' : 'btn-outline'}
+              data-goal="pricing_click"
+              data-goal-plan={t.name}
               style={{ marginTop: 22 }}
             >
               {t.cta}
