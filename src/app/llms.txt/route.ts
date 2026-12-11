@@ -5,6 +5,7 @@ import { CALCULATORS } from '@/lib/calculators-data';
 import { DOC_FORMS } from '@/lib/formy-data';
 import { GLOSSARY_TERMS } from '@/lib/glossariy-data';
 import { MINSTROY_XML } from '@/lib/proof-data';
+import { withPlural } from '@/lib/plural';
 
 /**
  * /llms.txt — краткая карта сайта для языковых моделей.
@@ -43,11 +44,11 @@ export async function GET(): Promise<Response> {
     '',
     '## Разделы сайта',
     '',
-    `- [Нормативная база](${SITE}/normativ): ${normativ.length} сводов правил с поиском по тексту и постоянной ссылкой на каждый пункт, без регистрации.`,
-    `- [Шаблоны документов](${SITE}/shablony): ${templates.length} бесплатных бланков актов и журналов.`,
-    `- [Формы исполнительной документации](${SITE}/formy): ${DOC_FORMS.length} форм — кто подписывает, что прикладывать, за что возвращают.`,
-    `- [Калькуляторы](${SITE}/kalkulyator): ${CALCULATORS.length} расчётов — материалы, нагрузки, сроки и деньги по договору.`,
-    `- [Глоссарий](${SITE}/glossariy): ${GLOSSARY_TERMS.length} терминов исполнительной документации.`,
+    `- [Нормативная база](${SITE}/normativ): ${withPlural(normativ.length, ['свод', 'свода', 'сводов'])} правил с поиском по тексту и постоянной ссылкой на каждый пункт, без регистрации.`,
+    `- [Шаблоны документов](${SITE}/shablony): ${withPlural(templates.length, ['бесплатный бланк', 'бесплатных бланка', 'бесплатных бланков'])} актов и журналов.`,
+    `- [Формы исполнительной документации](${SITE}/formy): ${withPlural(DOC_FORMS.length, ['форма', 'формы', 'форм'])} — кто подписывает, что прикладывать, за что возвращают.`,
+    `- [Калькуляторы](${SITE}/kalkulyator): ${withPlural(CALCULATORS.length, ['расчёт', 'расчёта', 'расчётов'])} — материалы, нагрузки, сроки и деньги по договору.`,
+    `- [Глоссарий](${SITE}/glossariy): ${withPlural(GLOSSARY_TERMS.length, ['термин', 'термина', 'терминов'])} исполнительной документации.`,
     `- [Схемы Минстроя](${SITE}/isup): как устроены XSD-схемы исполнительной документации.`,
     `- [Блог](${SITE}/blog): инструкции и разборы.`,
     `- [Тарифы](${SITE}/pricing): цены опубликованы, от 1 900 руб. в месяц специалисту.`,
