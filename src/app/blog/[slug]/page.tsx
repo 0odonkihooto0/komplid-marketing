@@ -14,6 +14,7 @@ import { ShareButtons } from '@/components/blog/ShareButtons';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { seoTitle, seoDescription } from '@/lib/seo';
 import { RSS_PATH, RSS_TITLE } from '@/lib/rss';
 
@@ -192,6 +193,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           <RelatedPosts posts={related} />
         </div>
       </article>
+
+      <DocHubLinks path={`/blog/${slug}`} />
 
       <WaitlistSection source="blog-post" />
     </>

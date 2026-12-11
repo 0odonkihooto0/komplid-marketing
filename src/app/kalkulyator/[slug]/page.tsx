@@ -33,6 +33,7 @@ import { PandusCalculator } from '@/components/calculators/PandusCalculator';
 import { LestnitsaCalculator } from '@/components/calculators/LestnitsaCalculator';
 import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { seoTitle, seoDescription } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -191,6 +192,8 @@ export default async function CalcPage({ params }: Props) {
         }}
         secondary={{ label: 'Изучить ИД-Мастер', href: '/pto' }}
       />
+
+      <DocHubLinks path={`/kalkulyator/${slug}`} />
 
       <WaitlistSection source="kalkulyator-item" />
     </>

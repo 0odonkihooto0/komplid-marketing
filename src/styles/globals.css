@@ -1355,6 +1355,53 @@ html:not([data-theme='dark']) .only-dark { display: none; }
   .role-shot-phone { width: min(300px, 82%); }
 }
 
+/* ─── Блок «Всё по документу» (blocks/DocHubLinks.tsx) ───────────────────── */
+
+.doc-hub { padding-top: 8px; }
+
+.doc-hub__title {
+  margin: 14px 0 22px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.doc-hub__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.doc-hub__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line2);
+  background: var(--panel);
+  color: var(--t1);
+  transition: border-color 0.2s;
+}
+
+.doc-hub__card:hover { border-color: var(--acc); color: var(--t1); }
+
+.doc-hub__kind {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+
+.doc-hub__label { font-size: 14.5px; line-height: 1.4; }
+
 /* Счётчики платформы */
 .counters {
   display: grid;

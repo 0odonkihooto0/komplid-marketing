@@ -5,6 +5,7 @@ import { XSD_SCHEMAS, getXsdSchema } from '@/lib/isup-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { SchemaFields, SchemaParts } from '@/components/isup/SchemaSections';
 import { SchemaXml } from '@/components/isup/SchemaXml';
 import { SchemaErrors } from '@/components/isup/SchemaErrors';
@@ -134,6 +135,8 @@ export default async function SchemaPage({ params }: Params) {
           </div>
         </div>
       </section>
+
+      <DocHubLinks path={`/isup/${slug}`} />
 
       <WaitlistSection source={`isup-${slug}`} />
     </>

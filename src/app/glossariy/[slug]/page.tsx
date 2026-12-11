@@ -6,6 +6,7 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { TermBlock, TermUsageList } from '@/components/glossariy/TermSections';
 import { seoTitle, seoDescription } from '@/lib/seo';
 
@@ -140,6 +141,8 @@ export default async function TermPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <DocHubLinks path={`/glossariy/${slug}`} />
 
       <WaitlistSection source={`glossariy-${slug}`} />
     </>

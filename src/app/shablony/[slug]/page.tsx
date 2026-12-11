@@ -13,6 +13,7 @@ import { TemplateDownloadForm } from '@/components/forms/TemplateDownloadForm';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WAITLIST_MODE, WAITLIST_OFFER } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { seoTitle, seoDescription } from '@/lib/seo';
 
 /**
@@ -195,6 +196,8 @@ export default async function ShablonPage({ params }: PageProps) {
           </div>
         </div>
       </article>
+
+      <DocHubLinks path={`/shablony/${slug}`} />
 
       <WaitlistSection source="shablony-item" />
     </>

@@ -5,6 +5,7 @@ import { DOC_FORMS, getDocForm } from '@/lib/formy-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { FormSigners, FormAppendices, FormTimeline, FormReturns } from '@/components/formy/FormSections';
 import { seoTitle, seoDescription } from '@/lib/seo';
 
@@ -169,6 +170,8 @@ export default async function FormPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <DocHubLinks path={`/formy/${slug}`} />
 
       <WaitlistSection source={`formy-${slug}`} />
     </>

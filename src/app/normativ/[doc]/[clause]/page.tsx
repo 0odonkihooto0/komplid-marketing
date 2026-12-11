@@ -13,6 +13,7 @@ import {
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { ClausePractice, ClauseDocs, ClauseReturns } from '@/components/normativ/ClauseSections';
 import { seoTitle, seoDescription } from '@/lib/seo';
 
@@ -133,6 +134,8 @@ export default async function ClausePage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <DocHubLinks path={clauseUrl(item)} />
 
       <WaitlistSection source={`normativ-${item.id}`} />
     </>
