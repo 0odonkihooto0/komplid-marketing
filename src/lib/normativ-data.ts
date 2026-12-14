@@ -12,6 +12,8 @@ export interface NormativDoc {
   title: string;
   snip: string | null;
   publishedAt?: string;
+  /** День, когда изменился HTML страницы; ставит publish.py генератора */
+  modifiedAt?: string;
 }
 
 interface RegistryEntry {
@@ -20,6 +22,7 @@ interface RegistryEntry {
   snip: string | null;
   published?: boolean;
   publishedAt?: string;
+  modifiedAt?: string;
 }
 
 /** Правила категоризации по названию: первый совпавший — категория. */
@@ -100,6 +103,7 @@ export async function getAllNormativDocs(): Promise<NormativDoc[]> {
         title: e.title,
         snip: e.snip ?? null,
         publishedAt: e.publishedAt,
+        modifiedAt: e.modifiedAt,
       }))
       .sort((a, b) => normativNumber(a.designation) - normativNumber(b.designation));
     return cache;

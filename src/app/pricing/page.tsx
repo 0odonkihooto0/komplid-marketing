@@ -5,6 +5,7 @@ import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { OBJECT_MODULES, ORG_MODULES } from '@/lib/home-data';
+import { NORMATIV_SVODOV_GENITIVE } from '@/lib/proof-data';
 
 const TOTAL_MODULES = OBJECT_MODULES.length + ORG_MODULES.length;
 
@@ -35,7 +36,7 @@ const FAQ_ITEMS = [
   {
     question: 'Есть ли бесплатный уровень?',
     answer:
-      'Без регистрации открыты материалы самого сайта: база из 323 сводов правил и ГОСТ с поиском и 22 инженерных калькулятора. В приложении бесплатный уровень есть, но без своих объектов и гостей — это профиль специалиста и комментарии. Бесплатного тарифа для ведения документов и для команд нет: это осознанное решение, чтобы неактивные аккаунты не тянули деньги с платящих.',
+      `Без регистрации открыты материалы самого сайта: база из ${NORMATIV_SVODOV_GENITIVE} с поиском и 22 инженерных калькулятора. В приложении бесплатный уровень есть, но без своих объектов и гостей — это профиль специалиста и комментарии. Бесплатного тарифа для ведения документов и для команд нет: это осознанное решение, чтобы неактивные аккаунты не тянули деньги с платящих.`,
   },
   {
     question: 'Как оплатить и что с закрывающими документами?',

@@ -7,7 +7,7 @@
  * во внешний реестр нет (docs/memory/app-feature-reality.md).
  */
 
-import { MINSTROY_XML } from './proof-data';
+import { MINSTROY_XML, NORMATIV_SVODOV, svodWord } from './proof-data';
 
 // ─── Этапы жизненного цикла объекта ─────────────────────────────────────────
 
@@ -174,7 +174,9 @@ export const ORG_MODULES: readonly Module[] = [
   { no: '16', name: 'Объекты', summary: 'портфель и сравнение строек' },
   { no: '17', name: 'Задачи', summary: 'поручения и сроки после совещания' },
   { no: '18', name: 'Входящие и обмен', summary: 'письма, замечания, передача' },
-  { no: '19', name: 'Библиотека', summary: '323 свода правил, ГОСТ и шаблоны' },
+  // Библиотека приложения — реестр СП, ГОСТ и СНиП; числа здесь нет намеренно:
+  // 349 — это открытая база сайта, состав библиотеки приложения с ней не сверялся
+  { no: '19', name: 'Библиотека', summary: 'своды правил, ГОСТ и шаблоны' },
   { no: '20', name: 'Организации и люди', summary: 'стороны, приказы, реестр специалистов' },
   { no: '21', name: 'Настройки и тариф', summary: 'роли, места, хранилище' },
 ];
@@ -262,7 +264,7 @@ export const NORM_TICKER: readonly string[] = [
 export const TRUST_ITEMS: ReadonlyArray<{ title: string; text: string; href?: string }> = [
   {
     title: 'База нормативки',
-    text: '323 свода правил и ГОСТ с поиском по тексту — открыто без регистрации',
+    text: `${NORMATIV_SVODOV} с поиском по тексту — открыто без регистрации`,
     href: '/normativ',
   },
   {
@@ -355,13 +357,13 @@ export const HERO_STEPS: readonly HeroStep[] = [
  * и стороны никуда не делись — им отданы целые секции ниже.
  *
  * Числа не вписаны руками: 21 считается из наборов модулей, 38 лежит
- * в MINSTROY_XML со ссылкой на место проверки, 323 передаёт вызывающий код
+ * в MINSTROY_XML со ссылкой на место проверки, число сводов правил передаёт вызывающий код
  * из реестра корпуса (здесь его читать нельзя — модуль импортируют клиентские
  * компоненты, а реестр живёт на диске). Гости бесплатны на платных тарифах.
  */
 export function heroCounters(normativCount: number): ReadonlyArray<{ value: string; label: string }> {
   return [
-    { value: String(normativCount), label: 'СП и ГОСТ в открытой базе' },
+    { value: String(normativCount), label: `${svodWord(normativCount)} в открытой базе` },
     { value: String(OBJECT_MODULES.length + ORG_MODULES.length), label: 'модуль — в любом тарифе' },
     { value: String(MINSTROY_XML.total), label: 'видов ИД — в XML по схемам Минстроя' },
     { value: '0 ₽', label: 'гости: заказчик и стройконтроль' },
@@ -380,6 +382,6 @@ export const WAITLIST_BULLETS: readonly string[] = [
   'Акты по приказу 344/пр, КС-2 и КС-3 из объёмов',
   'Журнал смены с телефона — работает без связи',
   'Импорт смет из Гранд-Сметы и РИК, сравнение версий',
-  '323 свода правил и ГОСТ — открыты без регистрации',
+  `${NORMATIV_SVODOV} — открыты без регистрации`,
   'Данные в РФ · ФЗ-152 · оплата картой не нужна',
 ];

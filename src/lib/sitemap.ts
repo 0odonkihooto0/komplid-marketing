@@ -128,7 +128,8 @@ export async function getSitemapSection(section: SitemapSection): Promise<Sitema
       const docs = await getAllNormativDocs();
       return hub('/normativ', docs.map((d) => ({
         url: `${SITE_URL}/normativ/${d.slug}`,
-        lastModified: toDay(d.publishedAt),
+        // modifiedAt ставит publish.py, когда меняется сам HTML документа
+        lastModified: toDay(d.modifiedAt ?? d.publishedAt),
         changeFrequency: 'yearly',
         priority: 0.6,
       })), 'weekly', 0.8);

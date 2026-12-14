@@ -10,6 +10,7 @@ import {
 } from './sitemap';
 import { PAGE_UPDATED_AT } from './sitemap-dates';
 import { getAllTemplates } from '@/content-loader/shablony';
+import { getAllNormativDocs } from './normativ-data';
 
 async function allSections(): Promise<Array<[string, SitemapEntry[]]>> {
   return Promise.all(SITEMAP_SECTIONS.map(async (s) => [s, await getSitemapSection(s)] as [string, SitemapEntry[]]));
@@ -70,6 +71,18 @@ describe('разделы sitemap', () => {
     for (const t of await getAllTemplates()) {
       const expected = (t.modifiedAt ?? t.publishedAt).slice(0, 10);
       expect(entries.get(`${SITE_URL}/shablony/${t.slug}`), t.slug).toBe(expected);
+    }
+  });
+
+  it('свод правил с датой правки отдаёт её, а не дату публикации', async () => {
+    // modifiedAt ставит publish.py генератора, когда меняется HTML документа:
+    // без него поисковик не узнает, что страницу с исправленным названием стоит обойти заново
+    const entries = new Map((await getSitemapSection('normativ')).map((e) => [e.url, e.lastModified]));
+    const docs = await getAllNormativDocs();
+    expect(docs.length).toBeGreaterThan(0);
+    for (const d of docs) {
+      const expected = (d.modifiedAt ?? d.publishedAt ?? '').slice(0, 10);
+      expect(entries.get(`${SITE_URL}/normativ/${d.slug}`), d.slug).toBe(expected);
     }
   });
 

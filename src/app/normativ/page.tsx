@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getAllNormativDocs, getNormativByCategory } from '@/lib/normativ-data';
+import { NORMATIV_COUNT, svodWord } from '@/lib/proof-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { ItemListSchema } from '@/components/seo/ItemListSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
@@ -7,7 +8,7 @@ import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 export const metadata: Metadata = {
   title: 'Своды правил (СП) — тексты с поиском по пунктам',
   description:
-    'База сводов правил для строительства: 323 СП с оглавлением, поиском по пунктам, формулами и таблицами. СП 48, СП 20, СП 63 и другие — без регистрации.',
+    `База сводов правил для строительства: ${NORMATIV_COUNT} СП с оглавлением, поиском по пунктам, формулами и таблицами. СП 48, СП 20, СП 63 и другие — без регистрации.`,
   alternates: { canonical: 'https://komplid.ru/normativ' },
   openGraph: {
     type: 'website',
@@ -49,7 +50,7 @@ export default async function NormativPage() {
             Своды правил (СП) — тексты с поиском и навигацией
           </h1>
           <p className="max-w-2xl text-lg" style={{ color: 'var(--ink-soft)' }}>
-            {docs.length} сводов правил в интерактивном виде: оглавление, поиск по пунктам,
+            {docs.length} {svodWord(docs.length)} в интерактивном виде: оглавление, поиск по пунктам,
             якорные ссылки на каждый пункт, таблицы и формулы из оригинальных изданий.
             Бесплатно и без регистрации.
           </p>
