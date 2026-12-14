@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { WAITLIST_ANCHOR, WAITLIST_OFFER } from '@/lib/waitlist';
+import { reachGoal } from '@/lib/metrika';
 import { PdConsentCheckbox } from './PdConsentCheckbox';
 import { PRIVACY_POLICY_VERSION } from '@/lib/legal/privacy-consent';
 
@@ -73,6 +74,7 @@ export function WaitlistForm({
       });
 
       if (!res.ok) throw new Error(String(res.status));
+      reachGoal('waitlist_submit', { source });
       setDone(true);
     } catch {
       setError('Не удалось отправить заявку. Попробуйте ещё раз или напишите на hello@komplid.ru.');

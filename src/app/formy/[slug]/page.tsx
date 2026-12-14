@@ -5,7 +5,9 @@ import { DOC_FORMS, getDocForm } from '@/lib/formy-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { FormSigners, FormAppendices, FormTimeline, FormReturns } from '@/components/formy/FormSections';
+import { fitTitle, seoTitle, seoDescription } from '@/lib/seo';
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -21,8 +23,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!form) return {};
 
   return {
-    title: `${form.name} (${form.code}) — кто подписывает и когда оформляется`,
-    description: form.summary,
+    title: seoTitle(
+      fitTitle([
+        `${form.name} (${form.code}) — кто подписывает`,
+        `${form.name} (${form.code})`,
+        `${form.code} — кто подписывает и когда оформляется`,
+      ]),
+    ),
+    description: seoDescription(form.summary),
     alternates: { canonical: `https://komplid.ru/formy/${slug}` },
   };
 }
@@ -168,6 +176,8 @@ export default async function FormPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <DocHubLinks path={`/formy/${slug}`} />
 
       <WaitlistSection source={`formy-${slug}`} />
     </>

@@ -14,6 +14,9 @@ import { ShareButtons } from '@/components/blog/ShareButtons';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
+import { seoTitle, seoDescription } from '@/lib/seo';
+import { RSS_PATH, RSS_TITLE } from '@/lib/rss';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -30,10 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return {};
 
   return {
-    title: post.title,
-    description: post.description,
+    title: seoTitle(post.title),
+    description: seoDescription(post.description),
     keywords: post.tags,
-    alternates: { canonical: `https://komplid.ru/blog/${slug}` },
+    alternates: {
+      canonical: `https://komplid.ru/blog/${slug}`,
+      types: { 'application/rss+xml': [{ url: RSS_PATH, title: RSS_TITLE }] },
+    },
     openGraph: {
       type: 'article',
       title: post.title,
@@ -42,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: post.modifiedAt,
       authors: [post.author],
       tags: post.tags,
-      images: post.image ? [{ url: post.image, width: 1200, height: 630 }] : undefined,
+      // images не задаём: карточку с заголовком собирает opengraph-image.tsx рядом
     },
   };
 }
@@ -73,7 +79,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         title={post.title}
         description={post.description}
         url={url}
-        imageUrl={post.image}
+        imageUrl={post.image ? `https://komplid.ru${post.image}` : `${url}/opengraph-image`}
         publishedAt={post.publishedAt}
         modifiedAt={post.modifiedAt}
         authorName={post.author}
@@ -97,7 +103,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             <h1
-              className="mb-5 text-4xl font-semibold leading-tight"
+              className="mb-5 text-[clamp(26px,7vw,36px)] font-semibold leading-tight [overflow-wrap:anywhere] [hyphens:auto]"
               style={{ letterSpacing: '-0.025em', color: 'var(--ink)' }}
             >
               {post.title}
@@ -187,6 +193,8 @@ export default async function BlogPostPage({ params }: PageProps) {
           <RelatedPosts posts={related} />
         </div>
       </article>
+
+      <DocHubLinks path={`/blog/${slug}`} />
 
       <WaitlistSection source="blog-post" />
     </>

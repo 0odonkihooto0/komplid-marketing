@@ -9,9 +9,10 @@ import {
 import { company } from '@/lib/company';
 import { PRIVACY_POLICY_VERSION } from '@/lib/legal/privacy-consent';
 import { PRIVACY_POLICY_SECTIONS } from '@/lib/legal/privacy-policy';
+import { seoTitle } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Политика конфиденциальности — обработка персональных данных',
+  title: seoTitle('Политика конфиденциальности — обработка персональных данных'),
   description:
     'Политика обработки персональных данных сайта komplid.ru по 152-ФЗ: какие данные собираются, на каком основании, сколько хранятся и как отозвать согласие.',
   alternates: { canonical: 'https://komplid.ru/legal/privacy' },

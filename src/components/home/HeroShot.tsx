@@ -1,70 +1,81 @@
 import Image from 'next/image';
 import type { PublicImage } from '@/lib/public-image';
 
-interface HeroShotProps {
-  /** Результат readPublicImage: null, если файла ещё нет в репозитории */
-  image: PublicImage | null;
+/** Один кадр в двух темах: светлый снимок приложения и тёмный. */
+export interface ThemedShot {
+  light: PublicImage | null;
+  dark: PublicImage | null;
   alt: string;
-  /** Ширина отрисовки. Снимок показывается в этом масштабе, а не вписывается в блок. */
-  width: number;
-  /** Во сколько раз плейсхолдер выше своей ширины, пока снимка нет */
-  fallbackRatio: number;
+}
+
+interface HeroShotProps {
+  shot: ThemedShot;
+  /** Какой ширины кадр на разных экранах — по этому браузер выбирает файл */
+  sizes: string;
+  /** Первый кадр грузится сразу: он кандидат на LCP */
   priority?: boolean;
 }
 
 /**
- * Снимок интерфейса на первом экране — или штриховка вместо него.
+ * Снимок интерфейса на первом экране — в той же теме, что и сайт.
  *
- * Снимки кладёт владелец, и до этого момента файлов в репозитории нет. Вместо
- * битой картинки на самом видном месте показываем заштрихованную заглушку тех же
- * пропорций: геометрия героя остаётся проверяемой, а после появления PNG ничего
- * править не нужно — размеры компонент берёт из самого файла.
+ * Обе версии лежат в разметке, лишнюю прячет CSS по html[data-theme]
+ * (.only-light / .only-dark). `<picture>` с prefers-color-scheme не годится:
+ * тема сайта переключается кнопкой и может не совпадать с системной.
+ * Тёмная версия всегда ленивая — пока она скрыта, браузер её не скачивает.
+ *
+ * Если файла нет (снимки переснимаются со стенда, см. scripts/capture-hero-shots.cjs),
+ * вместо битой картинки рисуется штриховка: вёрстка остаётся проверяемой.
  */
-export function HeroShot({ image, alt, width, fallbackRatio, priority }: HeroShotProps) {
-  // Ширина едет через переменную, а не числом в style: инлайновое значение
-  // перебило бы медиазапрос, и на узком экране снимок остался бы обрезанным.
-  const sizing = {
-    '--shot-w': `${width}px`,
-    width: 'var(--shot-w)',
-  } as React.CSSProperties;
+export function HeroShot({ shot, sizes, priority }: HeroShotProps) {
+  const light = shot.light ?? shot.dark;
+  const dark = shot.dark;
 
-  if (!image) {
+  if (!light) {
     return (
       <div
         aria-hidden="true"
         style={{
-          ...sizing,
-          aspectRatio: `1 / ${fallbackRatio}`,
-          backgroundImage:
-            'repeating-linear-gradient(135deg, var(--hatchA) 0 6px, var(--hatchB) 6px 12px)',
+          position: 'absolute',
+          inset: 0,
           display: 'grid',
           placeItems: 'center',
+          backgroundImage:
+            'repeating-linear-gradient(135deg, var(--hatchA) 0 6px, var(--hatchB) 6px 12px)',
+          fontFamily: 'var(--font-mono)',
+          fontSize: 10,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          color: 'var(--t4)',
         }}
       >
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 10,
-            letterSpacing: '0.14em',
-            textTransform: 'uppercase',
-            color: 'var(--t4)',
-          }}
-        >
-          снимок интерфейса
-        </span>
+        снимок интерфейса
       </div>
     );
   }
 
   return (
-    <Image
-      src={image.src}
-      alt={alt}
-      width={image.width}
-      height={image.height}
-      priority={priority}
-      // height: auto обязателен рядом с заданной шириной — иначе снимок исказится
-      style={{ ...sizing, height: 'auto', display: 'block' }}
-    />
+    <>
+      <Image
+        src={light.src}
+        alt={shot.alt}
+        width={light.width}
+        height={light.height}
+        sizes={sizes}
+        priority={priority}
+        className={dark ? 'hero-shot only-light' : 'hero-shot'}
+      />
+      {dark && (
+        <Image
+          src={dark.src}
+          alt={shot.alt}
+          width={dark.width}
+          height={dark.height}
+          sizes={sizes}
+          loading="lazy"
+          className="hero-shot only-dark"
+        />
+      )}
+    </>
   );
 }

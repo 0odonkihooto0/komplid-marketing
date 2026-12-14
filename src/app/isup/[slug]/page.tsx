@@ -5,7 +5,12 @@ import { XSD_SCHEMAS, getXsdSchema } from '@/lib/isup-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
-import { SchemaFields, SchemaXml, SchemaErrors } from '@/components/isup/SchemaSections';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
+import { SchemaFields, SchemaParts } from '@/components/isup/SchemaSections';
+import { SchemaXml } from '@/components/isup/SchemaXml';
+import { SchemaErrors } from '@/components/isup/SchemaErrors';
+import { SchemaCard } from '@/components/isup/SchemaCard';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -20,9 +25,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const schema = getXsdSchema(slug);
   if (!schema) return {};
 
+  // Заголовок и описание заданы в данных: их длину (50 и 155 знаков) держит тест
   return {
-    title: `${schema.h1} — поля и ошибки валидации`,
-    description: schema.teaser,
+    title: seoTitle(schema.metaTitle),
+    description: seoDescription(schema.metaDescription),
     alternates: { canonical: `https://komplid.ru/isup/${slug}` },
   };
 }
@@ -33,6 +39,12 @@ export default async function SchemaPage({ params }: Params) {
   if (!schema) notFound();
 
   const others = XSD_SCHEMAS.filter((s) => s.slug !== slug).slice(0, 3);
+  const chips = [
+    { label: 'Файл схемы', value: schema.xsdFile },
+    { label: 'Корневой элемент', value: schema.rootElement },
+    { label: 'Версия файла схемы', value: schema.schemaVersion ?? 'в файле не указана' },
+    { label: 'Пространство имён', value: schema.namespace },
+  ];
 
   return (
     <>
@@ -47,7 +59,7 @@ export default async function SchemaPage({ params }: Params) {
       <div className="grid-bg">
         <div className="wrap" style={{ paddingTop: 52, paddingBottom: 44 }}>
           <span className="eyebrow-ref">
-            {schema.group} · схема {schema.code} · версия {schema.version}
+            {schema.group} · XSD-схема {schema.code}
           </span>
           <h1
             style={{
@@ -66,11 +78,7 @@ export default async function SchemaPage({ params }: Params) {
           </p>
 
           <div style={{ marginTop: 26, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {[
-              { label: 'Файл', value: schema.fileName },
-              { label: 'Версия схемы', value: schema.version },
-              { label: 'Очередь в пакете', value: String(schema.order) },
-            ].map((chip) => (
+            {chips.map((chip) => (
               <span
                 key={chip.label}
                 style={{
@@ -81,6 +89,7 @@ export default async function SchemaPage({ params }: Params) {
                   fontFamily: 'var(--font-mono)',
                   fontSize: 12,
                   color: 'var(--t3)',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 <span style={{ color: 'var(--t5)' }}>{chip.label}: </span>
@@ -88,9 +97,14 @@ export default async function SchemaPage({ params }: Params) {
               </span>
             ))}
           </div>
+          <p style={{ margin: '16px 0 0', maxWidth: 800, fontSize: 13, lineHeight: 1.55, color: 'var(--t4)' }}>
+            Сведения — по редакции комплекта схем, с которой работает «Комплид». Схемы публикует
+            Минстрой; актуальную редакцию сверяйте на его сайте.
+          </p>
         </div>
       </div>
 
+      <SchemaParts schema={schema} />
       <SchemaFields schema={schema} />
       <SchemaXml schema={schema} />
       <SchemaErrors schema={schema} />
@@ -103,24 +117,26 @@ export default async function SchemaPage({ params }: Params) {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
-          <h2 style={{ fontSize: 22, fontWeight: 600, margin: '0 0 18px' }}>Другие схемы пакета</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 600, margin: '0 0 14px' }}>Что ещё посмотреть?</h2>
+          <p style={{ margin: '0 0 22px', fontSize: 14, lineHeight: 1.7, color: 'var(--t3)' }}>
+            {schema.related.map((link, i) => (
+              <span key={link.href}>
+                {i > 0 && ' · '}
+                <Link href={link.href}>{link.label}</Link>
+              </span>
+            ))}
+            {' · '}
+            <Link href="/isup">Все разобранные схемы</Link>
+          </p>
           <div className="mod-grid mod-grid--3">
             {others.map((s) => (
-              <Link key={s.slug} href={`/isup/${s.slug}`} className="mod-featured">
-                <div className="counter-label" style={{ marginTop: 0, color: 'var(--acc)' }}>
-                  {s.code}
-                </div>
-                <h3 style={{ margin: '10px 0 0', fontSize: 15.5, fontWeight: 500, letterSpacing: 0 }}>
-                  {s.short}
-                </h3>
-                <p style={{ margin: '8px 0 0', fontSize: 12.5, lineHeight: 1.5, color: 'var(--t3)' }}>
-                  {s.teaser}
-                </p>
-              </Link>
+              <SchemaCard key={s.slug} schema={s} />
             ))}
           </div>
         </div>
       </section>
+
+      <DocHubLinks path={`/isup/${slug}`} />
 
       <WaitlistSection source={`isup-${slug}`} />
     </>

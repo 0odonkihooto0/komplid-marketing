@@ -19,7 +19,7 @@ export function HeaderCta({ className, style }: Props) {
   const href = useWaitlistHref(SIGNUP_HREF);
 
   return (
-    <a href={href} className={className} style={style}>
+    <a href={href} className={className} style={style} data-goal="cta_click" data-goal-source="header">
       {primaryCtaLabel('Попробовать')}
     </a>
   );

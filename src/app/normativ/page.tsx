@@ -5,9 +5,9 @@ import { ItemListSchema } from '@/components/seo/ItemListSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 
 export const metadata: Metadata = {
-  title: 'Своды правил (СП) — актуальные тексты с поиском и навигацией',
+  title: 'Своды правил (СП) — тексты с поиском по пунктам',
   description:
-    'База сводов правил для строительства: 320+ СП с оглавлением, поиском по пунктам, формулами и таблицами. СП 48, СП 20, СП 63 и другие — бесплатно, без регистрации.',
+    'База сводов правил для строительства: 323 СП с оглавлением, поиском по пунктам, формулами и таблицами. СП 48, СП 20, СП 63 и другие — без регистрации.',
   alternates: { canonical: 'https://komplid.ru/normativ' },
   openGraph: {
     type: 'website',

@@ -33,6 +33,8 @@ import { PandusCalculator } from '@/components/calculators/PandusCalculator';
 import { LestnitsaCalculator } from '@/components/calculators/LestnitsaCalculator';
 import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -73,15 +75,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!calc) return {};
   const url = `https://komplid.ru/kalkulyator/${slug}`;
   return {
-    // Суффикс «| Комплид» добавляет title.template корневого layout — не дублируем
-    title: calc.title,
-    description: calc.description,
+    // Суффикс « | Комплид» добавляет title.template корневого layout; seoTitle
+    // оставляет его, только если заголовок вместе с ним помещается в сниппет
+    title: seoTitle(calc.title),
+    description: seoDescription(calc.description),
     keywords: calc.keywords,
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
       title: calc.title,
-      description: calc.description,
+      description: seoDescription(calc.description),
       url,
     },
   };
@@ -189,6 +192,8 @@ export default async function CalcPage({ params }: Props) {
         }}
         secondary={{ label: 'Изучить ИД-Мастер', href: '/pto' }}
       />
+
+      <DocHubLinks path={`/kalkulyator/${slug}`} />
 
       <WaitlistSection source="kalkulyator-item" />
     </>

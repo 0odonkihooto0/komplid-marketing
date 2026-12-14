@@ -5,64 +5,84 @@ import {
   ORG_ROLES,
   OBJECT_MODULES,
   ORG_MODULES,
-  HERO_BULLETS,
-  HERO_COUNTERS,
+  HERO_COPY,
+  HERO_FACTS,
+  HERO_STEPS,
+  heroCounters,
 } from './home-data';
+import { findUnshipped } from './claims/not-shipped';
+
+/** Правило честности (CLAUDE.md §21) — общий список в src/lib/claims/not-shipped.ts. */
+function expectNoUnshipped(text: string) {
+  expect(findUnshipped(text)).toEqual([]);
+}
 
 /**
- * Первый экран говорит числами: «5 этапов», «10 ролей», «8 сторон», «21 модуль».
- * Числа берутся из наборов данных, поэтому разъехаться с секциями ниже они не могут,
- * — но могут молча измениться на самой видной части сайта, если кто-то добавит роль
- * или этап. Ожидаемые значения зафиксированы здесь: тест упадёт и заставит принять
- * это решение осознанно, а не обнаружить его на проде.
+ * Числа, которые сайт называет в тексте секций («5 этапов», «10 ролей»,
+ * «8 сторон», «21 модуль»), берутся из наборов данных. Они могут молча
+ * измениться, если кто-то добавит роль или этап, — ожидаемые значения
+ * зафиксированы здесь, чтобы это решение принималось осознанно.
  */
-describe('счётчики первого экрана', () => {
-  it('показывают ровно то, что заявлено в секциях ниже', () => {
-    expect(HERO_COUNTERS.map((c) => c.value)).toEqual([
-      String(STAGES.length),
-      String(SPACE_ROLES.length),
-      String(ORG_ROLES.length),
-      '344/пр',
-    ]);
-  });
-
-  it('совпадают с числами, которые сайт называет в тексте', () => {
+describe('числа, которые сайт называет в тексте', () => {
+  it('этапы, роли и стороны', () => {
     expect(STAGES.length).toBe(5);
     expect(SPACE_ROLES.length).toBe(10);
     expect(ORG_ROLES.length).toBe(8);
   });
 
-  it('у каждого счётчика есть подпись', () => {
-    for (const counter of HERO_COUNTERS) {
-      expect(counter.label.trim().length).toBeGreaterThan(0);
-    }
+  it('модулей 21 — в двух контурах', () => {
+    expect(OBJECT_MODULES.length + ORG_MODULES.length).toBe(21);
   });
 });
 
-describe('буллеты первого экрана', () => {
-  it('их десять и все с текстом', () => {
-    expect(HERO_BULLETS).toHaveLength(10);
-    for (const bullet of HERO_BULLETS) {
-      expect(bullet.text.trim().length).toBeGreaterThan(0);
+describe('счётчики первого экрана', () => {
+  const counters = heroCounters(323);
+
+  it('их четыре, у каждого есть значение и подпись', () => {
+    expect(counters).toHaveLength(4);
+    for (const counter of counters) {
+      expect(counter.value.trim().length).toBeGreaterThan(0);
+      expect(counter.label.trim().length).toBeGreaterThan(0);
     }
   });
 
-  it('«21 модуль» сходится с числом модулей в двух контурах', () => {
-    const total = OBJECT_MODULES.length + ORG_MODULES.length;
-    expect(total).toBe(21);
-    expect(HERO_BULLETS.some((b) => b.text.includes(`${total} модул`))).toBe(true);
+  it('число документов приходит из реестра, а не вписано руками', () => {
+    expect(heroCounters(7)[0]?.value).toBe('7');
+    expect(counters[0]?.value).toBe('323');
   });
 
-  /**
-   * Правило честности (CLAUDE.md §21): на первом экране нельзя обещать то,
-   * чего в приложении нет. Список — из docs/memory/app-feature-reality.md.
-   */
+  it('число модулей сходится с наборами двух контуров', () => {
+    expect(counters[1]?.value).toBe(String(OBJECT_MODULES.length + ORG_MODULES.length));
+  });
+
   it('не обещают непоставленных функций', () => {
-    const notShipped = [/УКЭП/i, /КриптоПро/i, /МЧД/i, /ФГИС ЦС/i, /\b1С\b/, /прям\w* (?:передач|интеграц)/i];
-    for (const bullet of HERO_BULLETS) {
-      for (const pattern of notShipped) {
-        expect(bullet.text).not.toMatch(pattern);
-      }
-    }
+    for (const counter of counters) expectNoUnshipped(`${counter.value} ${counter.label}`);
+  });
+});
+
+describe('тексты первого экрана', () => {
+  it('заголовок называет предмет — исполнительную документацию', () => {
+    // H1 без слов, по которым сайт ищут, уже был: «Вся стройка на одном столе»
+    expect(HERO_COPY.title).toMatch(/исполнительн[а-яё]+ документаци/i);
+  });
+
+  it('заголовок умещается в сниппет и не превращается в абзац', () => {
+    expect(HERO_COPY.title.length).toBeLessThanOrEqual(70);
+  });
+
+  it('фактов под кнопками три — не список на пол-экрана', () => {
+    expect(HERO_FACTS).toHaveLength(3);
+  });
+
+  it('шагов цепочки три, по числу кадров телефона', () => {
+    expect(HERO_STEPS).toHaveLength(3);
+    expect(HERO_STEPS.map((step) => step.no)).toEqual(['01', '02', '03']);
+  });
+
+  it('не обещают непоставленных функций', () => {
+    expectNoUnshipped(HERO_COPY.title);
+    expectNoUnshipped(HERO_COPY.subtitle);
+    for (const fact of HERO_FACTS) expectNoUnshipped(fact);
+    for (const step of HERO_STEPS) expectNoUnshipped(`${step.label} ${step.caption}`);
   });
 });

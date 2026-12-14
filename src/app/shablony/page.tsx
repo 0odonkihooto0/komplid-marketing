@@ -3,17 +3,19 @@ import Link from 'next/link';
 import { getAllTemplates, type TemplateFrontmatter } from '@/content-loader/shablony';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { seoTitle } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Бесплатные шаблоны документов для стройки 2026 — 26 бланков',
+  // Без года и без числа бланков: и то и другое в заголовке устаревает молча
+  title: seoTitle('Бесплатные шаблоны документов для стройки — бланки Word'),
   description:
-    'Бланки исполнительной документации: акты по приказу Минстроя № 344/пр, общий журнал работ, КС-2, КС-3, КС-6а, специальные журналы и акты приёмки. Форматы .docx и .xlsx, без регистрации.',
+    'Бланки исполнительной документации: акты по приказу Минстроя 344/пр, общий журнал работ, КС-2, КС-3, КС-6а, специальные журналы и акты приёмки. Бесплатно.',
   alternates: { canonical: 'https://komplid.ru/shablony' },
   openGraph: {
     type: 'website',
     title: 'Бесплатные шаблоны строительной документации',
     description:
-      'Акты по приказу № 344/пр, общий журнал работ, формы КС, специальные журналы и акты приёмки — 26 бланков. Скачать бесплатно.',
+      'Акты по приказу 344/пр, общий журнал работ, формы КС, специальные журналы и акты приёмки. Скачать бесплатно.',
   },
 };
 

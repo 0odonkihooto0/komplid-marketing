@@ -9,6 +9,7 @@ import {
   type SitemapEntry,
 } from './sitemap';
 import { PAGE_UPDATED_AT } from './sitemap-dates';
+import { getAllTemplates } from '@/content-loader/shablony';
 
 async function allSections(): Promise<Array<[string, SitemapEntry[]]>> {
   return Promise.all(SITEMAP_SECTIONS.map(async (s) => [s, await getSitemapSection(s)] as [string, SitemapEntry[]]));
@@ -61,6 +62,14 @@ describe('разделы sitemap', () => {
       const [hubEntry, ...children] = await getSitemapSection(section);
       expect(hubEntry!.url).toBe(`${SITE_URL}/${section}`);
       for (const c of children) expect(hubEntry!.lastModified! >= c.lastModified!, c.url).toBe(true);
+    }
+  });
+
+  it('шаблон с датой правки отдаёт её, а не дату публикации', async () => {
+    const entries = new Map((await getSitemapSection('shablony')).map((e) => [e.url, e.lastModified]));
+    for (const t of await getAllTemplates()) {
+      const expected = (t.modifiedAt ?? t.publishedAt).slice(0, 10);
+      expect(entries.get(`${SITE_URL}/shablony/${t.slug}`), t.slug).toBe(expected);
     }
   });
 

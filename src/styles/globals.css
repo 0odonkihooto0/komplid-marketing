@@ -888,104 +888,200 @@ img {
 }
 
 /* ─── Первый экран ───────────────────────────────────────────────────────────
-   Раскладка героя целиком здесь, а не инлайном в компоненте: правый снимок
-   намеренно шире своей колонки и уходит за край окна, и все брейкпоинты этого
-   выезда должны читаться в одном месте. */
+   Раскладка героя целиком здесь, а не инлайном в компоненте: инлайновый style
+   перебивает медиазапрос, и всё, что должен уметь менять брейкпоинт, обязано
+   быть классом (см. docs/memory/home-hero-2026-08-22.md).
+
+   Три блока в одной сетке: текст с кнопками (copy), показ продукта (show)
+   и доводы под кнопками (proof). На широком экране показ стоит справа во всю
+   высоту; с 1100px блоки идут столбцом, и показ встаёт сразу под кнопки —
+   на телефоне край снимка должен быть виден уже на первом экране. */
 
 .hero-bleed {
-  /* Справа отступа нет — за этот край уходит снимок интерфейса */
-  padding: 56px 0 52px 48px;
+  padding: 52px 48px 54px;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(560px, 0.8fr) minmax(0, 1fr);
-  gap: 34px;
+  grid-template-columns: minmax(380px, 500px) minmax(0, 1fr);
+  /* Пустые строки-распорки сверху и снизу центрируют текст по высоте показа:
+     показ выше текста, и прижатый к верху текст оставлял под собой дыру */
+  grid-template-areas:
+    '.     show'
+    'copy  show'
+    'proof show'
+    '.     show';
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 46px;
   align-items: start;
+  max-width: 1500px;
+  margin: 0 auto;
 }
 
-.hero-copy { max-width: 560px; }
+.hero-copy  { grid-area: copy; }
+.hero-show  { grid-area: show; }
+.hero-proof { grid-area: proof; }
+
+/* Надзаголовок из двух половин: кому (амброй) и фирменная строка (приглушённо) */
+.hero-eyebrow { flex-wrap: wrap; row-gap: 6px; }
+
+.hero-eyebrow__motto {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--t4);
+}
+
+.hero-eyebrow__motto::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line3);
+}
 
 .hero-title {
-  margin: 22px 0 18px;
+  margin: 20px 0 18px;
   font-family: var(--font-display);
-  font-size: 40px;
-  line-height: 1.05;
+  /* Geologica — широкий шрифт: размер подобран так, чтобы заголовок вставал
+     в три строки колонки, а не в четыре. Колонку шире делать нельзя — она
+     отнимает ширину у окна с интерфейсом, а его текст должен читаться. */
+  font-size: 34px;
+  line-height: 1.1;
   font-weight: 500;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.036em;
   color: var(--t1);
+  text-wrap: balance;
 }
 
-/* В одну строку заголовок помещается только на широком экране */
-@media (min-width: 1101px) {
-  .hero-title { white-space: nowrap; }
+.hero-sub {
+  margin: 0 0 26px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--t3);
+  text-wrap: pretty;
 }
 
-.hero-bullets {
-  margin: 28px 0 0;
-  padding: 20px 0 0;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+}
+
+.hero-btn {
+  height: 50px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero-proof { padding-top: 26px; }
+
+.hero-facts {
+  margin: 0;
+  padding: 18px 0 0;
   border-top: 1px solid var(--line);
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 22px;
 }
 
-.hero-bullets li {
+.hero-facts li {
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13px;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
   line-height: 1.35;
   color: var(--t3);
 }
 
-.hero-bullets__dot {
+.hero-facts__dot {
   flex: none;
-  margin-top: 6px;
   width: 5px;
   height: 5px;
   border-radius: 50%;
+  background: var(--ok);
 }
 
-.hero-showcase {
-  display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
-  column-gap: 18px;
-  row-gap: 14px;
-  align-items: start;
-}
-
-.hero-showcase__label {
+.hero-offer {
+  margin: 16px 0 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
+  gap: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc);
 }
 
-.hero-showcase__phone {
+/* ── Показ продукта: шаги, окно, телефон ── */
+
+.hero-show { min-width: 0; }
+
+.hero-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
-  flex-direction: column;
-  gap: 11px;
-  width: 184px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.hero-showcase__web {
+.hero-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  background: var(--panel);
+  color: var(--t3);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hero-step:hover { border-color: var(--acc); color: var(--t1); }
+
+.hero-step[aria-pressed='true'] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--accT);
+}
+
+.hero-step__no {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+/* Сцена: окно во всю ширину, телефон внахлёст в левом нижнем углу.
+   Левое поле сцены — место, куда телефон выступает за окно; под остальной его
+   частью в снимке лежит полоска меню приложения, а не содержимое. */
+.hero-stage {
+  /* --phone-out — на сколько телефон выступает за левый край окна; остальной
+     его шириной он лежит на полоске меню приложения, не на содержимом */
+  --phone-w: 204px;
+  --phone-out: 132px;
   position: relative;
-  height: 472px;
+  margin-top: 16px;
+  padding: 0 0 34px var(--phone-out);
 }
 
-/* Рамка браузера. Ширина больше колонки, правой границы нет: снимок продолжается
-   за краем окна, и обрезает его переполнение секции, а не сама рамка. */
+/* Рамка браузера. Стоит обычным блоком внутри сцены: раньше она была шире своей
+   колонки и уезжала за край окна — снимок читался как обрезанный. */
 .browser-frame {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(100% + 130px);
   border: 1px solid var(--line3);
-  border-right: none;
-  border-radius: 12px 0 0 12px;
+  border-radius: 12px;
   background: var(--panel);
   box-shadow: 0 34px 90px var(--shadow);
   overflow: hidden;
@@ -1002,6 +1098,7 @@ img {
 }
 
 .browser-frame__dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -1021,75 +1118,289 @@ img {
   text-overflow: ellipsis;
 }
 
-.browser-frame__viewport {
+.hero-window__viewport {
   position: relative;
-  height: 436px;
+  aspect-ratio: 934 / 560;
   overflow: hidden;
+  background: var(--panel);
 }
 
-/* Снимок лежит поверх окна и обрезается им: видно верх интерфейса
-   в натуральную величину, а не всю страницу целиком. */
-.browser-frame__shot {
+/* Кадры лежат стопкой и проявляются по одному */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.hero-frame[data-active='true'] { opacity: 1; }
+
+.hero-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Снимок в теме сайта: вторая версия спрятана, пока тема не переключена */
+html[data-theme='dark'] .only-light { display: none; }
+html:not([data-theme='dark']) .only-dark { display: none; }
+
+.hero-phone {
   position: absolute;
   left: 0;
-  top: 0;
+  bottom: 0;
+  width: var(--phone-w);
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--tick);
+  border: 1px solid var(--line3);
+  box-shadow: 0 26px 60px var(--shadow);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
 
-.hero-callout {
-  position: absolute;
-  left: 110px;
-  top: 56px;
+/* Шаг «запись смены»: говорит телефон — он подсвечен и чуть приподнят */
+.hero-phone[data-lit='true'] {
+  box-shadow: 0 0 0 2px var(--acc), 0 26px 60px var(--shadow);
+  transform: translateY(-4px);
+}
+
+.hero-phone__screen {
+  position: relative;
+  aspect-ratio: 390 / 760;
+  border-radius: 25px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+/* На широком экране телефон всегда показывает запись смены: акты и КС-2
+   видны в окне рядом. Лишние кадры убраны из потока — тогда браузер их
+   не скачивает (ленивые картинки без бокса не грузятся). */
+@media (min-width: 761px) {
+  .hero-phone .hero-frame { display: none; }
+  .hero-phone .hero-frame:first-child { display: block; opacity: 1; }
+}
+
+.hero-caption {
+  margin: 0;
+  min-height: 42px;
   display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 13px;
-  border-radius: 9px;
-  white-space: nowrap;
-  background: var(--bg2);
-  border: 1px solid var(--acc);
-  box-shadow: 0 14px 34px var(--shadow);
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--t3);
+}
+
+.hero-caption__no {
+  flex: none;
+  margin-top: 3px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 500;
-  color: var(--t1);
+  letter-spacing: 0.12em;
+  color: var(--acc);
 }
 
-.hero-callout > span:first-child { flex: none; }
-
-/* 1100px — телефон уже не помещается рядом с рамкой браузера, остаётся веб */
-@media (max-width: 1100px) {
-  .hero-showcase { grid-template-columns: minmax(0, 1fr); }
-  .hero-showcase__phone,
-  .hero-showcase__label--phone { display: none; }
+/* Ноутбуки: колонка текста уже, телефон меньше — ширина уходит окну */
+@media (max-width: 1366px) {
+  .hero-grid { grid-template-columns: minmax(360px, 440px) minmax(0, 1fr); column-gap: 40px; }
+  .hero-title { font-size: 30px; }
+  .hero-btn { padding: 0 19px; }
+  .hero-stage { --phone-w: 184px; --phone-out: 124px; }
 }
 
-/* 980px — иллюстрация уходит под текст и перестаёт вылезать за край */
-@media (max-width: 980px) {
-  .hero-bleed { padding: 48px 48px 52px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hero-copy { max-width: none; }
-  .hero-title { font-size: 36px; }
-  .hero-showcase__web { height: auto; }
-
-  .browser-frame {
-    position: static;
-    width: 100%;
-    border-right: 1px solid var(--line3);
-    border-radius: 12px;
+/* 1200px — колонки складываются: показ встаёт под кнопки, доводы — под показ */
+@media (max-width: 1200px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'copy'
+      'show'
+      'proof';
+    grid-template-rows: auto;
+    row-gap: 30px;
   }
 
-  /* Снимок перестаёт быть обрезанным куском и вписывается целиком:
-     обрезать нечего, поэтому и высота, и позиционирование — обычные */
-  .browser-frame__viewport { --shot-w: 100%; height: auto; }
-  .browser-frame__shot { position: static; }
-  .hero-callout { display: none; }
+  .hero-copy { max-width: 700px; }
+  .hero-proof { padding-top: 0; }
+  .hero-title { font-size: clamp(30px, 4.4vw, 40px); }
+  .hero-stage { --phone-w: 204px; --phone-out: 112px; max-width: 980px; }
 }
 
-@media (max-width: 640px) {
-  .hero-bleed { padding: 36px 16px 40px; }
-  .hero-title { font-size: 30px; }
-  .hero-bullets { grid-template-columns: minmax(0, 1fr); }
+/* 760px — окна нет, шаги листает сам телефон */
+@media (max-width: 760px) {
+  .hero-bleed { padding: 34px 16px 40px; }
+  .hero-grid { row-gap: 24px; }
+  .hero-sub { font-size: 16px; margin-bottom: 22px; }
+  .hero-btn { flex: 1 1 auto; justify-content: center; }
+  /* Вторая кнопка ведёт к показу, а он на телефоне стоит сразу под первой:
+     лишняя строка только отодвигала бы снимок за край первого экрана */
+  .hero-btn--more { display: none; }
+
+  .hero-window { display: none; }
+
+  .hero-stage {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-title { font-size: 29px; }
+
+  .hero-phone {
+    position: relative;
+    width: min(300px, 82%);
+  }
+
+  .hero-phone[data-lit='true'] { transform: none; }
+
+  .hero-steps { justify-content: center; flex-wrap: nowrap; gap: 5px; }
+  .hero-step { height: 34px; padding: 0 10px; gap: 6px; font-size: 12.5px; white-space: nowrap; }
+  .hero-caption { margin-top: 14px; justify-content: center; text-align: left; }
+  .hero-facts { flex-direction: column; gap: 9px; }
 }
+
+/* ─── Первый экран посадочных (blocks/Hero.tsx) ─────────────────────────────
+   Раскладка классами, а не инлайном: колонки должны складываться медиазапросом. */
+
+.role-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 72px;
+}
+
+.role-hero--compact { padding: 48px 0; }
+
+.role-hero__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1000px 500px at 82% -10%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(600px 300px at -5% 40%, color-mix(in oklch, var(--info) 12%, transparent), transparent 70%);
+}
+
+.role-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; align-items: center; }
+
+.role-hero__grid--visual { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); }
+
+.role-hero__title {
+  margin: 18px 0 20px;
+  font-size: clamp(36px, 5.2vw, 64px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+/* Рядом со снимком заголовок мельче — иначе колонка текста не помещается */
+.role-hero__grid--visual .role-hero__title { font-size: clamp(34px, 3.6vw, 52px); }
+
+.role-hero__sub {
+  max-width: 520px;
+  margin: 0 0 32px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.role-hero__facts {
+  margin: 32px 0 0;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.role-hero__facts li { display: flex; align-items: center; gap: 9px; }
+
+.role-hero__facts li::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.role-hero__visual { min-width: 0; display: flex; justify-content: center; }
+
+.role-shot-web { width: 100%; }
+
+.role-shot-web__viewport { position: relative; aspect-ratio: 934 / 560; overflow: hidden; background: var(--panel); }
+
+.role-shot-phone {
+  width: 280px;
+  padding: 6px;
+  border-radius: 34px;
+  background: var(--tick);
+  border: 1px solid var(--line3);
+  box-shadow: 0 26px 60px var(--shadow);
+}
+
+.role-shot-phone__screen {
+  position: relative;
+  aspect-ratio: 390 / 760;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+@media (max-width: 980px) {
+  .role-hero__grid--visual { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .role-shot-phone { width: min(300px, 82%); }
+}
+
+/* ─── Блок «Всё по документу» (blocks/DocHubLinks.tsx) ───────────────────── */
+
+.doc-hub { padding-top: 8px; }
+
+.doc-hub__title {
+  margin: 14px 0 22px;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.doc-hub__grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.doc-hub__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line2);
+  background: var(--panel);
+  color: var(--t1);
+  transition: border-color 0.2s;
+}
+
+.doc-hub__card:hover { border-color: var(--acc); color: var(--t1); }
+
+.doc-hub__kind {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+
+.doc-hub__label { font-size: 14.5px; line-height: 1.4; }
 
 /* Счётчики платформы */
 .counters {

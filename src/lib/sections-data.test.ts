@@ -1,7 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { DOC_FORMS, getDocForm, FORM_SECTIONS } from './formy-data';
 import { GLOSSARY_TERMS, getGlossaryTerm, TERM_CATEGORIES } from './glossariy-data';
-import { XSD_SCHEMAS, getXsdSchema, SCHEMA_GROUPS } from './isup-data';
+import {
+  XSD_SCHEMAS,
+  getXsdSchema,
+  SCHEMA_GROUPS,
+  ISUP_HUB_FAQ,
+  MINSTROY_XML_KINDS,
+  MINSTROY_XML_KIND_GROUPS,
+} from './isup-data';
 import { ROLE_SOLUTIONS, getRoleSolution } from './solutions-data';
 import {
   SP_CLAUSES,
@@ -122,6 +129,58 @@ describe('схемы ИСУП', () => {
     expect(getXsdSchema('aosr')).toBeDefined();
     expect(getXsdSchema('нет-такой')).toBeUndefined();
   });
+
+  it('разобраны только схемы, которые есть среди XSD исполнительной документации', () => {
+    // КС-2, КС-3 и «исполнительная съёмка» были страницами с выдуманными полями:
+    // таких схем у Минстроя в составе ИД нет. Адреса перенаправлены в next.config.mjs.
+    expect(XSD_SCHEMAS.map((s) => s.slug).sort()).toEqual(['aogroks', 'aook', 'aosr', 'aousito', 'ozhr', 'zhvk']);
+    for (const gone of ['ks2', 'ks3', 'geo']) expect(getXsdSchema(gone), gone).toBeUndefined();
+  });
+
+  it('у схемы названы файл, корневой элемент и пространство имён', () => {
+    for (const schema of XSD_SCHEMAS) {
+      expect(schema.xsdFile, schema.slug).toMatch(/\.xsd$/);
+      expect(schema.rootElement, schema.slug).toMatch(/^[A-Za-z]+$/);
+      expect(schema.namespace, schema.slug).toMatch(/^http:\/\/.+\.xsd$/);
+      // Фрагмент открывается корневым элементом одной из схем комплекта
+      const roots = [schema.rootElement, ...(schema.parts ?? []).map((p) => p.root)];
+      expect(roots.some((r) => schema.xml[0]?.text.startsWith(`<cf:${r} `)), schema.slug).toBe(true);
+    }
+  });
+
+  it('заголовок и описание для поиска укладываются в 50 и 155 знаков', () => {
+    for (const schema of XSD_SCHEMAS) {
+      expect(schema.metaTitle.length, schema.metaTitle).toBeLessThanOrEqual(50);
+      expect(schema.metaDescription.length, schema.metaDescription).toBeLessThanOrEqual(155);
+    }
+  });
+
+  it('вопросов не меньше пяти — на хабе и на каждой странице схемы', () => {
+    expect(ISUP_HUB_FAQ.length).toBeGreaterThanOrEqual(5);
+    for (const schema of XSD_SCHEMAS) {
+      expect(schema.faq.length, schema.slug).toBeGreaterThanOrEqual(5);
+    }
+  });
+
+  it('связанные материалы ведут на существующие страницы', () => {
+    for (const schema of XSD_SCHEMAS) {
+      expect(schema.related.length, schema.slug).toBeGreaterThanOrEqual(3);
+      for (const link of schema.related) {
+        const [, section, target] = link.href.split('/');
+        if (section === 'formy') expect(getDocForm(target ?? ''), link.href).toBeDefined();
+        if (section === 'glossariy') expect(getGlossaryTerm(target ?? ''), link.href).toBeDefined();
+        expect(link.href.startsWith('/'), link.href).toBe(true);
+        expect(link.href, schema.slug).not.toMatch(/^\/isup\/(ks2|ks3|geo)/);
+      }
+    }
+  });
+
+  it('число видов документов складывается из проверенных частей', () => {
+    // 5 актов освидетельствования + 15 актов испытаний + 7 видов иной ИД + 11 журналов
+    const sum = MINSTROY_XML_KIND_GROUPS.reduce((acc, g) => acc + g.count, 0);
+    expect(sum).toBe(MINSTROY_XML_KINDS);
+    expect(MINSTROY_XML_KINDS).toBe(38);
+  });
 });
 
 describe('ролевые решения', () => {
@@ -165,8 +224,8 @@ describe('пункты сводов правил', () => {
   });
 
   it('номер пункта переводится в адрес однозначно', () => {
-    const clause = SP_CLAUSES.find((c) => c.clause === '6.13');
-    expect(clause && clauseUrlPart(clause)).toBe('p-6-13');
+    const clause = SP_CLAUSES.find((c) => c.clause === '14.5.8');
+    expect(clause && clauseUrlPart(clause)).toBe('p-14-5-8');
   });
 
   it('пункт находится по адресу, из которого собран', () => {
@@ -190,10 +249,5 @@ describe('пункты сводов правил', () => {
     }
   });
 
-  it('СП 70 помечен как отсутствующий в корпусе', () => {
-    // Документа в корпусе нет, поэтому ссылки на его страницу быть не должно —
-    // иначе хлебная крошка ведёт в 404.
-    expect(CLAUSE_DOCS['sp-70']?.slug).toBeNull();
-    expect(CLAUSE_DOCS['sp-48']?.slug).toBe('sp-48-13330-2019');
-  });
+  // Сверка номеров и цитат с корпусом — в normativ-clauses.test.ts
 });

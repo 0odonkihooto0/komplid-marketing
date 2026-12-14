@@ -4,6 +4,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { PdConsentCheckbox } from './PdConsentCheckbox';
 import { PRIVACY_POLICY_VERSION } from '@/lib/legal/privacy-consent';
 import { WAITLIST_ANCHOR } from '@/lib/waitlist';
+import { reachGoal } from '@/lib/metrika';
 
 type Channel = 'email' | 'phone';
 
@@ -57,6 +58,7 @@ export function BetaAccessForm() {
       });
 
       if (!res.ok) throw new Error(String(res.status));
+      reachGoal('waitlist_submit', { source: 'homepage-cta' });
       setDone(true);
     } catch {
       setError('Не удалось отправить заявку. Попробуйте ещё раз или напишите на hello@komplid.ru.');

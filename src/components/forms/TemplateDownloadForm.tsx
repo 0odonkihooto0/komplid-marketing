@@ -6,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { requestTemplateDownload, TemplateDownloadError } from '@/lib/template-download';
 import { WAITLIST_MODE, WAITLIST_OFFER } from '@/lib/waitlist';
+import { reachGoal } from '@/lib/metrika';
 import { PdConsentCheckbox } from './PdConsentCheckbox';
 import { PRIVACY_POLICY_VERSION } from '@/lib/legal/privacy-consent';
 
@@ -58,6 +59,9 @@ export function TemplateDownloadForm({ slug, filename }: Props) {
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      reachGoal('template_download', { template: slug });
+      // Галка «хочу ранний доступ» в этой же форме — та же заявка, что и в остальных
+      if (earlyAccess) reachGoal('waitlist_submit', { source: `template:${slug}` });
       setDone(true);
     } catch (err) {
       // Не-OK ответ API и сетевой сбой различаем для понятного текста.

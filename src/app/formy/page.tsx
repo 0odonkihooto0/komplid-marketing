@@ -5,11 +5,12 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { ItemListSchema } from '@/components/seo/ItemListSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Формы исполнительной документации — какие нужны и кто подписывает',
+  title: seoTitle('Формы исполнительной документации — кто подписывает'),
   description:
-    'Реестр форм ИД: АОСР, АООК, общий журнал работ, исполнительные схемы, протоколы. По каждой форме — кто подписывает, какие приложения обязательны, когда оформляется и из-за чего возвращают.',
+    'Формы ИД: АОСР, АООК, общий журнал работ, исполнительные схемы, протоколы. По каждой — кто подписывает, какие приложения обязательны и за что возвращают.',
   alternates: { canonical: 'https://komplid.ru/formy' },
 };
 

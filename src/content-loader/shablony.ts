@@ -8,6 +8,8 @@ export interface TemplateFrontmatter {
   description: string;
   slug: string;
   publishedAt: string;
+  /** Дата последней правки текста страницы — её берёт sitemap (CLAUDE.md §15 п. 8) */
+  modifiedAt?: string;
   filename: string;
   format: string;
   formats?: string[];

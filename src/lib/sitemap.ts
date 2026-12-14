@@ -106,7 +106,8 @@ export async function getSitemapSection(section: SitemapSection): Promise<Sitema
       const templates = await getAllTemplates();
       return hub('/shablony', templates.map((t) => ({
         url: `${SITE_URL}/shablony/${t.slug}`,
-        lastModified: toDay(t.publishedAt),
+        // Правили текст страницы — дата правки, иначе lastmod занижен (так было до 11.12.2026)
+        lastModified: toDay(t.modifiedAt ?? t.publishedAt),
         changeFrequency: 'monthly',
         priority: 0.7,
       })), 'weekly', 0.8);

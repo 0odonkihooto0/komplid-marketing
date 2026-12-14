@@ -3,12 +3,16 @@ import Link from 'next/link';
 import { getAllBlogPosts } from '@/content-loader/blog';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { RSS_PATH, RSS_TITLE } from '@/lib/rss';
 
 export const metadata: Metadata = {
-  title: 'Блог — исполнительная документация, сметы, стройконтроль',
+  title: 'Блог об исполнительной документации и сметах',
   description:
     'Гайды для инженеров стройки: шаблоны АОСР и ОЖР, сравнение смет, нормативы Минстроя и Ростехнадзора.',
-  alternates: { canonical: 'https://komplid.ru/blog' },
+  alternates: {
+    canonical: 'https://komplid.ru/blog',
+    types: { 'application/rss+xml': [{ url: RSS_PATH, title: RSS_TITLE }] },
+  },
 };
 
 export default async function BlogPage() {

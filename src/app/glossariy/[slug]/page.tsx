@@ -6,7 +6,9 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { TermBlock, TermUsageList } from '@/components/glossariy/TermSections';
+import { fitTitle, seoTitle, seoDescription } from '@/lib/seo';
 
 interface Params {
   params: Promise<{ slug: string }>;
@@ -21,10 +23,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const term = getGlossaryTerm(slug);
   if (!term) return {};
 
-  const title = term.abbr ? `${term.abbr} — ${term.term}: что это` : `${term.term}: что это`;
+  // Длинное название не должно резаться поисковиком посередине: сначала теряем
+  // хвост «: что это», потом расшифровку, аббревиатура остаётся всегда
+  const title = term.abbr
+    ? fitTitle([
+        `${term.abbr} — ${term.term}: что это`,
+        `${term.abbr} — ${term.term}`,
+        `${term.abbr}: что это за документ`,
+        `${term.abbr} — что это`,
+      ])
+    : fitTitle([`${term.term}: что это`, term.term]);
   return {
-    title,
-    description: term.teaser,
+    title: seoTitle(title),
+    description: seoDescription(term.teaser),
     keywords: [term.term, term.abbr, ...term.synonyms].filter(Boolean),
     alternates: { canonical: `https://komplid.ru/glossariy/${slug}` },
   };
@@ -139,6 +150,8 @@ export default async function TermPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      <DocHubLinks path={`/glossariy/${slug}`} />
 
       <WaitlistSection source={`glossariy-${slug}`} />
     </>

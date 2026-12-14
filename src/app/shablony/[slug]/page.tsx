@@ -13,6 +13,8 @@ import { TemplateDownloadForm } from '@/components/forms/TemplateDownloadForm';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WAITLIST_MODE, WAITLIST_OFFER } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DocHubLinks } from '@/components/blocks/DocHubLinks';
+import { seoTitle, seoDescription } from '@/lib/seo';
 
 /**
  * Куда ведёт CTA со страницы бланка — по категории каталога.
@@ -40,13 +42,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!tpl) return {};
 
   return {
-    title: tpl.title,
-    description: tpl.description,
+    title: seoTitle(tpl.title),
+    description: seoDescription(tpl.description),
     alternates: { canonical: `https://komplid.ru/shablony/${slug}` },
     openGraph: {
       type: 'website',
       title: tpl.title,
-      description: tpl.description,
+      description: seoDescription(tpl.description),
     },
   };
 }
@@ -105,7 +107,7 @@ export default async function ShablonPage({ params }: PageProps) {
           </div>
 
           <h1
-            className="mb-4 text-4xl font-semibold leading-tight"
+            className="mb-4 text-[clamp(26px,7vw,36px)] font-semibold leading-tight [overflow-wrap:anywhere] [hyphens:auto]"
             style={{ letterSpacing: '-0.025em', color: 'var(--ink)' }}
           >
             {tpl.title}
@@ -194,6 +196,8 @@ export default async function ShablonPage({ params }: PageProps) {
           </div>
         </div>
       </article>
+
+      <DocHubLinks path={`/shablony/${slug}`} />
 
       <WaitlistSection source="shablony-item" />
     </>

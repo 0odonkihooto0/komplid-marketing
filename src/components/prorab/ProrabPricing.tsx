@@ -1,53 +1,79 @@
 import { RolePricing, type PricingTierDef } from '@/components/blocks/RolePricing';
+import { WAITLIST_MODE, WAITLIST_OFFER } from '@/lib/waitlist';
 
-// Лимиты и цены — из prisma/seeds/subscription-plans.ts приложения
-// (foreman_journal_basic / foreman_journal_pro). Постоянного бесплатного тарифа нет.
+// Лимиты и цены — из prisma/seeds/subscription-plans.ts и plan-catalog.ts приложения
+// (foreman_journal_basic / foreman_journal_pro, сверено 11.12.2026). Набор функций
+// у Базового и Про один и тот же: различаются объекты, хранилище и месячный лимит
+// ассистента. Месячного лимита на фото в приложении нет.
+
+const SIGNUP_TRIAL =
+  'https://app.komplid.ru/signup?plan=trial&role=prorab&utm_source=landing&utm_medium=organic&utm_campaign=prorab';
+
+// До запуска первая карточка — ранний доступ: регистрация закрыта, и обещать
+// «пробный период сейчас» нельзя. После запуска флаг вернёт карточку пробного периода.
+const FIRST_TIER: PricingTierDef = WAITLIST_MODE
+  ? {
+      name: 'Ранний доступ',
+      subtitle: 'Пока приложение в закрытой бете.',
+      monthlyPrice: 0,
+      priceNote: 'заявка без оплаты и без карты',
+      features: [
+        { text: 'Место в закрытой бете', included: true },
+        { text: WAITLIST_OFFER, included: true },
+        { text: '14 дней пробного периода после запуска', included: true },
+        { text: 'Оплата до запуска', included: false },
+        { text: 'Бесплатный тариф для ведения журнала', included: false },
+      ],
+      ctaLabel: 'Получить ранний доступ',
+      ctaHref: SIGNUP_TRIAL,
+    }
+  : {
+      name: 'Пробный период',
+      subtitle: 'Проверить прямо на стройке.',
+      monthlyPrice: 0,
+      priceNote: '14 дней на Базовом и Про · без карты',
+      features: [
+        { text: 'Все функции выбранного тарифа', included: true },
+        { text: 'Без привязки карты', included: true },
+        { text: 'Работа без связи и синхронизация', included: true },
+        { text: 'Автоматическое списание после пробного', included: false },
+        { text: 'Бесплатный тариф для ведения журнала', included: false },
+      ],
+      ctaLabel: 'Начать пробный период',
+      ctaHref: SIGNUP_TRIAL,
+    };
+
 const TIERS: PricingTierDef[] = [
-  {
-    name: 'Пробный период',
-    subtitle: 'Проверить прямо на стройке.',
-    monthlyPrice: 0,
-    priceNote: '7 дней Базовый · 14 дней Pro · без карты',
-    features: [
-      { text: 'Все функции выбранного тарифа', included: true },
-      { text: 'Без привязки карты', included: true },
-      { text: 'Офлайн-режим и синхронизация', included: true },
-      { text: 'Продлевается автоматически', included: false },
-      { text: 'Постоянный бесплатный тариф', included: false },
-    ],
-    ctaLabel: 'Получить ранний доступ',
-    ctaHref:
-      'https://app.komplid.ru/signup?plan=trial&role=prorab&utm_source=landing&utm_medium=organic&utm_campaign=prorab',
-  },
+  FIRST_TIER,
   {
     name: 'Базовый',
-    subtitle: 'Для активной работы на объекте.',
+    subtitle: 'Один прораб, один объект.',
     monthlyPrice: 1900,
-    priceNote: '1 объект · 5 ГБ · до 500 фото/мес',
+    priceNote: '1 объект · 10 ГБ · гости без ограничения',
     features: [
-      { text: 'Электронный ОЖР с телефона', included: true },
-      { text: 'Голосовой ввод (Yandex SpeechKit)', included: true },
-      { text: 'Фото с GPS-координатами', included: true },
-      { text: 'Фиксация дефектов с фото', included: true },
-      { text: 'Автогенерация АОСР и передача в ПТО', included: false },
+      { text: 'Журнал смены с телефона, работа без связи', included: true },
+      { text: 'Голосовой ввод и фото с координатами', included: true },
+      { text: 'Недостатки с фото, сроком и ответственным', included: true },
+      { text: 'АОСР из записи журнала, XML по схемам Минстроя', included: true },
+      { text: '5 объектов и 25 ГБ', included: false },
     ],
     ctaLabel: 'Выбрать Базовый',
     ctaHref:
       'https://app.komplid.ru/signup?plan=prorab-base&role=prorab&utm_source=landing&utm_medium=organic&utm_campaign=prorab',
   },
   {
-    name: 'Pro',
-    subtitle: 'Полный арсенал прораба.',
+    name: 'Про',
+    subtitle: 'Один прораб, несколько объектов.',
     monthlyPrice: 2900,
-    priceNote: '5 объектов · 25 ГБ · фото без ограничений',
+    priceNote: 'до 5 объектов · 25 ГБ · гости без ограничения',
     features: [
-      { text: 'Всё из Базового', included: true },
-      { text: '5 объектов одновременно', included: true },
-      { text: 'Фото без месячного лимита', included: true },
-      { text: 'Автогенерация АОСР из записей ОЖР', included: true },
-      { text: 'Push-уведомления о дефектах', included: true },
+      { text: 'Всё из Базового — набор функций тот же', included: true },
+      { text: 'До 5 объектов одновременно', included: true },
+      { text: 'Хранилище 25 ГБ', included: true },
+      { text: 'Ассистент: 50 вопросов в месяц (в Базовом — 20)', included: true },
+      { text: 'Заказчик и стройконтроль — гостями, бесплатно', included: true },
     ],
-    ctaLabel: 'Выбрать Pro',
+    ctaLabel: 'Выбрать Про',
     ctaHref:
       'https://app.komplid.ru/signup?plan=prorab-pro&role=prorab&utm_source=landing&utm_medium=organic&utm_campaign=prorab',
     featured: true,
@@ -59,8 +85,8 @@ export function ProrabPricing() {
   return (
     <RolePricing
       eyebrow="Тарифы Прораб-Журнала"
-      title="Пробный период, дальше — по числу объектов"
-      description="Все тарифы включают PWA без App Store. Работает офлайн на любом смартфоне. Годовая оплата — на 20% дешевле."
+      title="Базовый и Про — одни функции, разный объём"
+      description="Приложение ставится на главный экран телефона без магазина приложений и пишет журнал без связи. Различаются число объектов, хранилище и лимит вопросов ассистенту. Годовая оплата — на 20% дешевле."
       tiers={TIERS}
     />
   );

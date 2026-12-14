@@ -372,7 +372,8 @@ curl -sI http://komplid.ru/                                    # редирек�
 curl -sI https://www.komplid.ru/                               # 301 → komplid.ru
 curl -sI https://komplid.ru/normativ/sp-48-13330-2019          # 200, статика корпуса
 curl -sI https://komplid.ru/normativ/sp-48-13330-2019.html     # 308 на чистый URL
-curl -sI https://komplid.ru/normativ/sp-48-13330-2019/p-6-13   # 200, страница пункта
+curl -sI https://komplid.ru/normativ/sp-48-13330-2019/p-8-3-1  # 200, страница пункта
+curl -sI https://komplid.ru/normativ/sp-48-13330-2019/p-6-13   # 308 на p-8-3-1: прежний адрес с неверным номером
 curl -s  https://komplid.ru/sitemap.xml | grep -c '<loc>'      # 9: индекс разделов
 curl -s  https://komplid.ru/sitemaps/shablony.xml | grep -c 'shablony/'  # 27: каталог и 26 бланков
 curl -s  https://komplid.ru/robots.txt | grep -c YandexGPT     # 1 — AI-боты пущены
