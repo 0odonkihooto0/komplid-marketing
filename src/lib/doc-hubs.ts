@@ -78,6 +78,7 @@ export const DOC_HUBS: readonly DocHub[] = [
     id: 'zhvk',
     title: 'журнал входного контроля',
     links: [
+      { kind: 'Форма', href: '/formy/zhvk', label: 'Журнал входного контроля: кто ведёт и что вносит' },
       { kind: 'Бланк', href: '/shablony/zhurnal-vhodnogo-kontrolya', label: 'Бланк журнала входного контроля' },
       { kind: 'Термин', href: '/glossariy/zhvk', label: 'ЖВК простыми словами' },
       { kind: 'Термин', href: '/glossariy/vhodnoj-kontrol', label: 'Входной контроль простыми словами' },
@@ -102,10 +103,13 @@ export const DOC_HUBS: readonly DocHub[] = [
     title: 'геодезическую разбивку и исполнительные схемы',
     links: [
       { kind: 'Форма', href: '/formy/ispolnitelnaya-shema', label: 'Исполнительная схема: кто подписывает' },
+      { kind: 'Форма', href: '/formy/aogroks', label: 'АОГРОКС: кто подписывает и когда оформляется' },
+      { kind: 'Форма', href: '/formy/akt-razbivki-osej', label: 'Акт разбивки осей: кто подписывает' },
       { kind: 'Термин', href: '/glossariy/ispolnitelnaya-shema', label: 'Исполнительная схема простыми словами' },
       { kind: 'Бланк', href: '/shablony/aogroks', label: 'Бланк акта геодезической разбивочной основы' },
       { kind: 'Бланк', href: '/shablony/aroks', label: 'Бланк акта разбивки осей' },
       { kind: 'Термин', href: '/glossariy/aogroks', label: 'АОГРОКС простыми словами' },
+      { kind: 'Термин', href: '/glossariy/geodezicheskaya-razbivochnaya-osnova', label: 'Геодезическая разбивочная основа' },
       { kind: 'Термин', href: '/glossariy/akt-razbivki-osej', label: 'Акт разбивки осей простыми словами' },
       { kind: 'Норматив', href: '/normativ/sp-126-13330-2017/p-4-14', label: 'СП 126.13330.2017, п. 4.14' },
       { kind: 'Схема XML', href: '/isup/aogroks', label: 'XSD-схема акта геодезической разбивочной основы' },
@@ -134,6 +138,7 @@ export const DOC_HUBS: readonly DocHub[] = [
     id: 'ks2',
     title: 'акт КС-2',
     links: [
+      { kind: 'Форма', href: '/formy/ks-2', label: 'КС-2: кто подписывает и что прикладывать' },
       { kind: 'Бланк', href: '/shablony/ks2', label: 'Бланк КС-2' },
       { kind: 'Статья', href: '/blog/kak-zapolnit-ks2', label: 'Как заполнить КС-2 по графам' },
       { kind: 'Термин', href: '/glossariy/ks-2', label: 'КС-2 простыми словами' },
@@ -145,6 +150,7 @@ export const DOC_HUBS: readonly DocHub[] = [
     id: 'ks3',
     title: 'справку КС-3',
     links: [
+      { kind: 'Форма', href: '/formy/ks-3', label: 'КС-3: кто подписывает и когда оформляется' },
       { kind: 'Бланк', href: '/shablony/ks3', label: 'Бланк КС-3' },
       { kind: 'Статья', href: '/blog/spravka-ks3-obrazets', label: 'Как заполнить КС-3 и отразить НДС' },
       { kind: 'Термин', href: '/glossariy/ks-3', label: 'КС-3 простыми словами' },
@@ -155,6 +161,7 @@ export const DOC_HUBS: readonly DocHub[] = [
     id: 'ks6a',
     title: 'журнал КС-6а',
     links: [
+      { kind: 'Форма', href: '/formy/ks-6a', label: 'КС-6а: кто ведёт и кто проверяет' },
       { kind: 'Бланк', href: '/shablony/ks6a', label: 'Бланк КС-6а' },
       { kind: 'Статья', href: '/blog/zhurnal-ks6a-polya', label: 'Как заполнять КС-6а и обязателен ли он' },
       { kind: 'Термин', href: '/glossariy/ks-6a', label: 'КС-6а простыми словами' },
@@ -168,6 +175,8 @@ export const DOC_HUBS: readonly DocHub[] = [
       { kind: 'Термин', href: '/glossariy/predpisanie', label: 'Предписание простыми словами' },
       { kind: 'Термин', href: '/glossariy/stroitelnyj-kontrol', label: 'Строительный контроль простыми словами' },
       { kind: 'Термин', href: '/glossariy/operacionnyj-kontrol', label: 'Операционный контроль простыми словами' },
+      { kind: 'Термин', href: '/glossariy/priemochnyj-kontrol', label: 'Приёмочный контроль' },
+      { kind: 'Термин', href: '/glossariy/laboratornyj-kontrol', label: 'Лабораторный контроль' },
     ],
   },
   {
@@ -185,6 +194,7 @@ export const DOC_HUBS: readonly DocHub[] = [
     id: 'aousito',
     title: 'акт освидетельствования участков сетей',
     links: [
+      { kind: 'Форма', href: '/formy/aousito', label: 'АОУСИТО: кто подписывает и что прикладывать' },
       { kind: 'Термин', href: '/glossariy/aousito', label: 'АОУСИТО простыми словами' },
       { kind: 'Схема XML', href: '/isup/aousito', label: 'XSD-схема АОУСИТО' },
     ],
@@ -208,13 +218,21 @@ export const DOC_HUBS: readonly DocHub[] = [
       { kind: 'Термин', href: '/glossariy/gpr', label: 'График производства работ' },
       { kind: 'Термин', href: '/glossariy/gip', label: 'Главный инженер проекта' },
       { kind: 'Термин', href: '/glossariy/avtorskij-nadzor', label: 'Авторский надзор' },
+      { kind: 'Термин', href: '/glossariy/strojgenplan', label: 'Строительный генеральный план' },
+      { kind: 'Термин', href: '/glossariy/tehnologicheskaya-karta', label: 'Технологическая карта' },
+      { kind: 'Термин', href: '/glossariy/naryad-dopusk', label: 'Наряд-допуск' },
+      { kind: 'Термин', href: '/glossariy/tim', label: 'Информационное моделирование (ТИМ)' },
     ],
   },
   {
     id: 'uchastniki',
     title: 'участников строительства и допуски',
     links: [
+      { kind: 'Термин', href: '/glossariy/zastrojshchik', label: 'Застройщик' },
       { kind: 'Термин', href: '/glossariy/tehnicheskij-zakazchik', label: 'Технический заказчик' },
+      { kind: 'Термин', href: '/glossariy/lico-osushchestvlyayushchee-stroitelstvo', label: 'Лицо, осуществляющее строительство' },
+      { kind: 'Термин', href: '/glossariy/generalnyj-podryadchik', label: 'Генеральный подрядчик' },
+      { kind: 'Термин', href: '/glossariy/subpodryadchik', label: 'Субподрядчик' },
       { kind: 'Термин', href: '/glossariy/nrs', label: 'Национальный реестр специалистов' },
       { kind: 'Термин', href: '/glossariy/sro', label: 'Саморегулируемая организация' },
     ],
@@ -227,6 +245,42 @@ export const DOC_HUBS: readonly DocHub[] = [
       { kind: 'Термин', href: '/glossariy/gsn', label: 'Государственный строительный надзор' },
       { kind: 'Термин', href: '/glossariy/zos', label: 'Заключение о соответствии' },
       { kind: 'Термин', href: '/glossariy/ks-11', label: 'Акт приёмки КС-11' },
+      { kind: 'Термин', href: '/glossariy/razreshenie-na-vvod', label: 'Разрешение на ввод в эксплуатацию' },
+      { kind: 'Термин', href: '/glossariy/ekspertiza-proektnoj-dokumentacii', label: 'Экспертиза проектной документации' },
+    ],
+  },
+  {
+    id: 'obekt',
+    title: 'объект и виды работ на нём',
+    links: [
+      { kind: 'Термин', href: '/glossariy/obekt-kapitalnogo-stroitelstva', label: 'Объект капитального строительства' },
+      { kind: 'Термин', href: '/glossariy/linejnyj-obekt', label: 'Линейный объект' },
+      { kind: 'Термин', href: '/glossariy/rekonstrukciya', label: 'Реконструкция' },
+      { kind: 'Термин', href: '/glossariy/kapitalnyj-remont', label: 'Капитальный ремонт' },
+    ],
+  },
+  {
+    id: 'dogovor',
+    title: 'договор подряда, гарантию и неустойку',
+    links: [
+      { kind: 'Термин', href: '/glossariy/dogovor-stroitelnogo-podryada', label: 'Договор строительного подряда' },
+      { kind: 'Термин', href: '/glossariy/garantijnyj-srok', label: 'Гарантийный срок' },
+      { kind: 'Термин', href: '/glossariy/garantijnoe-uderzhanie', label: 'Гарантийное удержание' },
+      { kind: 'Термин', href: '/glossariy/neustojka', label: 'Неустойка' },
+      { kind: 'Калькулятор', href: '/kalkulyator/garantiynoe-uderzhanie', label: 'Гарантийное удержание' },
+      { kind: 'Калькулятор', href: '/kalkulyator/neustoyka-podryad', label: 'Неустойка по договору подряда' },
+      { kind: 'Калькулятор', href: '/kalkulyator/prosrochka-sdachi', label: 'Просрочка сдачи работ' },
+    ],
+  },
+  {
+    id: 'smeta',
+    title: 'смету и объёмы работ',
+    links: [
+      { kind: 'Термин', href: '/glossariy/vedomost-obemov-rabot', label: 'Ведомость объёмов работ' },
+      { kind: 'Термин', href: '/glossariy/lokalnaya-smeta', label: 'Локальный сметный расчёт' },
+      { kind: 'Термин', href: '/glossariy/svodnyj-smetnyj-raschet', label: 'Сводный сметный расчёт' },
+      { kind: 'Термин', href: '/glossariy/nmck', label: 'Начальная (максимальная) цена контракта' },
+      { kind: 'Статья', href: '/blog/kak-sravnit-smety-excel', label: 'Как сравнить две версии сметы' },
     ],
   },
 ];

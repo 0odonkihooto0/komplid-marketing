@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { DOC_FORMS, getDocForm } from '@/lib/formy-data';
+import { DOC_FORMS, FORMS_HUB_NAME, getDocForm } from '@/lib/formy-data';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
@@ -49,7 +49,8 @@ export default async function FormPage({ params }: Params) {
       <BreadcrumbSchema
         items={[
           { name: 'Главная', url: 'https://komplid.ru' },
-          { name: 'Формы ИД', url: 'https://komplid.ru/formy' },
+          // Название раздела нейтральное: КС-2, КС-3 и КС-6а — не исполнительная документация
+          { name: FORMS_HUB_NAME, url: 'https://komplid.ru/formy' },
           { name: form.code, url: `https://komplid.ru/formy/${slug}` },
         ]}
       />

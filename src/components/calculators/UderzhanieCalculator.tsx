@@ -77,7 +77,7 @@ export function UderzhanieCalculator() {
               onChange={e => setRetentionPct(e.target.value)}
             />
             <span style={{ fontSize: 12, color: 'var(--ink-mute)' }}>
-              По практике рынка — 5–10% от каждого акта. Точный размер — в договоре подряда.
+              Закон размер не задаёт — возьмите процент из своего договора подряда.
             </span>
           </div>
 
