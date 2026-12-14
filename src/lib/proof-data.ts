@@ -25,7 +25,7 @@ export interface PlatformFact {
  *
  * В базе только своды правил. ГОСТов в ней нет — «СП и ГОСТ» о сайте не пишем.
  */
-export const NORMATIV_COUNT = 323;
+export const NORMATIV_COUNT = 349;
 
 const SVOD_FORMS = ['свод правил', 'свода правил', 'сводов правил'] as const;
 
