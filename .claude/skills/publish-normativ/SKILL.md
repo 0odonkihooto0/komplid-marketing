@@ -21,7 +21,27 @@ python tools/publish.py --dest C:\komplid_marketing\komplid-marketing
 ```
 
 `publish.py` копирует изменившиеся HTML, зеркалит картинки, обновляет
-`content/normativ/registry.json` и проверяет согласованность.
+`content/normativ/registry.json` и проверяет согласованность. Странице, у которой
+изменился HTML, он ставит в реестре `modifiedAt` — по этой дате сайт отдаёт
+`lastmod` в sitemap.
+
+## Новые документы в корпусе
+
+```bash
+cd C:\HTMLartCopy
+python tools/fetch_faufcc.py                 # сверка с реестром ФАУ ФЦС: чего нет в корпусе
+python tools/fetch_faufcc.py --download      # докачать то, у чего в реестре есть файл
+python tools/docling_rescan.py --new --threads 10 --small-first
+# стейдж-сборка и гейт (docs/03-CORPUS-PIPELINE.md генератора), затем:
+python sp-builder/build.py --scan && python sp-builder/build.py --all -i normative-md -o sp-html
+python tools/publish.py --dest C:\komplid_marketing\komplid-marketing
+```
+
+После изменения состава корпуса здесь упадёт тест `src/lib/proof-data.test.ts`:
+число сводов правил записано в `NORMATIV_COUNT` (`src/lib/proof-data.ts`) и стоит
+в текстах главной, тарифов и раздела — поправить константу и те же числа в
+`design/landing-reference.html`. Каких документов в источнике нет вовсе —
+`docs/memory/normativ-source-faufcc.md`.
 
 ## Проверка
 
@@ -40,6 +60,6 @@ npx next build          # только если изменился состав 
 
 ## Коммит
 
-Код и ассеты — **разными коммитами**: раздел весит ~358 МБ, смешанный коммит
+Код и ассеты — **разными коммитами**: раздел весит ~388 МБ, смешанный коммит
 невозможно ревьюить. Деплой (`./deploy.sh`) запускает пользователь; после
 обновления корпуса он дольше обычного.

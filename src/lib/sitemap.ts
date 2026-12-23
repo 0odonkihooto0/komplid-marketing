@@ -12,7 +12,7 @@ import { PAGE_UPDATED_AT } from '@/lib/sitemap-dates';
  * Sitemap, разбитый по разделам: /sitemap.xml — индекс, /sitemaps/<раздел>.xml —
  * адреса раздела. Зачем дробить: в Search Console и Вебмастере видно, сколько
  * проиндексировано в каждом разделе отдельно, — а значит, видно, тянет ли корпус
- * СП (323 из ~430 адресов) вниз собственные страницы сайта.
+ * СП (сотни адресов против сотни своих) вниз собственные страницы сайта.
  *
  * Хаб раздела лежит в одном файле со своими страницами.
  */
@@ -128,7 +128,8 @@ export async function getSitemapSection(section: SitemapSection): Promise<Sitema
       const docs = await getAllNormativDocs();
       return hub('/normativ', docs.map((d) => ({
         url: `${SITE_URL}/normativ/${d.slug}`,
-        lastModified: toDay(d.publishedAt),
+        // modifiedAt ставит publish.py, когда меняется сам HTML документа
+        lastModified: toDay(d.modifiedAt ?? d.publishedAt),
         changeFrequency: 'yearly',
         priority: 0.6,
       })), 'weekly', 0.8);

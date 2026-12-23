@@ -36,14 +36,18 @@ export function FormSigners({ form }: { form: DocForm }) {
   );
 }
 
-/** Обязательные приложения к форме. */
+/**
+ * Приложения к форме. Заголовок по умолчанию — про обязательные приложения;
+ * у журналов, форм КС, протокола и реестра обязательных приложений норма
+ * не называет, поэтому им заголовок задаётся в данных (appendicesTitle).
+ */
 export function FormAppendices({ form }: { form: DocForm }) {
   return (
     <section className="section">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow-ref">Приложения</span>
-          <h2>Что прикладывается обязательно</h2>
+          <span className="eyebrow-ref">{form.appendicesEyebrow ?? 'Приложения'}</span>
+          <h2>{form.appendicesTitle ?? 'Что прикладывается обязательно'}</h2>
         </div>
         <div style={{ display: 'grid', gap: 10 }}>
           {form.appendices.map((a) => (
@@ -123,16 +127,18 @@ export function FormTimeline({ form }: { form: DocForm }) {
 }
 
 /**
- * Из-за чего форму возвращают. Доли рядом с причинами — оценка составителя
- * прототипа, а не наша измеренная статистика, поэтому подписаны явно.
+ * Из-за чего форму возвращают. Причины — качественные, по опыту составителей
+ * документации: измеренной статистики у нас нет, и вводный абзац говорит об этом
+ * прямо. Журнал или предписание не «возвращают» — им заголовок задаётся
+ * в данных (returnsTitle).
  */
 export function FormReturns({ form }: { form: DocForm }) {
   return (
     <section className="section">
       <div className="wrap">
         <div className="section-head">
-          <span className="eyebrow-ref">Возвраты</span>
-          <h2>Из-за чего эту форму возвращают</h2>
+          <span className="eyebrow-ref">{form.returnsEyebrow ?? 'Возвраты'}</span>
+          <h2>{form.returnsTitle ?? 'Из-за чего эту форму возвращают'}</h2>
           <p>
             Частые причины по опыту составителей документации, а не наша статистика:
             замеров возвратов у нас пока нет, поэтому и цифр здесь нет.

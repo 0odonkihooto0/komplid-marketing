@@ -7,10 +7,42 @@
  * (CLAUDE.md §21, docs/memory/marketing-decisions-2026-07.md).
  */
 
+import { plural, withPlural } from './plural';
+
 export interface PlatformFact {
   value: string;
   label: string;
 }
+
+/**
+ * Сколько сводов правил открыто в разделе /normativ.
+ *
+ * Единственное место, где это число записано: до 14.12.2026 «323» стояло
+ * в семи текстах сайта и разошлось бы с базой при первом же пополнении корпуса.
+ * Тест сверяет константу с реестром `content/normativ/registry.json` —
+ * после `publish.py` с новым составом корпуса он упадёт и напомнит её поправить.
+ * Прочитать реестр прямо здесь нельзя: модуль импортируют клиентские компоненты.
+ *
+ * В базе только своды правил. ГОСТов в ней нет — «СП и ГОСТ» о сайте не пишем.
+ */
+export const NORMATIV_COUNT = 349;
+
+const SVOD_FORMS = ['свод правил', 'свода правил', 'сводов правил'] as const;
+
+/** «349 сводов правил» — число со словом в именительном падеже */
+export const NORMATIV_SVODOV = withPlural(NORMATIV_COUNT, SVOD_FORMS);
+
+/** «свода правил» / «сводов правил» — слово под число, без самого числа */
+export function svodWord(count: number): string {
+  return plural(count, SVOD_FORMS);
+}
+
+/** «из 349 сводов правил» — родительный падеж: 1 свода, 2 и больше — сводов */
+export const NORMATIV_SVODOV_GENITIVE = `${NORMATIV_COUNT} ${plural(NORMATIV_COUNT, [
+  'свода правил',
+  'сводов правил',
+  'сводов правил',
+])}`;
 
 /**
  * Факты о самой платформе: что уже открыто и работает.
@@ -20,7 +52,7 @@ export interface PlatformFact {
  * в блоке SocialProof.
  *
  * Каждый факт проверяется механически:
- * 323 — число файлов в content/normativ/registry.json,
+ * NORMATIV_COUNT — число документов в content/normativ/registry.json,
  * 22 — длина CALCULATORS в src/lib/calculators-data/index.ts,
  * 38 — видов исполнительной документации, которые приложение выгружает в XML
  *      по XSD-схемам Минстроя (см. MINSTROY_XML ниже),
@@ -54,7 +86,7 @@ export const MINSTROY_XML = {
 } as const;
 
 export const PLATFORM_FACTS: PlatformFact[] = [
-  { value: '323', label: 'свода правил' },
+  { value: String(NORMATIV_COUNT), label: svodWord(NORMATIV_COUNT) },
   { value: '22', label: 'калькулятора' },
   { value: String(MINSTROY_XML.total), label: 'видов ИД в XML' },
   { value: '21', label: 'модуль' },
