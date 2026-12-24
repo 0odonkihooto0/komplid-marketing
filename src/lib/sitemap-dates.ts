@@ -29,8 +29,10 @@ export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   '/solutions/customer': '2026-12-24',
   '/solutions/technical-supervisor': '2026-12-11',
   '/solutions/designer': '2026-12-11',
-  '/company/about': '2026-12-11',
+  '/company/about': '2026-12-24',
   '/company/contact': '2026-08-23',
+  // Страницы авторов — дата публикации страницы или правки сведений об авторе
+  '/avtor/vyacheslav-butrimov': '2026-12-24',
   '/legal/privacy': '2026-08-21',
   '/legal/terms': '2026-08-21',
   '/legal/oferta': '2026-08-21',

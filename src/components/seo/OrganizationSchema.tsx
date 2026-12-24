@@ -1,3 +1,4 @@
+import { DEFAULT_AUTHOR, authorUrl } from '@/lib/authors';
 import { MODULES_LABEL } from '@/lib/proof-data';
 import { JsonLd } from './JsonLd';
 
@@ -20,6 +21,13 @@ export function OrganizationSchema() {
     description:
       `Платформа управления строительными проектами в России. ${MODULES_LABEL}: ИД, сметы, журналы, стройконтроль, ТИМ.`,
     foundingDate: '2026',
+    // Основатель — тот же узел, что автор статей: @id совпадает со страницей /avtor/<slug>
+    founder: {
+      '@type': 'Person',
+      '@id': `${authorUrl(DEFAULT_AUTHOR)}#person`,
+      name: DEFAULT_AUTHOR.name,
+      url: authorUrl(DEFAULT_AUTHOR),
+    },
     // Город — тот же, что указан регионом сайта в Яндекс.Вебмастере: разметка,
     // страница контактов и панель должны говорить одно и то же, иначе регион
     // не подтверждается. areaServed отдельно: работаем онлайн по всей стране.
