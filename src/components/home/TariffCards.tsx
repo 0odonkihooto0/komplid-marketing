@@ -1,6 +1,7 @@
 import { TARIFFS, TARIFF_NOTES } from '@/lib/audience-data';
 import { primaryCtaHref } from '@/lib/waitlist';
 import { CheckItem } from './CheckItem';
+import { TariffSoon } from './TariffSoon';
 
 /**
  * Командные тарифы. Ссылки ведут на форму раннего доступа, пока регистрация
@@ -76,6 +77,8 @@ export function TariffCards() {
                 <CheckItem key={item} text={item} size="sm" />
               ))}
             </div>
+
+            {t.soon && <TariffSoon items={t.soon} />}
 
             <a
               href={primaryCtaHref('https://app.komplid.ru/signup')}

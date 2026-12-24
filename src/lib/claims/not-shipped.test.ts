@@ -52,7 +52,24 @@ describe('тексты сайта', () => {
   });
 
   it('блок «Для кого» и тарифы', () => {
-    for (const [name, value] of Object.entries(audience)) expectHonest(`audience-data.${name}`, value);
+    for (const [name, value] of Object.entries(audience)) {
+      // Список «Скоро» в тарифах — явно помеченное «ещё нет»: его проверяет тест ниже
+      const checked = name === 'TARIFFS' ? audience.TARIFFS.map(({ soon: _soon, ...rest }) => rest) : value;
+      expectHonest(`audience-data.${name}`, checked);
+    }
+  });
+
+  it('«Скоро» в тарифах — только непоставленное и отдельно от работающего', () => {
+    const withSoon = audience.TARIFFS.filter((t) => t.soon);
+    expect(withSoon.map((t) => t.name)).toEqual(['Корпоративный']);
+    for (const tariff of withSoon) {
+      for (const item of tariff.soon ?? []) {
+        // Пункт «Скоро» не дублируется галочкой в списке работающего
+        expect(tariff.items, `${tariff.name}: «${item}» стоит и в «Скоро», и в работающем`).not.toContain(item);
+      }
+    }
+    // Прямая передача в ИСУП — именно то, что шаблоны считают непоставленным
+    expect(findUnshipped('Прямая передача в ИСУП')).not.toEqual([]);
   });
 
   it('страницы ролей', () => {

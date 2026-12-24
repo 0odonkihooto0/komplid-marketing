@@ -3,7 +3,7 @@ import { HERO_COPY } from '@/lib/home-data';
 
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'Комплид — исполнительная документация из журнала смены';
+export const alt = 'Комплид — исполнительная документация из общего журнала работ';
 
 /**
  * Картинка по умолчанию — для главной и всех страниц, у которых нет своей.

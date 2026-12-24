@@ -76,8 +76,8 @@ input{font-family:'Onest',sans-serif}
   столе», десять буллетов, два снимка приложения, уезжавших за край экрана).
   Теперь один экран — одно обещание, одно доказательство, одно действие:
   · надзаголовок называет аудиторию, фирменная строка стоит в нём второй;
-  · заголовок — результат («Исполнительная документация собирается из журнала
-    смены»), а не образ;
+  · заголовок — результат («Исполнительная документация собирается из общего
+    журнала работ»), а не образ; формулировку утвердил владелец 24.12.2026;
   · под кнопками три факта вместо десяти и оффер раннего доступа без числа мест;
   · справа — цепочка «запись смены → АОСР → КС-2» настоящими снимками приложения
     в читаемом масштабе: телефон с формой записи и окно с актами, шаги
@@ -93,8 +93,9 @@ input{font-family:'Onest',sans-serif}
   · командных тарифов четыре: между «Стартом» и «Командой» стоит «Команда Рост»
     (24 000 ₽, 25 человек, 3 объекта, 300 ГБ). У «Корпоративного» сняты «ЭДО»
     и намёк на свой контур — в приложении их нет; из корпоративных функций
-    заявлены только вебхуки (прямой передачи в ИСУП нет, API-токен пока
-    не принимает ни один маршрут приложения).
+    заявлены только вебхуки. Прямая передача в ИСУП и API стоят отдельной строкой
+    «Скоро» — без галочки и не в списке работающего (решение владельца 24.12.2026):
+    в приложении их пока нет.
 
   Отличия от прототипа, внесённые сознательно:
   · «ФГИС ЦС» → «справочники ФСНБ-2022»: живого хода во внешний реестр нет
@@ -163,7 +164,7 @@ input{font-family:'Onest',sans-serif}
           <span style="width:4px;height:4px;border-radius:50%;background:var(--line3)"></span>
           <span style="color:var(--t4)">Вся стройка на одном столе</span>
         </div>
-        <h1 style="margin:20px 0 18px;font:500 34px/1.1 'Geologica',sans-serif;letter-spacing:-.036em;color:var(--t1);text-wrap:balance">Исполнительная документация собирается из журнала смены</h1>
+        <h1 style="margin:20px 0 18px;font:500 34px/1.1 'Geologica',sans-serif;letter-spacing:-.036em;color:var(--t1);text-wrap:balance">Исполнительная документация собирается из общего журнала работ</h1>
         <p style="margin:0 0 26px;font:16.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Прораб отмечает смену с телефона — из записи создаётся АОСР, из подписанных актов и сметы — КС-2 и КС-3. Подписи, приложения и XML по схемам Минстроя — в одном месте.</p>
         <div style="display:flex;gap:11px;align-items:center;flex-wrap:wrap">
           <a href="#cta" style="display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px;border-radius:9px;background:var(--acc);color:var(--accT);font:600 15px 'Onest',sans-serif;white-space:nowrap" style-hover="background:var(--accH);color:var(--accT)">Получить ранний доступ<span style="font-family:'JetBrains Mono',monospace">→</span></a>
@@ -1319,7 +1320,11 @@ input{font-family:'Onest',sans-serif}
         "Оплата по счёту и договору"
       ],
       "btn": "Обсудить условия",
-      "accent": false
+      "accent": false,
+      "soon": [
+        "Прямая передача в ИСУП",
+        "API для интеграций"
+      ]
     }
   ],
   "counters": {
@@ -1633,6 +1638,15 @@ input{font-family:'Onest',sans-serif}
               + esc(it) + '</div>';
           }).join('')
         + '</div>'
+        /* «Скоро» — то, чего в приложении ещё нет: отдельной строкой, без галочки */
+        + (t.soon ? '<div style="margin:-6px 0 20px;padding-top:12px;border-top:1px dashed var(--line2);display:grid;gap:7px">'
+            + '<span style="font:500 10px ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:var(--t5)">Скоро</span>'
+            + t.soon.map(function (it) {
+                return '<div style="display:flex;gap:11px;align-items:flex-start;font:13px/1.45 ' + UI + ';color:var(--t4)">'
+                  + '<span style="flex:none;margin-top:4px;width:13px;height:13px;border-radius:50%;border:1px dashed var(--line3)"></span>'
+                  + esc(it) + '</div>';
+              }).join('')
+            + '</div>' : '')
         + '<a href="#cta" class="ref-cta" style="margin-top:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:9px;background:'
         + (t.accent ? 'var(--acc)' : 'transparent') + ';color:' + (t.accent ? 'var(--accT)' : 'var(--t2)')
         + (t.accent ? '' : ';border:1px solid var(--line3)') + ';font:600 14px ' + UI + '">' + esc(t.btn) + '</a></div>';
