@@ -43,7 +43,7 @@ export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   '/kalkulyator': '2026-08-23',
   '/formy': '2026-12-14',
   '/glossariy': '2026-12-14',
-  '/isup': '2026-12-11',
+  '/isup': '2026-12-24',
   // Калькуляторы — файл данных и виджет
   '/kalkulyator/smeta-avans': '2026-12-11',
   '/kalkulyator/ks2-ndsfree': '2026-12-11',
