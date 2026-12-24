@@ -56,9 +56,23 @@ export const NORMATIV_SVODOV_GENITIVE = `${NORMATIV_COUNT} ${plural(NORMATIV_COU
  * 22 — длина CALCULATORS в src/lib/calculators-data/index.ts,
  * 38 — видов исполнительной документации, которые приложение выгружает в XML
  *      по XSD-схемам Минстроя (см. MINSTROY_XML ниже),
- * 21 — модули приложения в двух контурах: 14 в контуре объекта и 7 в контуре
- *      организации (см. src/lib/home-data.ts и docs/memory/app-module-list.md).
+ * MODULES_COUNT — модули приложения в двух контурах (см. ниже).
  */
+
+/**
+ * Сколько модулей в приложении: 17 в контуре объекта и 7 общих разделов —
+ * ровно пункты меню приложения (решение владельца 24.12.2026, до этого сайт
+ * называл 21). Сами наборы с названиями лежат в src/lib/home-data.ts; тест
+ * home-data.test.ts сверяет с ними эту константу. Вычислить её из наборов здесь
+ * нельзя: home-data сам импортирует этот модуль.
+ */
+export const MODULES_COUNT = 24;
+
+export const MODULE_FORMS = ['модуль', 'модуля', 'модулей'] as const;
+
+/** «24 модуля» — число со словом, для текстов и описаний страниц */
+export const MODULES_LABEL = withPlural(MODULES_COUNT, MODULE_FORMS);
+
 /**
  * Сколько видов исполнительной документации приложение выгружает в XML
  * по XSD-схемам Минстроя.
@@ -89,7 +103,7 @@ export const PLATFORM_FACTS: PlatformFact[] = [
   { value: String(NORMATIV_COUNT), label: svodWord(NORMATIV_COUNT) },
   { value: '22', label: 'калькулятора' },
   { value: String(MINSTROY_XML.total), label: 'видов ИД в XML' },
-  { value: '21', label: 'модуль' },
+  { value: String(MODULES_COUNT), label: plural(MODULES_COUNT, MODULE_FORMS) },
 ];
 
 export interface BetaMetric {

@@ -15,7 +15,9 @@ export function TariffCards() {
             key={t.name}
             className={`tariff-card${t.featured ? ' tariff-card--featured' : ''}`}
           >
-            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 14 }}>
+            {/* Название и лимиты — в две строки: тарифов четыре в ряд, и рядом
+                они в карточку не помещаются */}
+            <div style={{ display: 'grid', gap: 7 }}>
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
@@ -30,7 +32,6 @@ export function TariffCards() {
               </span>
               <span
                 style={{
-                  flex: 'none',
                   fontFamily: 'var(--font-mono)',
                   fontSize: 11,
                   letterSpacing: '0.08em',
@@ -64,6 +65,7 @@ export function TariffCards() {
             <div
               style={{
                 marginTop: 18,
+                marginBottom: 22,
                 paddingTop: 16,
                 borderTop: '1px solid var(--line2)',
                 display: 'grid',
@@ -80,7 +82,8 @@ export function TariffCards() {
               className={t.featured ? 'btn-accent' : 'btn-outline'}
               data-goal="pricing_click"
               data-goal-plan={t.name}
-              style={{ marginTop: 22 }}
+              // Кнопки стоят на одной линии, хотя пунктов в карточках разное число
+              style={{ marginTop: 'auto' }}
             >
               {t.cta}
             </a>

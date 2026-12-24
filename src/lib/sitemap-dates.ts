@@ -20,13 +20,13 @@
  */
 export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   // Главная и посадочные
-  '/': '2026-12-14',
+  '/': '2026-12-24',
   '/smetchik': '2026-12-11',
-  '/pto': '2026-12-11',
+  '/pto': '2026-12-24',
   '/prorab': '2026-12-11',
-  '/pricing': '2026-12-14',
-  '/solutions/general-contractor': '2026-12-11',
-  '/solutions/customer': '2026-12-11',
+  '/pricing': '2026-12-24',
+  '/solutions/general-contractor': '2026-12-24',
+  '/solutions/customer': '2026-12-24',
   '/solutions/technical-supervisor': '2026-12-11',
   '/solutions/designer': '2026-12-11',
   '/company/about': '2026-12-11',
