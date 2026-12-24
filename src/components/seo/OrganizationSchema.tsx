@@ -1,4 +1,5 @@
 import { DEFAULT_AUTHOR, authorUrl } from '@/lib/authors';
+import { TELEGRAM_URL } from '@/lib/company';
 import { MODULES_LABEL } from '@/lib/proof-data';
 import { JsonLd } from './JsonLd';
 
@@ -49,7 +50,7 @@ export function OrganizationSchema() {
     // Только существующие профили. vc.ru/u/komplid не создан — ссылка на
     // несуществующий профиль в sameAs подрывает доверие к разметке у поисковиков.
     // Заводить профиль — пункт пре-лонча 0.8 в PROMOTION_STRATEGY.
-    sameAs: ['https://t.me/komplid'],
+    sameAs: [TELEGRAM_URL],
   };
 
   return <JsonLd data={data} />;
