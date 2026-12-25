@@ -7,6 +7,7 @@ import { DOC_FORMS } from '@/lib/formy-data';
 import { GLOSSARY_TERMS } from '@/lib/glossariy-data';
 import { XSD_SCHEMAS } from '@/lib/isup-data';
 import { PAGE_UPDATED_AT } from '@/lib/sitemap-dates';
+import { AUTHORS, authorPath } from '@/lib/authors';
 
 /**
  * Sitemap, разбитый по разделам: /sitemap.xml — индекс, /sitemaps/<раздел>.xml —
@@ -88,6 +89,7 @@ export async function getSitemapSection(section: SitemapSection): Promise<Sitema
         page('/solutions/designer', 'monthly', 0.7),
         page('/company/about', 'monthly', 0.5),
         page('/company/contact', 'monthly', 0.5),
+        ...AUTHORS.map((author) => page(authorPath(author), 'monthly', 0.5)),
         page('/legal/privacy', 'yearly', 0.3),
         page('/legal/terms', 'yearly', 0.3),
         page('/legal/oferta', 'yearly', 0.3),

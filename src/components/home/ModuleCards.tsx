@@ -1,19 +1,31 @@
 import {
   FileCheck2, Scale, NotebookPen, ShieldCheck, Gauge, FileSignature, CalendarRange,
   Camera, Box, PackageCheck, Truck, FolderOpen, BarChart3, Building2,
-  Sun, Layers, ListChecks, Inbox, Library, Users, Settings2,
+  Sun, Layers, Inbox, Library, Users, Settings2,
+  MessagesSquare, MessageCircle, HardHat, Bot,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Module } from '@/lib/home-data';
 
 /** Иконка на модуль. Ключ — номер из эталона, чтобы порядок не разъезжался. */
 const ICONS: Record<string, LucideIcon> = {
-  '01': Gauge, '02': FileSignature, '03': Scale, '04': CalendarRange,
-  '05': FileCheck2, '06': NotebookPen, '07': Camera, '08': ShieldCheck,
-  '09': Box, '10': PackageCheck, '11': Truck, '12': FolderOpen,
-  '13': BarChart3, '14': Building2, '15': Sun, '16': Layers,
-  '17': ListChecks, '18': Inbox, '19': Library, '20': Users, '21': Settings2,
+  '01': Gauge, '02': FileCheck2, '03': Scale, '04': FileSignature,
+  '05': NotebookPen, '06': Camera, '07': Building2, '08': MessagesSquare,
+  '09': MessageCircle, '10': Box, '11': CalendarRange, '12': Truck,
+  '13': PackageCheck, '14': ShieldCheck, '15': HardHat, '16': BarChart3,
+  '17': Bot, '18': Sun, '19': Inbox, '20': Layers, '21': FolderOpen,
+  '22': Library, '23': Users, '24': Settings2,
 };
+
+/** Заголовок карточки: у аббревиатуры («ИД», «ГПР») — её расшифровка. */
+function moduleTitle(mod: Module): string {
+  return mod.full ?? mod.name;
+}
+
+/** Строка номера: рядом с ним — название из меню, если заголовком стоит расшифровка. */
+function moduleNo(mod: Module): string {
+  return mod.full ? `${mod.no} · ${mod.name}` : mod.no;
+}
 
 function ModuleIcon({ no, size }: { no: string; size: number }) {
   const Icon = ICONS[no] ?? FolderOpen;
@@ -59,10 +71,10 @@ export function FeaturedModuleCard({ mod, wakeDelay }: { mod: Module; wakeDelay?
         </span>
         <div>
           <div className="counter-label" style={{ marginTop: 0, letterSpacing: '0.12em' }}>
-            {mod.no}
+            {moduleNo(mod)}
           </div>
           <h3 style={{ margin: '3px 0 0', fontSize: 17, fontWeight: 500, letterSpacing: 0 }}>
-            {mod.name}
+            {moduleTitle(mod)}
           </h3>
         </div>
       </div>
@@ -120,38 +132,15 @@ export function CompactModuleCard({ mod }: { mod: Module }) {
           <ModuleIcon no={mod.no} size={15} />
         </span>
         <span className="counter-label" style={{ marginTop: 0, letterSpacing: '0.12em' }}>
-          {mod.no}
+          {moduleNo(mod)}
         </span>
       </div>
       <div style={{ marginTop: 12, fontSize: 13.5, fontWeight: 500, color: 'var(--t2)' }}>
-        {mod.name}
+        {moduleTitle(mod)}
       </div>
       <div style={{ marginTop: 5, fontSize: 11, lineHeight: 1.4, color: 'var(--t4)' }}>
         {mod.summary}
       </div>
-    </div>
-  );
-}
-
-/** Заголовок контура: подпись, пояснение и черта на всю оставшуюся ширину. */
-export function ContourHead({ title, hint }: { title: string; hint: string }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, margin: '0 0 14px' }}>
-      <span
-        style={{
-          fontFamily: 'var(--font-mono)',
-          fontSize: 11,
-          fontWeight: 500,
-          letterSpacing: '0.16em',
-          textTransform: 'uppercase',
-          color: 'var(--t2)',
-          flex: 'none',
-        }}
-      >
-        {title}
-      </span>
-      <span style={{ fontSize: 12.5, color: 'var(--t4)' }}>{hint}</span>
-      <span style={{ flex: 1, height: 1, background: 'var(--line)' }} />
     </div>
   );
 }

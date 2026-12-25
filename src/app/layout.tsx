@@ -6,6 +6,7 @@ import { OrganizationSchema } from '@/components/seo/OrganizationSchema';
 import { YandexMetrika } from '@/components/analytics/YandexMetrika';
 import { MetrikaEvents } from '@/components/analytics/MetrikaEvents';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { MODULES_LABEL } from '@/lib/proof-data';
 import '@/styles/globals.css';
 
 /**
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
     template: '%s | Комплид',
   },
   description:
-    'Система управления строительными проектами: ИД, КС-2/КС-3, ОЖР, смета, стройконтроль, ТИМ. 21 модуль в одном контуре. Данные в РФ, ФЗ-152.',
+    `Система управления строительными проектами: ИД, КС-2/КС-3, ОЖР, смета, стройконтроль, ТИМ. ${MODULES_LABEL} в одном контуре. Данные в РФ, ФЗ-152.`,
   keywords: [
     'исполнительная документация',
     'цифровое управление строительством',

@@ -19,4 +19,13 @@ export const company = {
   // (пп. 8.3, 8.4, 12.1) рядом с рабочей почтой — расхождение с поданной
   // в Роскомнадзор редакцией недопустимо.
   privacyEmail: envOr(process.env.COMPANY_PRIVACY_EMAIL, 'vyacheslav.butrimov@yandex.ru'),
+  // Канал в Telegram — @komplid_ru (подтвердил владелец 24.12.2026). До этого
+  // подвал, контакты и разметка вели на @komplid — чужой канал с тем же словом.
+  telegram: 'komplid_ru',
 } as const;
+
+/** «@komplid_ru» — как пишется в тексте */
+export const TELEGRAM_HANDLE = `@${company.telegram}`;
+
+/** Адрес канала */
+export const TELEGRAM_URL = `https://t.me/${company.telegram}`;

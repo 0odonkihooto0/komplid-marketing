@@ -20,17 +20,19 @@
  */
 export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   // Главная и посадочные
-  '/': '2026-12-14',
+  '/': '2026-12-24',
   '/smetchik': '2026-12-11',
-  '/pto': '2026-12-11',
+  '/pto': '2026-12-24',
   '/prorab': '2026-12-11',
-  '/pricing': '2026-12-14',
-  '/solutions/general-contractor': '2026-12-11',
-  '/solutions/customer': '2026-12-11',
+  '/pricing': '2026-12-24',
+  '/solutions/general-contractor': '2026-12-24',
+  '/solutions/customer': '2026-12-24',
   '/solutions/technical-supervisor': '2026-12-11',
   '/solutions/designer': '2026-12-11',
-  '/company/about': '2026-12-11',
-  '/company/contact': '2026-08-23',
+  '/company/about': '2026-12-24',
+  '/company/contact': '2026-12-24',
+  // Страницы авторов — дата публикации страницы или правки сведений об авторе
+  '/avtor/vyacheslav-butrimov': '2026-12-24',
   '/legal/privacy': '2026-08-21',
   '/legal/terms': '2026-08-21',
   '/legal/oferta': '2026-08-21',
@@ -41,7 +43,7 @@ export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   '/kalkulyator': '2026-08-23',
   '/formy': '2026-12-14',
   '/glossariy': '2026-12-14',
-  '/isup': '2026-12-11',
+  '/isup': '2026-12-24',
   // Калькуляторы — файл данных и виджет
   '/kalkulyator/smeta-avans': '2026-12-11',
   '/kalkulyator/ks2-ndsfree': '2026-12-11',

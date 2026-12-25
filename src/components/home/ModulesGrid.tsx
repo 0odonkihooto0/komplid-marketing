@@ -1,10 +1,13 @@
 import { OBJECT_MODULES, ORG_MODULES, CROSS_FEATURES } from '@/lib/home-data';
-import { FeaturedModuleCard, CompactModuleCard, ContourHead } from './ModuleCards';
+import { withPlural } from '@/lib/plural';
+import { MODULE_FORMS } from '@/lib/proof-data';
+import { ContourHead } from './ContourHead';
+import { FeaturedModuleCard, CompactModuleCard } from './ModuleCards';
 
 /**
- * 21 модуль в двух контурах. Ключевые четыре показаны крупно с описанием,
- * остальные — компактной сеткой: иначе экран превращается в стену текста,
- * по которой не видно, что именно делает система.
+ * Модули в двух контурах — состав как в меню приложения. Ключевые четыре
+ * показаны крупно с описанием, остальные — компактной сеткой: иначе экран
+ * превращается в стену текста, по которой не видно, что именно делает система.
  */
 export function ModulesGrid() {
   const featured = OBJECT_MODULES.filter((m) => m.description);
@@ -15,21 +18,21 @@ export function ModulesGrid() {
     <section className="section" id="modules" style={{ scrollMarginTop: 72, paddingTop: 0 }}>
       <div className="wrap-bleed">
         <div className="section-head">
-          <span className="eyebrow-ref">{total} модуля · два контура</span>
+          <span className="eyebrow-ref">{withPlural(total, MODULE_FORMS)} · два контура</span>
           <h2>
             Внутри объекта — стройка.
             <br />
             Над объектами — компания.
           </h2>
           <p>
-            Модули не продаются по отдельности: во всех тарифах открыты все {total}. Различаются
-            только число людей, активных строек и объём хранилища.
+            Модули не продаются по отдельности: в любом платном тарифе открыты все {total}.
+            Различаются только число людей, активных строек и объём хранилища.
           </p>
         </div>
 
         <ContourHead
-          title={`Контур объекта · ${OBJECT_MODULES.length} модулей`}
-          hint="всё, что происходит на стройке: документы, деньги, сроки, качество"
+          title={`Контур объекта · ${withPlural(OBJECT_MODULES.length, MODULE_FORMS)}`}
+          hint="шесть основных — всегда в меню, остальные включаются на объекте, когда нужны"
         />
         <div className="mod-grid">
           {featured.map((m, i) => (
@@ -46,8 +49,8 @@ export function ModulesGrid() {
 
         <div style={{ marginTop: 34 }}>
           <ContourHead
-            title={`Контур организации · ${ORG_MODULES.length} модулей`}
-            hint="то, что над объектами: портфель строек, люди, обмен, справочники"
+            title={`Контур организации · ${withPlural(ORG_MODULES.length, MODULE_FORMS)}`}
+            hint="над всеми стройками: портфель, документы, нормативы, люди и подписка"
           />
           <div className="mod-compact-grid">
             {ORG_MODULES.map((m) => (

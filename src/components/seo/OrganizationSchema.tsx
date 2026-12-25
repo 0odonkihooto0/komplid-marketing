@@ -1,3 +1,6 @@
+import { DEFAULT_AUTHOR, authorUrl } from '@/lib/authors';
+import { TELEGRAM_URL } from '@/lib/company';
+import { MODULES_LABEL } from '@/lib/proof-data';
 import { JsonLd } from './JsonLd';
 
 export function OrganizationSchema() {
@@ -17,8 +20,15 @@ export function OrganizationSchema() {
       height: 512,
     },
     description:
-      'Платформа управления строительными проектами в России. 21 модуль: ИД, сметы, журналы, стройконтроль, ТИМ.',
+      `Платформа управления строительными проектами в России. ${MODULES_LABEL}: ИД, сметы, журналы, стройконтроль, ТИМ.`,
     foundingDate: '2026',
+    // Основатель — тот же узел, что автор статей: @id совпадает со страницей /avtor/<slug>
+    founder: {
+      '@type': 'Person',
+      '@id': `${authorUrl(DEFAULT_AUTHOR)}#person`,
+      name: DEFAULT_AUTHOR.name,
+      url: authorUrl(DEFAULT_AUTHOR),
+    },
     // Город — тот же, что указан регионом сайта в Яндекс.Вебмастере: разметка,
     // страница контактов и панель должны говорить одно и то же, иначе регион
     // не подтверждается. areaServed отдельно: работаем онлайн по всей стране.
@@ -40,7 +50,7 @@ export function OrganizationSchema() {
     // Только существующие профили. vc.ru/u/komplid не создан — ссылка на
     // несуществующий профиль в sameAs подрывает доверие к разметке у поисковиков.
     // Заводить профиль — пункт пре-лонча 0.8 в PROMOTION_STRATEGY.
-    sameAs: ['https://t.me/komplid'],
+    sameAs: [TELEGRAM_URL],
   };
 
   return <JsonLd data={data} />;

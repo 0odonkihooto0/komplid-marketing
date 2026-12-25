@@ -1665,7 +1665,7 @@ html:not([data-theme='dark']) .only-dark { display: none; }
 .mod-featured:hover { border-color: var(--acc); }
 
 /* Разделители нарисованы на самих карточках, а не зазором поверх фона
-   контейнера: модулей 7 и 14, в ряд по 5 — при «зазорном» приёме хвост
+   контейнера: модулей 7 и 13, в ряд по 5 — при «зазорном» приёме хвост
    последнего ряда светился пустой серой плашкой. */
 .mod-compact-grid {
   display: grid;
@@ -1724,9 +1724,11 @@ html:not([data-theme='dark']) .only-dark { display: none; }
 @media (max-width: 460px)  { .roles-grid { grid-template-columns: 1fr; } }
 
 /* Тарифы */
+/* Командных тарифов четыре — как в приложении: в ряд на широком экране,
+   два на два на среднем, столбиком на телефоне. */
 .tariff-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
@@ -1744,7 +1746,8 @@ html:not([data-theme='dark']) .only-dark { display: none; }
   border-color: var(--acc);
 }
 
-@media (max-width: 900px) { .tariff-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .tariff-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .tariff-grid { grid-template-columns: 1fr; } }
 
 /* Профи-пакет: боль → что даёт → цена */
 .profi-body {

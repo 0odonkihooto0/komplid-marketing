@@ -12,11 +12,14 @@ import { FaqSchema } from '@/components/seo/FaqSchema';
 import { TableOfContents } from '@/components/blog/TableOfContents';
 import { ShareButtons } from '@/components/blog/ShareButtons';
 import { RelatedPosts } from '@/components/blog/RelatedPosts';
+import { AuthorCard } from '@/components/blog/AuthorCard';
 import { extractFaqFromContent } from '@/lib/extract-faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { seoTitle, seoDescription } from '@/lib/seo';
 import { RSS_PATH, RSS_TITLE } from '@/lib/rss';
+import { authorPath, authorUrl, findAuthor } from '@/lib/authors';
+import Link from 'next/link';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -31,6 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
   if (!post) return {};
+  const author = findAuthor(post.author);
 
   return {
     title: seoTitle(post.title),
@@ -46,7 +50,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: post.description,
       publishedTime: post.publishedAt,
       modifiedTime: post.modifiedAt,
-      authors: [post.author],
+      // У автора-человека — адрес его страницы: так article:author ведёт на профиль
+      authors: [author ? authorUrl(author) : post.author],
       tags: post.tags,
       // images не задаём: карточку с заголовком собирает opengraph-image.tsx рядом
     },
@@ -65,6 +70,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   const components = useMDXComponents({});
   const url = `https://komplid.ru/blog/${slug}`;
+  const author = findAuthor(post.author);
 
   return (
     <>
@@ -83,6 +89,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         publishedAt={post.publishedAt}
         modifiedAt={post.modifiedAt}
         authorName={post.author}
+        author={author}
       />
       {faqs.length > 0 && <FaqSchema items={faqs} />}
 
@@ -117,7 +124,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               className="flex flex-wrap items-center gap-4 text-sm"
               style={{ color: 'var(--ink-mute)' }}
             >
-              <span>{post.author}</span>
+              {author ? (
+                <Link href={authorPath(author)} rel="author" className="underline-offset-4 hover:underline">
+                  {author.name}
+                </Link>
+              ) : (
+                <span>{post.author}</span>
+              )}
               <span>·</span>
               <time dateTime={post.publishedAt}>
                 {new Date(post.publishedAt).toLocaleDateString('ru-RU', {
@@ -185,6 +198,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               }}
             />
           </div>
+
+          {/* Кто написал — со ссылкой на страницу автора */}
+          {author && <AuthorCard author={author} />}
 
           {/* Кнопки шаринга */}
           <ShareButtons url={url} title={post.title} />

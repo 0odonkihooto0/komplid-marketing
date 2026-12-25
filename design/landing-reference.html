@@ -76,15 +76,26 @@ input{font-family:'Onest',sans-serif}
   столе», десять буллетов, два снимка приложения, уезжавших за край экрана).
   Теперь один экран — одно обещание, одно доказательство, одно действие:
   · надзаголовок называет аудиторию, фирменная строка стоит в нём второй;
-  · заголовок — результат («Исполнительная документация собирается из журнала
-    смены»), а не образ;
+  · заголовок — результат («Исполнительная документация собирается из общего
+    журнала работ»), а не образ; формулировку утвердил владелец 24.12.2026;
   · под кнопками три факта вместо десяти и оффер раннего доступа без числа мест;
   · справа — цепочка «запись смены → АОСР → КС-2» настоящими снимками приложения
     в читаемом масштабе: телефон с формой записи и окно с актами, шаги
     переключаются щелчком и сами;
   · счётчики под героем — проверяемая польза (349 сводов правил в открытой базе,
-    21 модуль в любом тарифе, 38 видов ИД в XML, бесплатные гости), а не
+    24 модуля в любом платном тарифе, 38 видов ИД в XML, бесплатные гости), а не
     устройство системы.
+
+  МОДУЛИ И ТАРИФЫ приведены к приложению 24.12.2026 (решение владельца):
+  · модулей 24 — ровно пункты меню приложения: 17 в объекте (шесть основных
+    и одиннадцать включаемых) и 7 общих разделов; названия — из меню. До этого
+    эталон называл 21 модуль со своими названиями, и состав расходился с продуктом;
+  · командных тарифов четыре: между «Стартом» и «Командой» стоит «Команда Рост»
+    (24 000 ₽, 25 человек, 3 объекта, 300 ГБ). У «Корпоративного» сняты «ЭДО»
+    и намёк на свой контур — в приложении их нет; из корпоративных функций
+    заявлены только вебхуки. Прямая передача в ИСУП и API стоят отдельной строкой
+    «Скоро» — без галочки и не в списке работающего (решение владельца 24.12.2026):
+    в приложении их пока нет.
 
   Отличия от прототипа, внесённые сознательно:
   · «ФГИС ЦС» → «справочники ФСНБ-2022»: живого хода во внешний реестр нет
@@ -106,7 +117,7 @@ input{font-family:'Onest',sans-serif}
   </div>
   <div style="display:flex;gap:22px;font:14px 'Onest',sans-serif;color:var(--t3)">
     <a href="#stages" style="color:inherit" style-hover="color:var(--t1)">Контур объекта</a>
-    <a href="#modules" style="color:inherit" style-hover="color:var(--t1)">21 модуль</a>
+    <a href="#modules" style="color:inherit" style-hover="color:var(--t1)">24 модуля</a>
     <a href="#roles" style="color:inherit" style-hover="color:var(--t1)">Роли</a>
     <a href="#who" style="color:inherit" style-hover="color:var(--t1)">Для кого</a>
     <a href="#price" style="color:inherit" style-hover="color:var(--t1)">Цены</a>
@@ -153,7 +164,7 @@ input{font-family:'Onest',sans-serif}
           <span style="width:4px;height:4px;border-radius:50%;background:var(--line3)"></span>
           <span style="color:var(--t4)">Вся стройка на одном столе</span>
         </div>
-        <h1 style="margin:20px 0 18px;font:500 34px/1.1 'Geologica',sans-serif;letter-spacing:-.036em;color:var(--t1);text-wrap:balance">Исполнительная документация собирается из журнала смены</h1>
+        <h1 style="margin:20px 0 18px;font:500 34px/1.1 'Geologica',sans-serif;letter-spacing:-.036em;color:var(--t1);text-wrap:balance">Исполнительная документация собирается из общего журнала работ</h1>
         <p style="margin:0 0 26px;font:16.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Прораб отмечает смену с телефона — из записи создаётся АОСР, из подписанных актов и сметы — КС-2 и КС-3. Подписи, приложения и XML по схемам Минстроя — в одном месте.</p>
         <div style="display:flex;gap:11px;align-items:center;flex-wrap:wrap">
           <a href="#cta" style="display:inline-flex;align-items:center;gap:9px;height:50px;padding:0 24px;border-radius:9px;background:var(--acc);color:var(--accT);font:600 15px 'Onest',sans-serif;white-space:nowrap" style-hover="background:var(--accH);color:var(--accT)">Получить ранний доступ<span style="font-family:'JetBrains Mono',monospace">→</span></a>
@@ -212,11 +223,11 @@ input{font-family:'Onest',sans-serif}
     <div style="height:10px;background-image:repeating-linear-gradient(115deg,var(--acc) 0 15px,var(--bg) 15px 30px)"></div>
 
     <!-- Счётчики — польза, которую можно проверить. 349 считается из реестра корпуса,
-       21 — из длин OBJECT_MODULES и ORG_MODULES, 38 — MINSTROY_XML в src/lib/proof-data.ts
+       24 — из длин OBJECT_MODULES и ORG_MODULES, 38 — MINSTROY_XML в src/lib/proof-data.ts
        (сверено по коду приложения), гости бесплатны на платных тарифах. -->
   <div data-screen-label="Счётчики" style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg2)">
       <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">349</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">сводов правил в открытой базе</div></div>
-      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">21</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">модуль — в любом тарифе</div></div>
+      <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">24</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">модуля — в любом платном тарифе</div></div>
       <div style="padding:30px 40px;border-right:1px solid var(--line)"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">38</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">видов ИД — в XML по схемам Минстроя</div></div>
       <div style="padding:30px 40px"><div style="font:500 38px/1 'Geologica',sans-serif;letter-spacing:-.03em;color:var(--acc);font-variant-numeric:tabular-nums">0 ₽</div><div style="margin-top:10px;font:11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--t4)">гости: заказчик и стройконтроль</div></div>
     </div>
@@ -327,7 +338,7 @@ input{font-family:'Onest',sans-serif}
           <div style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--panel3);border:1px solid var(--line2);border-radius:8px" style-hover="border-color:var(--acc)">
             <span style="width:6px;height:6px;background:var(--acc)"></span>
             <span style="font:500 14px 'Onest',sans-serif;color:var(--t2)">Замечания на элементе модели</span>
-            <span style="margin-left:auto;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t4)">Проект</span>
+            <span style="margin-left:auto;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--t4)">Проектирование</span>
           </div>
         
       </div>
@@ -335,17 +346,20 @@ input{font-family:'Onest',sans-serif}
   </div>
 </div>
 
-<div data-screen-label="21 модуль" id="modules" style="padding:0 48px 76px;background:var(--bg);scroll-margin-top:66px">
+<div data-screen-label="24 модуля" id="modules" style="padding:0 48px 76px;background:var(--bg);scroll-margin-top:66px">
+  <!-- Состав и названия — как в меню приложения (сверено по коду 23.12.2026):
+       17 модулей объекта (шесть основных и одиннадцать включаемых) и 7 общих разделов.
+       У аббревиатур «ИД» и «ГПР» заголовком стоит расшифровка, сама аббревиатура — рядом с номером. -->
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:26px">
     <div>
-      <div style="display:inline-flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)"><span style="width:20px;height:1px;background:var(--acc)"></span>21 модуль · два контура</div>
+      <div style="display:inline-flex;align-items:center;gap:10px;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--acc)"><span style="width:20px;height:1px;background:var(--acc)"></span>24 модуля · два контура</div>
       <h2 style="margin:16px 0 0;font:500 38px/1.06 'Geologica',sans-serif;letter-spacing:-.032em;color:var(--t1)">Внутри объекта — стройка.<br>Над объектами — компания.</h2>
     </div>
-    <div style="flex:none;max-width:330px;font:13px/1.6 'Onest',sans-serif;color:var(--t4)">Модули не продаются по отдельности: во всех тарифах открыты все 21. Различаются только число людей, активных строек и объём хранилища.</div>
+    <div style="flex:none;max-width:330px;font:13px/1.6 'Onest',sans-serif;color:var(--t4)">Модули не продаются по отдельности: в любом платном тарифе открыты все 24. Различаются только число людей, активных строек и объём хранилища.</div>
   </div>
-  <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:14px">
-    <span style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--t2)">Контур объекта · 14 модулей</span>
-    <span style="font:12.5px 'Onest',sans-serif;color:var(--t4)">всё, что происходит на стройке: документы, деньги, сроки, качество</span>
+  <div style="display:flex;align-items:baseline;gap:14px;margin:0 0 14px">
+    <span style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--t2)">Контур объекта · 17 модулей</span>
+    <span style="font:12.5px 'Onest',sans-serif;color:var(--t4)">шесть основных — всегда в меню, остальные включаются на объекте, когда нужны</span>
     <span style="flex:1;height:1px;background:var(--line)"></span>
   </div>
 
@@ -357,18 +371,17 @@ input{font-family:'Onest',sans-serif}
           <svg viewBox="0 0 24 24" width="19" height="19" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M8.8 14.6l2 2 3.6-4.2"></path></svg>
         </span>
         <div>
-          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">05</div>
+          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">02 · ИД</div>
           <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Исполнительная документация</div>
         </div>
       </div>
-      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Акт скрытых работ создаётся из записи общего журнала, перед выгрузкой проверяется по схеме Минстроя. Реестр и XML — из того же раздела.</div>
+      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Акт скрытых работ создаётся из записи общего журнала, перед выгрузкой проверяется по схеме Минстроя. КС-2, реестр и XML — в том же разделе.</div>
       <div style="position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">АОСР из записи</span>
-        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Реестры</span>
+        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">КС-2 и КС-3</span>
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Формы по 344/пр</span>
       </div>
     </div>
-
     <div style="position:relative;padding:22px 22px 20px;border-radius:13px;background:var(--panel);border:1px solid var(--line2);overflow:hidden" style-hover="border-color:var(--acc)">
       <div style="position:absolute;inset:0;border:1px solid transparent;border-radius:13px;animation:k-wake 9s ease-in-out 1.1s infinite"></div>
       <div style="position:relative;display:flex;align-items:center;gap:12px">
@@ -377,17 +390,16 @@ input{font-family:'Onest',sans-serif}
         </span>
         <div>
           <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">03</div>
-          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Сметы и закрытие</div>
+          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Сметы</div>
         </div>
       </div>
-      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Две версии сметы сравниваются построчно, объёмы уходят в акты, а закрытие месяца считается по договору.</div>
+      <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Смета загружается из Гранд-Сметы или РИК, две версии сравниваются построчно, а объёмы уходят в акты и КС-2.</div>
       <div style="position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px">
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Импорт из Гранд-Сметы</span>
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Сравнение версий</span>
-        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">КС-2 и КС-3</span>
+        <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">ФСНБ-2022</span>
       </div>
     </div>
-
     <div style="position:relative;padding:22px 22px 20px;border-radius:13px;background:var(--panel);border:1px solid var(--line2);overflow:hidden" style-hover="border-color:var(--acc)">
       <div style="position:absolute;inset:0;border:1px solid transparent;border-radius:13px;animation:k-wake 9s ease-in-out 2.2s infinite"></div>
       <div style="position:relative;display:flex;align-items:center;gap:12px">
@@ -395,8 +407,8 @@ input{font-family:'Onest',sans-serif}
           <svg viewBox="0 0 24 24" width="19" height="19" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12v15.5H7a2.5 2.5 0 0 0-2.5 2.5z"></path><path d="M9 7.5h6.5"></path><path d="M9 11h6.5"></path></svg>
         </span>
         <div>
-          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">06</div>
-          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Журналы и смены</div>
+          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">05</div>
+          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Журналы</div>
         </div>
       </div>
       <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Смена отмечается на площадке даже без связи: работы, люди, техника, погода и фотографии в одной записи.</div>
@@ -406,7 +418,6 @@ input{font-family:'Onest',sans-serif}
         <span style="padding:4px 9px;border-radius:6px;background:var(--panel3);border:1px solid var(--line2);font:11px 'Onest',sans-serif;color:var(--t3)">Голосовой ввод</span>
       </div>
     </div>
-
     <div style="position:relative;padding:22px 22px 20px;border-radius:13px;background:var(--panel);border:1px solid var(--line2);overflow:hidden" style-hover="border-color:var(--acc)">
       <div style="position:absolute;inset:0;border:1px solid transparent;border-radius:13px;animation:k-wake 9s ease-in-out 3.3s infinite"></div>
       <div style="position:relative;display:flex;align-items:center;gap:12px">
@@ -414,8 +425,8 @@ input{font-family:'Onest',sans-serif}
           <svg viewBox="0 0 24 24" width="19" height="19" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9.5 4.5V3h5v1.5"></path><path d="M9 12.6l2 2 3.8-4.2"></path></svg>
         </span>
         <div>
-          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">08</div>
-          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Строительный контроль</div>
+          <div style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">14</div>
+          <div style="margin-top:3px;font:500 17px 'Onest',sans-serif;color:var(--t1)">Стройконтроль</div>
         </div>
       </div>
       <div style="position:relative;margin-top:14px;font:12.5px/1.55 'Onest',sans-serif;color:var(--t3);text-wrap:pretty">Замечание живёт со сроком и ответственным: от обхода до устранения и повторной приёмки — видно всем сторонам.</div>
@@ -427,92 +438,116 @@ input{font-family:'Onest',sans-serif}
     </div>
   </div>
 
-  <div style="margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:13px;overflow:hidden">
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
+  <div style="margin-top:12px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden">
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 12h4l2-5.5 3 11 2-5.5h7"></path></svg></span>
         <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">01</span>
       </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Обзор и пульс</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">состояние объекта одним взглядом</div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Обзор</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">что дальше, что требует внимания, ключевые цифры</div>
     </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M6 3h8.5L19 7.5V21H6z"></path><path d="M9 13h7"></path><path d="M9 17h4.5"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">02</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Договоры</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">приложения, сроки, платежи</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M6.5 14h5"></path><path d="M11 18h6"></path></svg></span>
         <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">04</span>
       </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">График работ</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">план, факт и что мешает</div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Договоры</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">условия, стороны, платежи, ход исполнения</div>
     </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M4 8h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="14" r="3.4"></circle></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">07</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">06</span>
       </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Фотофиксация</div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Фото</div>
       <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">координаты, время, привязка к акту</div>
     </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5"></path><path d="M12 12v9"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">09</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Проект и модель</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">разделы, модель, замечания</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">10</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Склад и качество</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">паспорта и входной контроль</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="2.5" y="7" width="11" height="9" rx="1.5"></rect><path d="M13.5 10h4l3.5 3.5V16h-7.5"></path><circle cx="7" cy="18.5" r="2"></circle><circle cx="17" cy="18.5" r="2"></circle></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">11</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Снабжение</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">заявки, закупки, поставки</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">12</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Документы объекта</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">единый реестр всех файлов</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3.5 20h17"></path><path d="M7 20v-6"></path><path d="M12 20V6"></path><path d="M17 20v-9"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">13</span>
-      </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Отчёты</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">адресат, расписание, доставка</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px" style-hover="background:var(--panel3)">
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M14 10h4"></path><path d="M14 14h4"></path><path d="M6 16c1-1.6 5-1.6 6 0"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">14</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">07</span>
       </div>
-      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Паспорт объекта</div>
-      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">адрес, лица, сроки, разрешения</div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Паспорт</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">адрес, заказчик, разрешения, кадастр</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"></path><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">08</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Обмен</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">письма и запросы со сроком ответа</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">09</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Чат объекта</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">одна лента на объект — без номера и срока</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M4 7.5l8 4.5 8-4.5"></path><path d="M12 12v9"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">10</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Проектирование</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">разделы, модели IFC, замечания</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18"></path><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M6.5 14h5"></path><path d="M11 18h6"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">11 · ГПР</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">График производства работ</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">план и факт, что мешает, критический путь</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><rect x="2.5" y="7" width="11" height="9" rx="1.5"></rect><path d="M13.5 10h4l3.5 3.5V16h-7.5"></path><circle cx="7" cy="18.5" r="2"></circle><circle cx="17" cy="18.5" r="2"></circle></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">12</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Снабжение</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">потребность, заявки, заказы поставщикам</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"></path><path d="M3 8l9 5 9-5"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">13</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Склад и качество</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">остатки, партии, входной контроль</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1z"></path><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path><path d="M4 15v-3a6 6 0 0 1 6-6"></path><path d="M14 6a6 6 0 0 1 6 6v3"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">15</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Охрана труда</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">допуск людей, наряды-допуски, готовность к проверке</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3.5 20h17"></path><path d="M7 20v-6"></path><path d="M12 20V6"></path><path d="M17 20v-9"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">16</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Отчёты</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">сборка, показ, доставка адресатам</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 17px 19px;min-height:104px;margin:0 -1px -1px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--t3);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M12 8V4H8"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><path d="M2 14h2"></path><path d="M20 14h2"></path><path d="M15 13v2"></path><path d="M9 13v2"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">17</span>
+      </div>
+      <div style="margin-top:12px;font:500 14px 'Onest',sans-serif;color:var(--t2)">Ассистент</div>
+      <div style="margin-top:5px;font:11.5px/1.4 'Onest',sans-serif;color:var(--t4)">помощник инженера ПТО; число вопросов — по тарифу</div>
     </div>
   </div>
 
   <div style="display:flex;align-items:baseline;gap:14px;margin:34px 0 14px">
     <span style="font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--t2)">Контур организации · 7 модулей</span>
-    <span style="font:12.5px 'Onest',sans-serif;color:var(--t4)">над всеми стройками: люди, портфель, нормативы и подписка</span>
+    <span style="font:12.5px 'Onest',sans-serif;color:var(--t4)">над всеми стройками: портфель, документы, нормативы, люди и подписка</span>
     <span style="flex:1;height:1px;background:var(--line)"></span>
   </div>
 
@@ -520,47 +555,47 @@ input{font-family:'Onest',sans-serif}
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="8.5"></circle><path d="M8.3 12.4l2.4 2.4 4.6-5"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">15</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">18</span>
       </div>
       <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Мой день</div>
       <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">что горит именно у вас</div>
     </div>
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 13.5L6 5h12l3 8.5V20H3z"></path><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">19</span>
+      </div>
+      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Входящие</div>
+      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">на подпись, согласования, уведомления</div>
+    </div>
+    <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
+      <div style="display:flex;align-items:center;gap:9px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M4 21V6.5L11 3.5V21"></path><path d="M11 21h9V10.5L11 7.5"></path><path d="M14.5 12h2.5"></path><path d="M14.5 16h2.5"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">16</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">20</span>
       </div>
       <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Объекты</div>
       <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">портфель и сравнение строек</div>
     </div>
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M9.5 6.5h11"></path><path d="M9.5 12h11"></path><path d="M9.5 17.5h11"></path><path d="M3.5 6.5l1.5 1.5 2.5-3"></path><path d="M3.5 12l1.5 1.5L7.5 10.5"></path><path d="M3.5 17.5L5 19l2.5-3"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">17</span>
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 7.5A2 2 0 0 1 5 5.5h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">21</span>
       </div>
-      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Задачи</div>
-      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">поручения и сроки после совещания</div>
-    </div>
-    <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
-      <div style="display:flex;align-items:center;gap:9px">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M3 13.5L6 5h12l3 8.5V20H3z"></path><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">18</span>
-      </div>
-      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Входящие и обмен</div>
-      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">письма, замечания, передача</div>
+      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Документы</div>
+      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">организации, объектов и договоров — в одном месте</div>
     </div>
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M5 3.5h9.5V21L9.75 17 5 21z"></path><path d="M17.5 5.5H19V19"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">19</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">22</span>
       </div>
       <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Библиотека</div>
-      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">своды правил, ГОСТ и шаблоны</div>
+      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">нормативы, их изменения и отмены</div>
     </div>
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19.5c0-3.4 2.7-5.2 6-5.2s6 1.8 6 5.2"></path><path d="M16.2 5.4a3.2 3.2 0 0 1 0 5.2"></path><path d="M17.5 14.6c2.2.5 3.5 2.2 3.5 4.9"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">20</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">23</span>
       </div>
       <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Организации и люди</div>
       <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">стороны, приказы, реестр специалистов</div>
@@ -568,10 +603,10 @@ input{font-family:'Onest',sans-serif}
     <div style="background:var(--panel);padding:17px 15px 19px;min-height:104px" style-hover="background:var(--panel3)">
       <div style="display:flex;align-items:center;gap:9px">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line2);color:var(--acc);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="15" height="15" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3.5v3"></path><path d="M12 17.5v3"></path><path d="M3.5 12h3"></path><path d="M17.5 12h3"></path><path d="M6.2 6.2l2.1 2.1"></path><path d="M15.7 15.7l2.1 2.1"></path><path d="M17.8 6.2l-2.1 2.1"></path><path d="M8.3 15.7l-2.1 2.1"></path></svg></span>
-        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">21</span>
+        <span style="font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--t5)">24</span>
       </div>
-      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Настройки и тариф</div>
-      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">роли, места, хранилище</div>
+      <div style="margin-top:12px;font:500 13.5px 'Onest',sans-serif;color:var(--t2)">Кабинет</div>
+      <div style="margin-top:5px;font:11px/1.4 'Onest',sans-serif;color:var(--t4)">профиль, юрлицо, тариф и подписка</div>
     </div>
   </div>
 
@@ -895,7 +930,7 @@ input{font-family:'Onest',sans-serif}
       </div>
       <div style="margin-top:14px;max-width:300px;font:13px/1.6 'Onest',sans-serif;color:var(--t4)">Система управления строительными проектами: смета, журналы, исполнительная документация и КС-2 в одном контуре.</div>
     </div>
-    <div style="display:grid;gap:9px;font:13px 'Onest',sans-serif;color:var(--t3)"><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--t5);margin-bottom:3px">Продукт</div><span style="cursor:pointer" style-hover="color:var(--t1)">21 модуль</span><span style="cursor:pointer" style-hover="color:var(--t1)">Калькуляторы</span><span style="cursor:pointer" style-hover="color:var(--t1)">Шаблоны документов</span><span style="cursor:pointer" style-hover="color:var(--t1)">Тарифы</span></div>
+    <div style="display:grid;gap:9px;font:13px 'Onest',sans-serif;color:var(--t3)"><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--t5);margin-bottom:3px">Продукт</div><span style="cursor:pointer" style-hover="color:var(--t1)">24 модуля</span><span style="cursor:pointer" style-hover="color:var(--t1)">Калькуляторы</span><span style="cursor:pointer" style-hover="color:var(--t1)">Шаблоны документов</span><span style="cursor:pointer" style-hover="color:var(--t1)">Тарифы</span></div>
     <div style="display:grid;gap:9px;font:13px 'Onest',sans-serif;color:var(--t3)"><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--t5);margin-bottom:3px">Специалистам</div><span style="cursor:pointer" style-hover="color:var(--t1)">Профи-пакеты</span><span style="cursor:pointer" style-hover="color:var(--t1)">Профиль и портфолио</span><span style="cursor:pointer" style-hover="color:var(--t1)">Заказы</span><span style="cursor:pointer" style-hover="color:var(--t1)">База СП (нормативы)</span></div>
     <div style="display:grid;gap:9px;font:13px 'Onest',sans-serif;color:var(--t3)"><div style="font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--t5);margin-bottom:3px">Компания</div><span style="cursor:pointer" style-hover="color:var(--t1)">О продукте</span><span style="cursor:pointer" style-hover="color:var(--t1)">Безопасность</span><span style="cursor:pointer" style-hover="color:var(--t1)">Контакты</span><span style="cursor:pointer" style-hover="color:var(--t1)">Документы</span></div>
   </div>
@@ -946,7 +981,7 @@ input{font-family:'Onest',sans-serif}
         },
         {
           "t": "Разделы ПД и задания",
-          "m": "Проект"
+          "m": "Проектирование"
         },
         {
           "t": "Расчёт индексов и ФСНБ-2022",
@@ -1008,7 +1043,7 @@ input{font-family:'Onest',sans-serif}
         },
         {
           "t": "Замечания на элементе модели",
-          "m": "Проект"
+          "m": "Проектирование"
         }
       ]
     },
@@ -1031,7 +1066,7 @@ input{font-family:'Onest',sans-serif}
         },
         {
           "t": "КС-2 и КС-3",
-          "m": "Договоры"
+          "m": "ИД"
         },
         {
           "t": "Файл для Минстроя, архив и печать",
@@ -1218,7 +1253,7 @@ input{font-family:'Onest',sans-serif}
       "title": "Команда приходит уже обученной.",
       "sub": "Если ваши сметчики и ПТО уже ведут объекты в «Комплид» на своих тарифах, они приходят в пространство компании со своими профилями и привычками. Вы заводите объект и приглашаете людей ссылкой — интегратор для внедрения не нужен.",
       "items": [
-        "21 модуль в любом тарифе, «Команда Старт» — 12 000 ₽/мес",
+        "24 модуля в любом платном тарифе, «Команда Старт» — 12 000 ₽/мес",
         "Заказчик, стройконтроль и проектировщик — бесплатно, без места в тарифе",
         "10 ролей пространства и матрица прав по разделам",
         "Данные в РФ, ФЗ-152, XML по схемам Минстроя для подачи в ИСУП"
@@ -1233,12 +1268,27 @@ input{font-family:'Onest',sans-serif}
       "unit": "₽ / мес",
       "desc": "Бригада или отдел ПТО на одной стройке — выход из Excel и папок.",
       "items": [
-        "21 модуль без ограничений",
-        "Роли и матрица прав",
-        "Гости и внешние — бесплатно",
-        "Хранилище 50 ГБ"
+        "Все 24 модуля и матрица прав",
+        "Гости — бесплатно, без ограничения числа",
+        "Хранилище 50 ГБ",
+        "Ассистент — 50 вопросов в месяц"
       ],
       "btn": "Начать со «Старта»",
+      "accent": false
+    },
+    {
+      "name": "Команда Рост",
+      "tag": "25 человек · 3 объекта",
+      "price": "24 000",
+      "unit": "₽ / мес",
+      "desc": "Подрядчик со вторым и третьим объектом: набор тот же, объёма больше.",
+      "items": [
+        "Всё из «Старта» — набор модулей тот же",
+        "Гости — бесплатно, без ограничения числа",
+        "Хранилище 300 ГБ",
+        "Ассистент — 100 вопросов в месяц"
+      ],
+      "btn": "Выбрать «Рост»",
       "accent": false
     },
     {
@@ -1249,33 +1299,38 @@ input{font-family:'Onest',sans-serif}
       "desc": "Генподряд: несколько строек и свой субподряд. Рабочий тариф.",
       "items": [
         "Всё из «Старта» — набор модулей тот же",
-        "Ассистент: 200 вопросов в месяц (в «Старте» — 50)",
-        "Гости и внешние — бесплатно",
-        "Хранилище 1 ТБ"
+        "Гости — бесплатно, без ограничения числа",
+        "Хранилище 1 ТБ",
+        "Ассистент — 200 вопросов в месяц"
       ],
       "btn": "Занять место в бете",
       "accent": true
     },
     {
       "name": "Корпоративный",
-      "tag": "холдинг · госзаказ",
+      "tag": "без ограничений",
       "price": "по счёту",
       "unit": "",
-      "desc": "Несколько юрлиц, свои требования безопасности и госзаказ.",
+      "desc": "Холдинг или крупный генподряд: люди, объекты и хранилище без лимитов.",
       "items": [
-        "Люди и объекты без лимита",
-        "Файл для ИСУП и интеграции по запросу",
-        "Оплата по счёту и договору, ЭДО",
-        "Хранилище без лимита"
+        "Люди, объекты и хранилище — без ограничений",
+        "Все 24 модуля и матрица прав",
+        "Вебхуки: события объекта уходят в ваши системы",
+        "Ассистент — без месячного предела",
+        "Оплата по счёту и договору"
       ],
-      "btn": "Обсудить контур",
-      "accent": false
+      "btn": "Обсудить условия",
+      "accent": false,
+      "soon": [
+        "Прямая передача в ИСУП",
+        "API для интеграций"
+      ]
     }
   ],
   "counters": {
     "sp": 349,
     "calculators": 22,
-    "modules": 21
+    "modules": 24
   },
   "ticker": [
     "СП 48.13330.2019",
@@ -1564,25 +1619,35 @@ input{font-family:'Onest',sans-serif}
 
   function tariffCards() {
     var host = document.createElement('div');
-    host.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:12px';
+    host.style.cssText = 'display:grid;grid-template-columns:repeat(4,1fr);gap:12px';
     host.innerHTML = D.tariffs.map(function (t) {
       return '<div style="padding:26px 28px;border-radius:14px;background:var(--panel2);border:1px solid '
         + (t.accent ? 'var(--acc)' : 'var(--line2)') + ';display:flex;flex-direction:column;min-height:280px">'
         + '<div style="font:500 10.5px ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:'
-        + (t.accent ? 'var(--acc)' : 'var(--t4)') + '">' + esc(t.name) + ' · ' + esc(t.tag) + '</div>'
+        + (t.accent ? 'var(--acc)' : 'var(--t4)') + '">' + esc(t.name) + '</div>'
+        + '<div style="margin-top:7px;font:10.5px ' + MONO + ';letter-spacing:.08em;text-transform:uppercase;color:var(--t5)">' + esc(t.tag) + '</div>'
         + '<div style="margin-top:14px;display:flex;align-items:baseline;gap:7px;white-space:nowrap">'
         + '<span style="font:500 38px/1 ' + DISPLAY + ';letter-spacing:-.035em;color:var(--t1)">' + esc(t.price) + '</span>'
         + (t.unit ? '<span style="font:500 13px ' + UI + ';color:var(--t4)">' + esc(t.unit) + '</span>' : '')
         + '</div>'
         + '<div style="margin-top:11px;font:12.5px/1.5 ' + UI + ';color:var(--t4)">' + esc(t.desc) + '</div>'
-        + '<div style="margin-top:16px;display:grid;gap:9px">'
+        + '<div style="margin:16px 0 20px;display:grid;gap:9px">'
         + t.items.map(function (it) {
             return '<div style="display:flex;gap:11px;align-items:flex-start;font:13px/1.45 ' + UI + ';color:var(--t2)">'
               + '<span style="flex:none;margin-top:3px;width:15px;height:15px;border-radius:50%;background:var(--accSoft);color:var(--acc);display:grid;place-items:center;font:700 9px ' + MONO + '">✓</span>'
               + esc(it) + '</div>';
           }).join('')
         + '</div>'
-        + '<a href="#cta" class="ref-cta" style="margin-top:auto;padding-top:20px;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:9px;background:'
+        /* «Скоро» — то, чего в приложении ещё нет: отдельной строкой, без галочки */
+        + (t.soon ? '<div style="margin:-6px 0 20px;padding-top:12px;border-top:1px dashed var(--line2);display:grid;gap:7px">'
+            + '<span style="font:500 10px ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:var(--t5)">Скоро</span>'
+            + t.soon.map(function (it) {
+                return '<div style="display:flex;gap:11px;align-items:flex-start;font:13px/1.45 ' + UI + ';color:var(--t4)">'
+                  + '<span style="flex:none;margin-top:4px;width:13px;height:13px;border-radius:50%;border:1px dashed var(--line3)"></span>'
+                  + esc(it) + '</div>';
+              }).join('')
+            + '</div>' : '')
+        + '<a href="#cta" class="ref-cta" style="margin-top:auto;flex:none;display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:9px;background:'
         + (t.accent ? 'var(--acc)' : 'transparent') + ';color:' + (t.accent ? 'var(--accT)' : 'var(--t2)')
         + (t.accent ? '' : ';border:1px solid var(--line3)') + ';font:600 14px ' + UI + '">' + esc(t.btn) + '</a></div>';
     }).join('');

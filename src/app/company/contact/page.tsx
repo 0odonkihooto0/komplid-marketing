@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import { company } from '@/lib/company';
+import { company, TELEGRAM_HANDLE, TELEGRAM_URL } from '@/lib/company';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 
 export const metadata: Metadata = {
   title: 'Контакты Комплид — связаться с нами',
   description:
-    'Связаться с Комплид: почта hello@komplid.ru, Telegram @komplid. Команда в Санкт-Петербурге, работаем онлайн по всей России, поддержка 10:00–19:00 МСК. Реквизиты ИП.',
+    'Связаться с Комплид: почта hello@komplid.ru, Telegram @komplid_ru. Команда в Санкт-Петербурге, работаем онлайн по всей России, поддержка 10:00–19:00 МСК. Реквизиты ИП.',
   alternates: { canonical: 'https://komplid.ru/company/contact' },
 };
 
@@ -64,12 +64,12 @@ export default function ContactPage() {
               Telegram
             </h2>
             <a
-              href="https://t.me/komplid"
+              href={TELEGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'var(--accent-strong)', fontSize: 16 }}
             >
-              @komplid
+              {TELEGRAM_HANDLE}
             </a>
             <p className="mt-2 text-sm" style={{ color: 'var(--ink-mute)' }}>
               Быстрые ответы и новости платформы.

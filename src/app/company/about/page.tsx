@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { DEFAULT_AUTHOR, authorPath } from '@/lib/authors';
 
 export const metadata: Metadata = {
   title: 'О компании Комплид — ERP для строительных проектов',
@@ -68,6 +69,21 @@ export default function AboutPage() {
             Прораб-Журнал
           </Link>{' '}
           от 1 900 ₽/мес.
+        </p>
+
+        <h2 className="mb-3 text-2xl font-semibold" style={{ color: 'var(--ink)' }}>
+          Кто делает «Комплид»
+        </h2>
+        <p className="mb-6 leading-relaxed" style={{ color: 'var(--ink-soft)' }}>
+          Основатель —{' '}
+          <Link href={authorPath(DEFAULT_AUTHOR)} style={{ color: 'var(--accent-strong)' }}>
+            {DEFAULT_AUTHOR.name}
+          </Link>
+          , в строительстве более 10 лет. Он же пишет статьи в{' '}
+          <Link href="/blog" style={{ color: 'var(--accent-strong)' }}>
+            блоге
+          </Link>
+          : как оформить акт, вести журнал и закрыть месяц.
         </p>
 
         <h2 className="mb-3 text-2xl font-semibold" style={{ color: 'var(--ink)' }}>

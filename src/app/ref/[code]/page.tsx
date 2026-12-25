@@ -4,6 +4,7 @@ import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { validateRefCode } from '@/lib/referral';
 import { primaryCtaHref, primaryCtaLabel, WAITLIST_MODE } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
+import { MODULES_LABEL } from '@/lib/proof-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,7 +48,7 @@ export default async function ReferralPage({ params }: PageProps) {
     ? `Код сохранён — ${discount}% скидка закрепится за вами и применится при первой оплате, ` +
       `когда откроется доступ. Оставьте почту, чтобы мы написали в день запуска.`
     : `Активируйте код и получите ${discount}% скидку на первый месяц подписки. ` +
-      `Попробуйте все 21 модуль 14 дней бесплатно — скидка применится автоматически при оплате.`;
+      `Попробуйте все ${MODULES_LABEL} 14 дней бесплатно — скидка применится автоматически при оплате.`;
 
   const signupUrl = primaryCtaHref(
     `https://app.komplid.ru/signup?ref=${encodeURIComponent(code)}&utm_source=referral`,

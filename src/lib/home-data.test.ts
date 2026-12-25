@@ -11,6 +11,7 @@ import {
   heroCounters,
 } from './home-data';
 import { findUnshipped } from './claims/not-shipped';
+import { MODULES_COUNT, MODULES_LABEL } from './proof-data';
 
 /** Правило честности (CLAUDE.md §21) — общий список в src/lib/claims/not-shipped.ts. */
 function expectNoUnshipped(text: string) {
@@ -19,7 +20,7 @@ function expectNoUnshipped(text: string) {
 
 /**
  * Числа, которые сайт называет в тексте секций («5 этапов», «10 ролей»,
- * «8 сторон», «21 модуль»), берутся из наборов данных. Они могут молча
+ * «8 сторон», «24 модуля»), берутся из наборов данных. Они могут молча
  * измениться, если кто-то добавит роль или этап, — ожидаемые значения
  * зафиксированы здесь, чтобы это решение принималось осознанно.
  */
@@ -30,8 +31,28 @@ describe('числа, которые сайт называет в тексте',
     expect(ORG_ROLES.length).toBe(8);
   });
 
-  it('модулей 21 — в двух контурах', () => {
-    expect(OBJECT_MODULES.length + ORG_MODULES.length).toBe(21);
+  it('модулей 24 — как пунктов меню приложения: 17 в объекте и 7 общих', () => {
+    // Состав сверен с object-modules.ts и nav-registry.ts приложения 23.12.2026.
+    // Меняется меню приложения — меняются оба набора и MODULES_COUNT в proof-data.ts
+    expect(OBJECT_MODULES.length).toBe(17);
+    expect(ORG_MODULES.length).toBe(7);
+    expect(OBJECT_MODULES.length + ORG_MODULES.length).toBe(MODULES_COUNT);
+    expect(MODULES_LABEL).toBe('24 модуля');
+  });
+
+  it('номера модулей идут подряд и не повторяются', () => {
+    const numbers = [...OBJECT_MODULES, ...ORG_MODULES].map((m) => m.no);
+    expect(numbers).toEqual(numbers.map((_, i) => String(i + 1).padStart(2, '0')));
+  });
+
+  it('ключевых модулей с описанием четыре — по числу крупных карточек', () => {
+    expect(OBJECT_MODULES.filter((m) => m.description)).toHaveLength(4);
+  });
+
+  it('описания модулей не обещают непоставленных функций', () => {
+    for (const mod of [...OBJECT_MODULES, ...ORG_MODULES]) {
+      expectNoUnshipped(`${mod.name} ${mod.full ?? ''} ${mod.summary} ${mod.description ?? ''}`);
+    }
   });
 });
 

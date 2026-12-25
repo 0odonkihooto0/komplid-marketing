@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { company } from '@/lib/company';
+import { company, TELEGRAM_HANDLE, TELEGRAM_URL } from '@/lib/company';
 import { BrandLogo } from './BrandLogo';
 
 export function MarketingFooter() {
@@ -65,8 +65,8 @@ export function MarketingFooter() {
           <div className="foot-col">
             <h5>Контакты</h5>
             <a href={`mailto:${company.email}`}>{company.email}</a>
-            <a href="https://t.me/komplid" target="_blank" rel="noopener noreferrer">
-              Telegram · @komplid
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              Telegram · {TELEGRAM_HANDLE}
             </a>
             <p>Работаем онлайн по всей России&nbsp;· поддержка 10:00–19:00 МСК</p>
           </div>

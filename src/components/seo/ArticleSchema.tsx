@@ -1,3 +1,4 @@
+import { authorPersonNode, type Author } from '@/lib/authors';
 import { JsonLd } from './JsonLd';
 
 interface Props {
@@ -8,6 +9,8 @@ interface Props {
   publishedAt: string;
   modifiedAt?: string;
   authorName: string;
+  /** Автор-человек из src/lib/authors.ts. Нет — в разметке автором остаётся организация */
+  author?: Author;
 }
 
 export function ArticleSchema({
@@ -18,6 +21,7 @@ export function ArticleSchema({
   publishedAt,
   modifiedAt,
   authorName,
+  author,
 }: Props) {
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -28,10 +32,13 @@ export function ArticleSchema({
     datePublished: publishedAt,
     dateModified: modifiedAt ?? publishedAt,
     inLanguage: 'ru',
-    author: {
-      '@type': 'Organization',
-      name: authorName,
-    },
+    // Человек со страницей на сайте — сигнал экспертности; организация остаётся издателем
+    author: author
+      ? authorPersonNode(author)
+      : {
+          '@type': 'Organization',
+          name: authorName,
+        },
     publisher: {
       '@type': 'Organization',
       name: 'Комплид',

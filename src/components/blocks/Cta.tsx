@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { isExternal } from '@/lib/utils';
+import { MODULES_LABEL } from '@/lib/proof-data';
 
 interface CtaProps {
   title: string;
@@ -11,11 +12,18 @@ interface CtaProps {
   benefits?: string[];
 }
 
+/**
+ * Пункты по умолчанию — для страниц без своего списка (калькуляторы).
+ * Только проверяемое по коду приложения (CLAUDE.md §21): пробный период 14 дней
+ * на всех платных тарифах, один набор модулей, бесплатные гости. Прежние
+ * «7 дней на Базовом», «настройка за 1 день» и часы поддержки сняты 24.12.2026:
+ * первое расходилось с приложением, остальное ничем не подтверждалось.
+ */
 const DEFAULT_BENEFITS = [
-  'Пробный период без карты: 7 дней на Базовом, 14 на Pro',
-  'Все 21 модуль включены',
-  'Настройка за 1 день',
-  'Поддержка 10:00–19:00 МСК',
+  'После запуска — 14 дней пробного периода на платных тарифах',
+  `Все ${MODULES_LABEL} — в любом платном тарифе`,
+  'Заказчик и стройконтроль заходят гостями — бесплатно',
+  'Данные в РФ · ФЗ-152',
 ];
 
 export function Cta({ title, description, primary, secondary, eyebrow, benefits = DEFAULT_BENEFITS }: CtaProps) {

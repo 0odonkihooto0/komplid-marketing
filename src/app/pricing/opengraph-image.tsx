@@ -7,7 +7,7 @@ export const alt = 'Тарифы «Комплид»';
 export default function Image() {
   return renderOgImage({
     section: 'Тарифы',
-    title: 'Все модули открыты в любом тарифе',
+    title: 'Все модули открыты в любом платном тарифе',
     note: 'Специалисту — от 1 900 руб. в месяц, команде — от 12 000',
   });
 }
