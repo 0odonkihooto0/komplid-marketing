@@ -3,7 +3,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { MobileNav } from './MobileNav';
 import { HeaderCta } from './HeaderCta';
 import { BrandLogo } from './BrandLogo';
-import { NAV_LINKS } from './nav-links';
+import { FREE_LINKS, PRODUCT_LINKS } from './nav-links';
 import { company } from '@/lib/company';
 import { WAITLIST_MODE } from '@/lib/waitlist';
 
@@ -15,11 +15,21 @@ export function MarketingHeader() {
           <BrandLogo />
         </Link>
 
-        {/* Десктопная навигация */}
-        <nav className="nav-links">
-          {NAV_LINKS.map((link) => (
+        {/* Слева — продукт: разделы главной */}
+        <nav className="nav-links" aria-label="Продукт">
+          {PRODUCT_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="nav-link">
               {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Справа — открытое всем: нормативы, калькуляторы, шаблоны, блог */}
+        <nav className="nav-free" aria-label="Открытые разделы">
+          {FREE_LINKS.map((link) => (
+            <Link key={link.href} href={link.href} className={link.more ? 'nav-link nav-link--more' : 'nav-link nav-link--free'}>
+              {link.label}
+              {link.count && <span className="nav-count">{link.count}</span>}
             </Link>
           ))}
         </nav>
@@ -27,9 +37,8 @@ export function MarketingHeader() {
         {/* Правая часть */}
         <div className="nav-right">
           {/* Почта — единственный публичный канал связи до запуска приложения.
-              Прячется раньше остальной навигации (порог 1200px, а не 1023px):
-              шесть ссылок, тема и CTA уже занимают ~970px, и на планшете
-              контакт распирал бы шапку. На узких экранах он есть
+              Прячется первой (ниже 1440px): две группы ссылок, тема и кнопка
+              занимают всю ширину ноутбука. На узких экранах контакт есть
               в мобильном меню и в подвале. */}
           <a href={`mailto:${company.email}`} className="nav-contact">
             {company.email}

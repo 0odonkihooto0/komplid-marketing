@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { collectStrings, findUnshipped } from './not-shipped';
 import * as home from '../home-data';
 import * as audience from '../audience-data';
+import { DESK, HOME_COPY, SECTIONS } from '../home/data';
 import { ROLE_SOLUTIONS } from '../solutions-data';
 import { DOC_FORMS } from '../formy-data';
 import { GLOSSARY_TERMS } from '../glossariy-data';
@@ -48,7 +49,26 @@ describe('тексты сайта', () => {
       if (typeof value === 'function') continue;
       expectHonest(`home-data.${name}`, value);
     }
-    expectHonest('heroCounters', home.heroCounters(323));
+  });
+
+  it('главная: экраны макета, этапы и блоки страницы', () => {
+    expectHonest('home/copy', HOME_COPY);
+    expectHonest('home/desk', DESK);
+    // «В разработке» и строка «Скоро» у тарифа — явно помеченное «ещё нет»: проверяются ниже
+    const { fair, price, ...rest } = SECTIONS;
+    expectHonest('home/sections', rest);
+    expectHonest('home/sections.fair', { ...fair, soon: undefined });
+    expectHonest('home/sections.price', { ...price, plans: price.plans.map(({ soon: _soon, ...plan }) => plan) });
+  });
+
+  it('главная: непоставленное стоит только в «В разработке» и в строке «Скоро»', () => {
+    const soon = SECTIONS.fair.soon.items.map(([name]) => name);
+    // Колонка «В разработке» называет именно то, что шаблоны считают непоставленным
+    expect(soon.filter((name) => findUnshipped(name).length > 0).length).toBeGreaterThanOrEqual(2);
+    const now = SECTIONS.fair.now.items.map(([name]) => name);
+    for (const name of soon) expect(now, `«${name}» стоит и в работающем, и в разработке`).not.toContain(name);
+    // Строка «Скоро» есть только у безлимитного тарифа
+    expect(SECTIONS.price.plans.filter((p) => p.soon).map((p) => p.id)).toEqual(['corp']);
   });
 
   it('блок «Для кого» и тарифы', () => {
@@ -86,7 +106,7 @@ describe('примерные доли без источника', () => {
   const APPROX_SHARE = /[~≈]\s?\d+\s?%|около \d+\s?%|примерно \d+\s?%/i;
 
   it('нет в формах ИД, глоссарии, на главной и в тарифах', () => {
-    const texts = collectStrings([DOC_FORMS, GLOSSARY_TERMS, Object.values(audience)]);
+    const texts = collectStrings([DOC_FORMS, GLOSSARY_TERMS, Object.values(audience), HOME_COPY, SECTIONS]);
     for (const value of Object.values(home)) {
       if (typeof value !== 'function') collectStrings(value, texts);
     }

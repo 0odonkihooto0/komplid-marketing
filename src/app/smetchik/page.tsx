@@ -212,27 +212,32 @@ export default function SmetchikPage() {
         items={FAQ_ITEMS}
       />
 
-      <WaitlistSection source="smetchik" />
+      {/* Внизу страницы один призыв (решение владельца 28.12.2026: один в шапке, один внизу).
+          До запуска это форма раннего доступа; блок ниже появится вместо неё в день запуска —
+          раньше они стояли подряд и звали в одну и ту же форму дважды. */}
+      <WaitlistSection source="smetchik" title="Займите место в бете Сметчик-Студио" />
 
-      <Cta
-        eyebrow={CTA_EYEBROW}
-        title={WAITLIST_MODE ? 'Займите место в бете Сметчик-Студио' : 'Попробуйте Сметчик-Студио на реальной смете'}
-        description="Загрузите свою смету из Гранд-Сметы, сравните с предыдущей версией и отправьте заказчику ссылку."
-        primary={{
-          label: primaryCtaLabel('Попробовать бесплатно'),
-          href: primaryCtaHref('https://app.komplid.ru/signup?role=smetchik&utm_source=landing&utm_medium=organic&utm_campaign=smetchik'),
-        }}
-        secondary={{
-          label: 'Сравнить с ИД-Мастером для ПТО',
-          href: '/pto',
-        }}
-        benefits={[
-          'Импорт XML и .gge из Гранд-Сметы, РИК и Excel',
-          'Построчное сравнение двух версий сметы',
-          'Ссылка для заказчика без регистрации',
-          'Справочники ФСНБ-2022 и выгрузка в формат Гранд-Сметы',
-        ]}
-      />
+      {!WAITLIST_MODE && (
+        <Cta
+          eyebrow={CTA_EYEBROW}
+          title={WAITLIST_MODE ? 'Займите место в бете Сметчик-Студио' : 'Попробуйте Сметчик-Студио на реальной смете'}
+          description="Загрузите свою смету из Гранд-Сметы, сравните с предыдущей версией и отправьте заказчику ссылку."
+          primary={{
+            label: primaryCtaLabel('Попробовать бесплатно'),
+            href: primaryCtaHref('https://app.komplid.ru/signup?role=smetchik&utm_source=landing&utm_medium=organic&utm_campaign=smetchik'),
+          }}
+          secondary={{
+            label: 'Сравнить с ИД-Мастером для ПТО',
+            href: '/pto',
+          }}
+          benefits={[
+            'Импорт XML и .gge из Гранд-Сметы, РИК и Excel',
+            'Построчное сравнение двух версий сметы',
+            'Ссылка для заказчика без регистрации',
+            'Справочники ФСНБ-2022 и выгрузка в формат Гранд-Сметы',
+          ]}
+        />
+      )}
     </>
   );
 }

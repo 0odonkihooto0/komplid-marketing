@@ -1,6 +1,5 @@
 import { BetaAccessForm } from '@/components/forms/BetaAccessForm';
 import { SeatsCounter } from './SeatsCounter';
-import { WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
 
 /**
  * Финальный экран главной. Заменяет общий WaitlistSection именно здесь:
@@ -9,9 +8,9 @@ import { WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
  *
  * Счётчик мест — реальный (`/api/waitlist-seats`), в прототипе на его месте
  * стояла захардкоженная цифра. Выдуманный дефицит — ст. 5 ФЗ «О рекламе».
- * Остаток показывается только после порога занятых мест (SEATS_COUNTER_MIN_TAKEN),
- * поэтому надзаголовок держится на оффере, а не на счётчике: до порога
- * строка не должна оставаться пустой.
+ * Остаток показывается только после порога занятых мест (SEATS_COUNTER_MIN_TAKEN).
+ * Оффер сказан один раз — в абзаце: раньше скидка стояла в блоке трижды.
+ * Заголовок не обещает срока («на следующей неделе» было неправдой: приложение закрыто).
  */
 export function BetaCtaSection() {
   return (
@@ -33,7 +32,7 @@ export function BetaCtaSection() {
                 color: 'var(--acc)',
               }}
             >
-              <span>{WAITLIST_OFFER_SHORT}</span>
+              <span>Ранний доступ</span>
               <SeatsCounter />
             </div>
 
@@ -47,12 +46,12 @@ export function BetaCtaSection() {
                 textWrap: 'balance',
               }}
             >
-              Заведите первый объект на следующей неделе.
+              Займите место в первой сотне
             </h2>
 
             <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: 'var(--t3)' }}>
-              Участники беты получают 20% скидки на первый год, перенос текущих объектов силами
-              команды и прямую линию с продуктом. Карта не нужна.
+              Первые сто участников получают скидку 20% на первый год, перенос текущих объектов
+              силами команды и прямую линию с разработчиками. Карта не нужна.
             </p>
           </div>
 

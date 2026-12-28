@@ -20,7 +20,7 @@
  */
 export const PAGE_UPDATED_AT: Readonly<Record<string, string>> = {
   // Главная и посадочные
-  '/': '2026-12-24',
+  '/': '2026-12-28',
   '/smetchik': '2026-12-11',
   '/pto': '2026-12-24',
   '/prorab': '2026-12-11',

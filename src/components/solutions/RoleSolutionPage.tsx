@@ -91,22 +91,8 @@ export function RoleSolutionPage({ role }: { role: RoleSolution }) {
         items={role.faq.map((f) => ({ question: f.q, answer: f.a }))}
       />
 
-      <section className="section" style={{ background: 'var(--bg3)', paddingBottom: 0 }}>
-        <div className="wrap">
-          <h2
-            style={{
-              margin: 0,
-              maxWidth: 760,
-              fontSize: 'clamp(24px, 3.2vw, 38px)',
-              fontWeight: 500,
-            }}
-          >
-            {role.ctaTitle}
-          </h2>
-        </div>
-      </section>
-
-      <WaitlistSection source={`solutions-${role.id}`} />
+      {/* Заголовок-подводка стоял отдельной полосой над формой — два заголовка подряд про одно */}
+      <WaitlistSection source={`solutions-${role.id}`} title={role.ctaTitle} />
     </>
   );
 }

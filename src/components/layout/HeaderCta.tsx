@@ -1,7 +1,7 @@
 'use client';
 
 import { useWaitlistHref } from '@/lib/use-waitlist-href';
-import { primaryCtaLabel } from '@/lib/waitlist';
+import { WAITLIST_MODE } from '@/lib/waitlist';
 
 const SIGNUP_HREF = 'https://app.komplid.ru/signup';
 
@@ -20,7 +20,8 @@ export function HeaderCta({ className, style }: Props) {
 
   return (
     <a href={href} className={className} style={style} data-goal="cta_click" data-goal-source="header">
-      {primaryCtaLabel('Попробовать')}
+      {/* В шапке подпись короткая: рядом две группы ссылок, длинная не помещается на ноутбуке */}
+      {WAITLIST_MODE ? 'Ранний доступ' : 'Попробовать'}
     </a>
   );
 }

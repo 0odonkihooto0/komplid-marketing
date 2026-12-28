@@ -32,7 +32,7 @@ export function MarketingFooter() {
           {/* Продукт */}
           <div className="foot-col">
             <h5>Продукт</h5>
-            <Link href="/#stages">Контур объекта</Link>
+            <Link href="/#stages">Этапы стройки</Link>
             <Link href="/#modules">Модули</Link>
             <Link href="/#price">Тарифы</Link>
             <Link href="/blog">Блог</Link>

@@ -18,6 +18,8 @@ description: Обновить раздел /normativ на сайте — заб�
 cd C:\HTMLartCopy
 python sp-builder/build.py --all -i normative-md -o sp-html   # если ещё не собрано
 python tools/publish.py --dest C:\komplid_marketing\komplid-marketing
+# менялось только оформление страниц (шапка, стили, шрифты), а текст норм прежний:
+# python tools/publish.py --dest C:\komplid_marketing\komplid-marketing --keep-dates
 ```
 
 `publish.py` копирует изменившиеся HTML, зеркалит картинки, обновляет

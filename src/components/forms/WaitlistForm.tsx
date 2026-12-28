@@ -118,9 +118,10 @@ export function WaitlistForm({
       className="rounded-xl p-6"
       style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}
     >
-      <h2 className="mb-1 font-semibold" style={{ color: 'var(--ink)', fontSize: '15px' }}>
+      {/* Не заголовок: у блока раннего доступа он уже есть, второй h2 подряд дублировал его */}
+      <p className="mb-1 font-semibold" style={{ color: 'var(--ink)', fontSize: '15px' }}>
         {title}
-      </h2>
+      </p>
       <p className="mb-5 text-sm" style={{ color: 'var(--ink-mute)' }}>
         {description}
       </p>

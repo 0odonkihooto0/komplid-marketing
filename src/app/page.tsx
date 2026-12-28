@@ -1,59 +1,39 @@
 import type { Metadata } from 'next';
-import type { LucideIcon } from 'lucide-react';
-import { KeyRound, FileSignature, RefreshCw } from 'lucide-react';
-import { HomeHero } from '@/components/home/HomeHero';
+import { DeskHero } from '@/components/home/desk/DeskHero';
+import { RecordFlow } from '@/components/home/record/RecordFlow';
+import { OrgSection } from '@/components/home/sections/OrgSection';
+import { PeopleSection } from '@/components/home/sections/PeopleSection';
+import { PriceFinder } from '@/components/home/sections/PriceFinder';
+import { FreeShelf } from '@/components/home/sections/FreeShelf';
+import { FairStatus } from '@/components/home/sections/FairStatus';
 import { NormTicker } from '@/components/home/NormTicker';
-import { StagesTimeline } from '@/components/home/StagesTimeline';
-import { ModulesGrid } from '@/components/home/ModulesGrid';
-import { RolesMatrix } from '@/components/home/RolesMatrix';
-import { AudienceSwitcher } from '@/components/home/AudienceSwitcher';
-import { TrustStrip } from '@/components/home/TrustStrip';
-import { Features } from '@/components/blocks/Features';
 import { Faq } from '@/components/blocks/Faq';
-import { LatestPosts } from '@/components/blocks/LatestPosts';
 import { BetaCtaSection } from '@/components/home/BetaCtaSection';
 import { SoftwareAppSchema } from '@/components/seo/SoftwareAppSchema';
+import { ScrollGoal } from '@/components/analytics/ScrollGoal';
+import { getAllBlogPosts } from '@/content-loader/blog';
+import { getAllTemplates } from '@/content-loader/shablony';
+import { CALCULATORS } from '@/lib/calculators-data';
+import { DOC_FORMS } from '@/lib/formy-data';
+import { GLOSSARY_TERMS } from '@/lib/glossariy-data';
+import { XSD_SCHEMAS } from '@/lib/isup-data';
 import { getAllNormativDocs } from '@/lib/normativ-data';
 import { MINSTROY_XML, MODULES_LABEL } from '@/lib/proof-data';
-import { ScrollGoal } from '@/components/analytics/ScrollGoal';
+// Стили главной общие с эталоном дизайна (design/landing-reference.html)
+import '@/styles/home-desk.css';
+import '@/styles/home-sections.css';
 
 export const metadata: Metadata = {
-  // Марка — первой: по названию ищут именно главную. Дальше — предмет, тем же
-  // словом, что в заголовке первого экрана.
-  title: 'Комплид — исполнительная документация, сметы, журналы работ',
+  // Марка — первой: по названию ищут именно главную. Дальше — предмет теми словами,
+  // которыми его ищут: образный заголовок первого экрана их не держит (решение 25.12.2026).
+  title: 'Комплид — система управления строительством: смета, ИД, КС-2',
   description:
-    'Прораб записывает смену с телефона — из записи создаётся АОСР, из подписанных актов и сметы — КС-2 и КС-3. Сметы, журналы, стройконтроль. Данные в РФ.',
+    'Система управления строительством от сметы до сдачи объекта: смета, график, журнал работ, исполнительная документация, КС-2 и стройконтроль в одном окне.',
   alternates: { canonical: 'https://komplid.ru/' },
 };
 
-interface FeatureItem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
-/**
- * Заявлять можно только поставленное (CLAUDE.md §21).
- * Эти функции в приложении ещё не работают — показываем отдельно и без сроков.
- */
-const IN_PROGRESS: FeatureItem[] = [
-  {
-    icon: KeyRound,
-    title: 'УКЭП КриптоПро',
-    description: 'Квалифицированная подпись через КриптоПро CSP и Рутокен.',
-  },
-  {
-    icon: FileSignature,
-    title: 'Машиночитаемая доверенность',
-    description: 'МЧД по 63-ФЗ — подписание в рамках делегированных полномочий.',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Передача в ИСУП напрямую',
-    description:
-      'Сейчас «Комплид» собирает XML-пакет по схемам Минстроя, а подаёте его вы сами.',
-  },
-];
+/** Сколько свежих статей показывает папка «Статьи» на полке */
+const SHELF_POSTS = 4;
 
 const FAQ_ITEMS = [
   {
@@ -74,7 +54,8 @@ const FAQ_ITEMS = [
   {
     question: 'Кто подписывает акт освидетельствования скрытых работ?',
     answer:
-      'По приказу Минстроя 344/пр акт подписывают представители застройщика или технического заказчика, лица, осуществляющего строительство, лица, выполнившего работы, и строительного контроля застройщика. Если работы затрагивают безопасность объекта — дополнительно авторский надзор. В «Комплид» стороны заданы ролями, и система предупреждает о незаполненных реквизитах до подписи, а не после возврата пакета.',
+      // Пять подписантов — по тексту формы (src/lib/formy-data.ts); проверка перед отправкой — по коду приложения
+      'По форме из приказа Минстроя 344/пр акт подписывают: представитель застройщика или технического заказчика по вопросам строительного контроля, представитель лица, осуществляющего строительство, его же специалист по строительному контролю, представитель проектировщика — если его привлёк застройщик, и представитель лица, выполнившего работы. В «Комплид» подписанты подставляются из сторон договора, а перед отправкой на подпись система проверяет реквизиты сторон и приказы о назначении.',
   },
   {
     question: 'Хранятся ли данные в России?',
@@ -99,9 +80,18 @@ const FAQ_ITEMS = [
 ];
 
 export default async function HomePage() {
-  // Число документов в открытой базе — из реестра корпуса, а не цифрой в тексте:
-  // оно стоит на первом экране и обязано совпадать с хабом /normativ.
-  const normativDocs = await getAllNormativDocs();
+  // Числа на полке — из самих разделов, а не цифрой в тексте: они обязаны совпадать
+  // с каталогами, на которые ведут папки.
+  const [normativDocs, posts, templates] = await Promise.all([getAllNormativDocs(), getAllBlogPosts(), getAllTemplates()]);
+  const counts = {
+    normativ: normativDocs.length,
+    kalkulyator: CALCULATORS.length,
+    shablony: templates.length,
+    formy: DOC_FORMS.length,
+    glossariy: GLOSSARY_TERMS.length,
+    isup: XSD_SCHEMAS.length,
+    blog: posts.length,
+  };
 
   return (
     <>
@@ -113,20 +103,19 @@ export default async function HomePage() {
 
       <ScrollGoal goal="home_scroll_half" />
 
-      <HomeHero normativCount={normativDocs.length} />
+      {/* Правило страницы: один факт — в одном блоке (design/landing-reference.html) */}
+      <DeskHero />
+      <RecordFlow />
+      <OrgSection />
+      <PeopleSection />
+      <PriceFinder />
       <NormTicker />
-      <StagesTimeline />
-      <ModulesGrid />
-      <RolesMatrix />
-      <AudienceSwitcher />
-      <TrustStrip />
-
-      <Features
-        eyebrow="Честно о статусе"
-        title="Что пока в разработке"
-        description="«Комплид» ещё не запущен публично. Эти возможности спроектированы, но пока не работают — мы не обещаем их сроков и не считаем частью текущего продукта."
-        items={IN_PROGRESS}
+      <FreeShelf
+        docs={normativDocs.map(({ slug, designation, title }) => ({ slug, designation, title }))}
+        counts={counts}
+        posts={posts.slice(0, SHELF_POSTS).map((post) => [post.title, `/blog/${post.slug}`] as const)}
       />
+      <FairStatus />
 
       <Faq
         eyebrow="Часто спрашивают"
@@ -134,8 +123,6 @@ export default async function HomePage() {
         items={FAQ_ITEMS}
         centered
       />
-
-      <LatestPosts limit={3} />
 
       <BetaCtaSection />
     </>
