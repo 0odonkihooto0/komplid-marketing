@@ -115,7 +115,9 @@ describe('входящие ссылки', () => {
       const page = entry.url.slice(SITE_URL.length);
       // Главная — это логотип; на автора ведут его статьи, адрес собирает authorPath()
       if (page === '/' || page.startsWith('/avtor/')) continue;
-      const link = new RegExp(`["'\`]${page}["'\`#?]`);
+      // Адрес вставляется в выражение буквально: точка или плюс в пути не должны стать шаблоном
+      const escaped = page.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const link = new RegExp(`["'\`]${escaped}["'\`#?]`);
       expect(link.test(layout), `${page} нет в шапке и подвале — добавьте ссылку в src/components/layout`).toBe(true);
     }
   });

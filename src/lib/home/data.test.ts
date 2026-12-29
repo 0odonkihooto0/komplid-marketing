@@ -3,10 +3,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DESK, SECTIONS } from './data';
 import { OBJECT_MODULES, ORG_MODULES } from '../home-data';
-import { TARIFFS, PROFI_ROLES } from '../audience-data';
+import { TARIFFS, PROFI_ROLES, PROFI_NOTE } from '../audience-data';
 import { MODULES_COUNT, NORMATIV_COUNT } from '../proof-data';
 import { CALCULATORS } from '../calculators-data';
 import { DOC_FORMS } from '../formy-data';
+import { PRELAUNCH_WORDS } from '../claims/prelaunch-words';
 import { GLOSSARY_TERMS } from '../glossariy-data';
 import { XSD_SCHEMAS } from '../isup-data';
 
@@ -93,6 +94,30 @@ describe('тарифы', () => {
     for (const role of PROFI_ROLES) expect(byName.get('Базовый')?.price).toBe(money(role.price));
   });
 
+  // Подбор на главной и карточки /pricing показывают одни лимиты: обещание
+  // в шапке src/lib/audience-data.ts держится этими двумя проверками, а не только ценой
+  it('лимиты командных тарифов те же, что в карточках на странице тарифов', () => {
+    for (const tariff of TARIFFS) {
+      const plan = byName.get(tariff.name);
+      // «10 человек · 1 объект»; у безлимитного чисел в строке нет — в данных там нули
+      const [people = 0, objects = 0] = tariff.tag.match(/\d+/g)?.map(Number) ?? [];
+      expect(plan?.seats, `${tariff.name}: люди`).toBe(people);
+      expect(plan?.objects, `${tariff.name}: объекты`).toBe(objects);
+      if (plan?.price) {
+        expect(tariff.items, `${tariff.name}: хранилище`).toContain(`Хранилище ${plan.storage}`);
+        expect(tariff.items, `${tariff.name}: ассистент`).toContain(`Ассистент — ${plan.assistant} вопросов в месяц`);
+      }
+    }
+  });
+
+  it('лимиты пакетов специалиста те же, что в приписке на странице тарифов', () => {
+    const basic = byName.get('Базовый');
+    const pro = byName.get('Про');
+    expect(basic?.objects).toBe(1);
+    expect(PROFI_NOTE).toContain(`1 объект, ${basic?.storage}`);
+    expect(PROFI_NOTE).toContain(`до ${pro?.objects} объектов и ${pro?.storage}`);
+  });
+
   it('число модулей в тексте — из состава модулей', () => {
     expect(price.lead).toContain(String(MODULES_COUNT));
   });
@@ -148,5 +173,50 @@ describe('полка открытых разделов', () => {
       expect(codes.has(code), code).toBe(true);
     }
     for (const code of SECTIONS.free.ticker) expect(codes.has(code), code).toBe(true);
+  });
+});
+
+/**
+ * День запуска. waitlist.ts обещает: запуск — это NEXT_PUBLIC_WAITLIST_MODE=0 и пересборка,
+ * без правки страниц. Поэтому текст, верный только до запуска, обязан иметь пару
+ * «<ключ>Live» — её показывают после. Без пары главная и после запуска писала бы
+ * «пока открыт не всем» и обещала пробный период «после запуска» (ревью 29.12.2026).
+ */
+describe('день запуска', () => {
+  const PRELAUNCH = PRELAUNCH_WORDS;
+
+  function check(node: unknown, trail: string): void {
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => {
+        if (typeof item === 'string') expect(PRELAUNCH.test(item), `${trail}[${i}]: тексту в списке пару не дать`).toBe(false);
+        else check(item, `${trail}[${i}]`);
+      });
+      return;
+    }
+    if (!node || typeof node !== 'object') return;
+    const fields = node as Record<string, unknown>;
+    for (const [key, value] of Object.entries(fields)) {
+      const where = `${trail}.${key}`;
+      if (typeof value !== 'string') {
+        check(value, where);
+        continue;
+      }
+      if (key.endsWith('Live')) {
+        expect(PRELAUNCH.test(value), `${where} — текст после запуска`).toBe(false);
+      } else if (PRELAUNCH.test(value)) {
+        expect(typeof fields[`${key}Live`], `${where}: нужен текст после запуска — ${key}Live`).toBe('string');
+      }
+    }
+  }
+
+  it('у каждого текста, верного только до запуска, есть пара на после', () => {
+    check(DESK, 'desk');
+    check(SECTIONS, 'sections');
+  });
+
+  it('пары есть там, где их ждут компоненты', () => {
+    expect(SECTIONS.price.trialLive).toBeTruthy();
+    expect(SECTIONS.fair.leadLive).toBeTruthy();
+    expect(SECTIONS.free.leadLive).toBeTruthy();
   });
 });

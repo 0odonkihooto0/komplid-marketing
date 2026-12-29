@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { DESK, SECTIONS } from './data';
 import { ACT_STEP, lineState } from './act-model';
-import { fitPlan, monthly, rub, stopIndex } from './price-model';
+import { fitPlan, monthly, rub, stopIndex, stopLabel } from './price-model';
 import { screenAt, tileAt, updateFor, updatesAt } from './record-model';
 
 describe('подбор тарифа', () => {
@@ -37,6 +37,12 @@ describe('подбор тарифа', () => {
   it('значение вне делений ползунка встаёт на последнее', () => {
     expect(stopIndex(people, 10)).toBe(people.indexOf(10));
     expect(stopIndex(objects, 999)).toBe(objects.length - 1);
+  });
+
+  it('крайнее деление подписано пределом старшего тарифа с лимитом', () => {
+    expect(stopLabel(0, ['человек', 'человека', 'человек'], 50)).toBe('больше 50 человек');
+    expect(stopLabel(0, ['объект', 'объекта', 'объектов'], 10)).toBe('больше 10 объектов');
+    expect(stopLabel(3, ['объект', 'объекта', 'объектов'], 10)).toBe('3 объекта');
   });
 });
 

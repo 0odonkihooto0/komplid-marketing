@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AppWindow, type AppWindowProps } from '@/components/app-window/AppWindow';
 import { SeatsCounter } from '@/components/home/SeatsCounter';
 import { DESK, HOME_COPY } from '@/lib/home/data';
-import { primaryCtaHref, primaryCtaLabel, WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
+import { primaryCtaHref, primaryCtaLabel, signupHref, WAITLIST_MODE, WAITLIST_OFFER_SHORT } from '@/lib/waitlist';
 import { DeskMonitor, DeskScene } from './DeskScene';
 
 /** Этап по умолчанию — «Построить»: в мониторе журнал, на столе дом в лесах */
@@ -30,6 +30,7 @@ export function DeskHero() {
   const sitButton = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   const wasSeated = useRef(false);
+  const zoomTimer = useRef(0);
 
   const goStage = (index: number) => {
     setStage(index);
@@ -44,8 +45,11 @@ export function DeskHero() {
   const sit = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return setView('seat');
     setView('zoom');
-    window.setTimeout(() => setView('seat'), 420);
+    // Повторное нажатие во время приближения не заводит второй таймер
+    window.clearTimeout(zoomTimer.current);
+    zoomTimer.current = window.setTimeout(() => setView('seat'), 420);
   };
+  useEffect(() => () => window.clearTimeout(zoomTimer.current), []);
 
   // Фокус идёт за человеком: сел — на «Вернуться», вернулся — на «Сесть»
   useEffect(() => {
@@ -83,16 +87,19 @@ export function DeskHero() {
             <p className="desk__lead">{HOME_COPY.lead}</p>
             <div className="desk__cta">
               <div className="desk__actions">
-                <a href={primaryCtaHref('https://app.komplid.ru/signup')} className="desk__main" data-goal="cta_click" data-goal-source="hero">
+                <a href={primaryCtaHref(signupHref('home'))} className="desk__main" data-goal="cta_click" data-goal-source="hero">
                   {primaryCtaLabel('Попробовать бесплатно')}
                 </a>
                 <button type="button" className="desk__ghost" ref={sitButton} onClick={sit}>
                   {HOME_COPY.sit}
                 </button>
               </div>
-              <p className="desk__offer">
-                {WAITLIST_OFFER_SHORT} <SeatsCounter />
-              </p>
+              {/* Оффер раннего доступа — только до запуска: после него кнопка ведёт на регистрацию */}
+              {WAITLIST_MODE && (
+                <p className="desk__offer">
+                  {WAITLIST_OFFER_SHORT} <SeatsCounter />
+                </p>
+              )}
             </div>
           </div>
         </div>

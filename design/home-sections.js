@@ -87,8 +87,10 @@
     const show = () => {
       const n = P.people[people.value], k = P.objects[objects.value], plan = fit(n, k);
       [people, objects].forEach((el) => el.style.setProperty('--fill', `${(el.value / el.max) * 100}%`));
-      peopleOut.textContent = n ? `${n} ${plural(n, ['человек', 'человека', 'человек'])}` : 'больше 50 человек';
-      objectsOut.textContent = k ? `${k} ${plural(k, ['объект', 'объекта', 'объектов'])}` : 'больше 10 объектов';
+      // Крайнее деление — «больше», чем у старшего тарифа с лимитом: число из данных, как на сайте
+      const label = (v, max, forms) => (v ? `${v} ${plural(v, forms)}` : `больше ${max} ${plural(max, forms)}`);
+      peopleOut.textContent = label(n, Math.max(...P.plans.map((p) => p.seats)), ['человек', 'человека', 'человек']);
+      objectsOut.textContent = label(k, Math.max(...P.plans.map((p) => p.objects)), ['объект', 'объекта', 'объектов']);
       const sum = [year && `${rub(price(plan) * 12)} ₽ за год`, n > 1 && `${rub(price(plan) / n)} ₽ на человека`].filter(Boolean).join(' · ');
       card.innerHTML =
         `<span>Вам подходит тариф</span><h3 class="cost-plan__name">«${plan.name}»</h3><span>${plan.who}</span>` +
@@ -98,16 +100,22 @@
           : `<div class="cost-plan__price"><b>по счёту</b></div><p class="cost-plan__sum">Люди, объекты и место под файлы — без ограничений.</p><p>${plan.extra}</p><p>${plan.soon}</p>`) +
         `<div class="cost-plan__foot"><a class="hs-btn hs-btn--main" href="#cta">Получить ранний доступ</a>${plan.price ? `<span>${P.trial}</span>` : ''}</div>`;
       body.innerHTML = P.plans
-        .map((p) => `<tr data-id="${p.id}" data-on="${p === plan}"><td>${p.name}<small>${p.who}</small></td><td>${limit(p.seats)}</td><td>${limit(p.objects)}</td><td>${p.storage}</td><td>${p.assistant}</td><td>${p.price ? `${rub(price(p))} ₽` : 'по счёту'}</td></tr>`)
+        .map((p) => `<tr data-id="${p.id}" data-on="${p === plan}"><td><button type="button" class="cost-table__pick" aria-pressed="${p === plan}">${p.name}</button><small>${p.who}</small></td><td>${limit(p.seats)}</td><td>${limit(p.objects)}</td><td>${p.storage}</td><td>${p.assistant}</td><td>${p.price ? `${rub(price(p))} ₽` : 'по счёту'}</td></tr>`)
         .join('');
     };
     const stop = (list, value) => (list.includes(value) ? list.indexOf(value) : list.length - 1);
     const pick = (n, k) => { people.value = stop(P.people, n); objects.value = stop(P.objects, k); show(); };
     [people, objects].forEach((el) => el.addEventListener('input', show));
     period.forEach((b, i) => b.addEventListener('click', () => { year = i === 1; press(period, i); show(); }));
+    // Название тарифа — кнопка: строку выбирают и с клавиатуры; нажатие всплывает сюда же
     body.addEventListener('click', (e) => {
-      const p = P.plans.find((x) => x.id === e.target.closest('tr').dataset.id);
+      const row = e.target.closest('tr');
+      if (!row) return;
+      const byButton = e.target.closest('.cost-table__pick');
+      const p = P.plans.find((x) => x.id === row.dataset.id);
       pick(p.seats, p.objects);
+      // таблица перерисована — фокус возвращается на кнопку выбранной строки
+      if (byButton) $(`tr[data-id="${p.id}"] .cost-table__pick`, body)?.focus();
     });
     press(period, 0);
     pick(P.start.people, P.start.objects);

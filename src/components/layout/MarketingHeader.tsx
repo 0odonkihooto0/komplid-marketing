@@ -9,7 +9,8 @@ import { WAITLIST_MODE } from '@/lib/waitlist';
 
 export function MarketingHeader() {
   return (
-    <header className="nav-bar">
+    // data-live — шапка после запуска: в ней на кнопку больше («Войти»), ссылки стоят плотнее (globals.css)
+    <header className="nav-bar" data-live={WAITLIST_MODE ? undefined : ''}>
       <div className="nav-inner">
         <Link href="/" className="brand-link">
           <BrandLogo />
@@ -29,7 +30,7 @@ export function MarketingHeader() {
           {FREE_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className={link.more ? 'nav-link nav-link--more' : 'nav-link nav-link--free'}>
               {link.label}
-              {link.count && <span className="nav-count">{link.count}</span>}
+              {link.count !== undefined && <span className="nav-count">{link.count}</span>}
             </Link>
           ))}
         </nav>

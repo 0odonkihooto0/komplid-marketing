@@ -1,4 +1,6 @@
 import { BetaAccessForm } from '@/components/forms/BetaAccessForm';
+import { Cta } from '@/components/blocks/Cta';
+import { signupHref, WAITLIST_ANCHOR, WAITLIST_MODE } from '@/lib/waitlist';
 import { SeatsCounter } from './SeatsCounter';
 
 /**
@@ -11,8 +13,27 @@ import { SeatsCounter } from './SeatsCounter';
  * Остаток показывается только после порога занятых мест (SEATS_COUNTER_MIN_TAKEN).
  * Оффер сказан один раз — в абзаце: раньше скидка стояла в блоке трижды.
  * Заголовок не обещает срока («на следующей неделе» было неправдой: приложение закрыто).
+ *
+ * После запуска (NEXT_PUBLIC_WAITLIST_MODE=0) бета закончена, и звать в «первую сотню»
+ * нельзя: вместо формы встаёт тот же блок-призыв на регистрацию, что на страницах ролей.
  */
 export function BetaCtaSection() {
+  if (!WAITLIST_MODE) {
+    return (
+      // Якорь формы остаётся: на него ведут кнопки 349 страниц сводов правил и старые ссылки.
+      // После запуска они приземляются на этот призыв, а не в верх страницы.
+      <div id={WAITLIST_ANCHOR.slice(1)} style={{ scrollMarginTop: 72 }}>
+        <Cta
+          eyebrow="Пробный период 14 дней без карты"
+          title="Попробуйте «Комплид» на своём объекте"
+          description="Заведите объект, пригласите команду и запишите первую смену — журнал, график и фото соберутся из неё сами."
+          primary={{ label: 'Попробовать бесплатно', href: signupHref('home') }}
+          secondary={{ label: 'Сравнить тарифы', href: '/pricing' }}
+        />
+      </div>
+    );
+  }
+
   return (
     <section className="section beta-cta" id="ranniy-dostup-section">
       <div className="wrap-bleed">

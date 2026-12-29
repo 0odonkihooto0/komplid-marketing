@@ -2,10 +2,11 @@ import Link from 'next/link';
 import type { RoleSolution } from '@/lib/solutions-data';
 import { RoleScreen, RolePains, RoleDay } from './RoleSections';
 import { RoleModules, RoleCompare } from './RoleModules';
+import { Cta } from '@/components/blocks/Cta';
 import { Faq } from '@/components/blocks/Faq';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
-import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
+import { primaryCtaHref, primaryCtaLabel, signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 
 /**
  * Общий шаблон четырёх ролевых страниц. Отличаются они только данными
@@ -24,15 +25,9 @@ export function RoleSolutionPage({ role }: { role: RoleSolution }) {
 
       <div className="grid-bg">
         <div className="wrap" style={{ paddingTop: 60, paddingBottom: 56 }}>
-          <div
-            className="hero-grid"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 1.05fr) minmax(0, 1fr)',
-              gap: 36,
-              alignItems: 'center',
-            }}
-          >
+          {/* Раскладка — классом: инлайновые колонки перебивали медиазапрос, и на телефоне
+              блок оставался в две колонки, а сводку справа срезало краем экрана */}
+          <div className="solution-hero">
             <div>
               <span className="eyebrow-ref">{role.eyebrow}</span>
               <h1
@@ -58,7 +53,7 @@ export function RoleSolutionPage({ role }: { role: RoleSolution }) {
               </p>
               <div style={{ display: 'flex', gap: 11, flexWrap: 'wrap' }}>
                 <a
-                  href={primaryCtaHref('https://app.komplid.ru/signup')}
+                  href={primaryCtaHref(signupHref(`solutions-${role.id}`))}
                   className="btn-accent"
                   style={{ height: 48, padding: '0 22px', fontSize: 15, fontWeight: 600 }}
                 >
@@ -93,6 +88,16 @@ export function RoleSolutionPage({ role }: { role: RoleSolution }) {
 
       {/* Заголовок-подводка стоял отдельной полосой над формой — два заголовка подряд про одно */}
       <WaitlistSection source={`solutions-${role.id}`} title={role.ctaTitle} />
+
+      {/* После запуска формы нет: без этого блока страница кончалась бы вопросами, без призыва */}
+      {!WAITLIST_MODE && (
+        <Cta
+          eyebrow="Пробный период 14 дней без карты"
+          title={role.ctaTitle}
+          primary={{ label: 'Попробовать бесплатно', href: signupHref(`solutions-${role.id}`) }}
+          secondary={{ label: 'Сравнить тарифы', href: '/pricing' }}
+        />
+      )}
     </>
   );
 }

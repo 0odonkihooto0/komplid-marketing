@@ -1,5 +1,5 @@
 import { TARIFFS, TARIFF_NOTES } from '@/lib/audience-data';
-import { primaryCtaHref } from '@/lib/waitlist';
+import { primaryCtaHref, signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 import { CheckItem } from './CheckItem';
 import { TariffSoon } from './TariffSoon';
 
@@ -81,7 +81,7 @@ export function TariffCards() {
             {t.soon && <TariffSoon items={t.soon} />}
 
             <a
-              href={primaryCtaHref('https://app.komplid.ru/signup')}
+              href={t.byInvoice && !WAITLIST_MODE ? '/company/contact' : primaryCtaHref(signupHref('pricing'))}
               className={t.featured ? 'btn-accent' : 'btn-outline'}
               data-goal="pricing_click"
               data-goal-plan={t.name}

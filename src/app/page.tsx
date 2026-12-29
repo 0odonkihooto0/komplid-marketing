@@ -16,6 +16,7 @@ import { getAllTemplates } from '@/content-loader/shablony';
 import { CALCULATORS } from '@/lib/calculators-data';
 import { DOC_FORMS } from '@/lib/formy-data';
 import { GLOSSARY_TERMS } from '@/lib/glossariy-data';
+import { SECTIONS } from '@/lib/home/data';
 import { XSD_SCHEMAS } from '@/lib/isup-data';
 import { getAllNormativDocs } from '@/lib/normativ-data';
 import { MINSTROY_XML, MODULES_LABEL } from '@/lib/proof-data';
@@ -93,6 +94,14 @@ export default async function HomePage() {
     blog: posts.length,
   };
 
+  // В страницу идут только ходовые своды правил; весь список поиск полки берёт
+  // по запросу (src/lib/home/shelf-search.ts) — иначе 349 названий лежали бы в каждом HTML главной
+  const bySlug = new Map(normativDocs.map((doc) => [doc.slug, doc]));
+  const popularDocs = (SECTIONS.free.binders.find((b) => b.search)?.docs ?? []).flatMap(([slug]) => {
+    const doc = bySlug.get(slug);
+    return doc ? [{ slug: doc.slug, designation: doc.designation, title: doc.title }] : [];
+  });
+
   return (
     <>
       <SoftwareAppSchema
@@ -111,7 +120,7 @@ export default async function HomePage() {
       <PriceFinder />
       <NormTicker />
       <FreeShelf
-        docs={normativDocs.map(({ slug, designation, title }) => ({ slug, designation, title }))}
+        popular={popularDocs}
         counts={counts}
         posts={posts.slice(0, SHELF_POSTS).map((post) => [post.title, `/blog/${post.slug}`] as const)}
       />

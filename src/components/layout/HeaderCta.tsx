@@ -1,9 +1,9 @@
 'use client';
 
 import { useWaitlistHref } from '@/lib/use-waitlist-href';
-import { WAITLIST_MODE } from '@/lib/waitlist';
+import { signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 
-const SIGNUP_HREF = 'https://app.komplid.ru/signup';
+const SIGNUP_HREF = signupHref('header');
 
 interface Props {
   className?: string;

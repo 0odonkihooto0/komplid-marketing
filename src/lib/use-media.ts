@@ -1,18 +1,20 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore, type RefObject } from 'react';
 
 /** Совпал ли медиазапрос. На сервере и до гидратации — false. */
 export function useMediaQuery(query: string): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
+  // Подписка постоянна для запроса: новая функция на каждом рендере заставляла React
+  // снимать и заново вешать слушатель при каждой смене этапа на столе
+  const subscribe = useCallback(
+    (onChange: () => void) => {
       const mq = window.matchMedia(query);
       mq.addEventListener('change', onChange);
       return () => mq.removeEventListener('change', onChange);
     },
-    () => window.matchMedia(query).matches,
-    () => false,
+    [query],
   );
+  return useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
 }
 
 /**

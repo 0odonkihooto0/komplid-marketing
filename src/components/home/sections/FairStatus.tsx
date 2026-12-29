@@ -1,4 +1,5 @@
 import { SECTIONS } from '@/lib/home/data';
+import { WAITLIST_MODE } from '@/lib/waitlist';
 
 function Column({ title, items, soon }: { title: string; items: [string, string][]; soon?: boolean }) {
   return (
@@ -24,14 +25,14 @@ function Column({ title, items, soon }: { title: string; items: [string, string]
  * только поставленное (docs/memory/app-feature-reality.md); сроков справа не называем.
  */
 export function FairStatus() {
-  const { title, lead, now, soon, note } = SECTIONS.fair;
+  const { title, lead, leadLive, now, soon, note } = SECTIONS.fair;
 
   return (
     <section className="hs fair" id="fair">
       <div className="hs__in">
         <div className="hs__head">
           <h2 className="hs__title">{title}</h2>
-          <p className="hs__lead">{lead}</p>
+          <p className="hs__lead">{WAITLIST_MODE ? lead : leadLive}</p>
         </div>
         <div className="fair__grid">
           <Column title={now.title} items={now.items} />

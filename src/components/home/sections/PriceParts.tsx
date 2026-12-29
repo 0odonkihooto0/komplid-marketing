@@ -2,8 +2,7 @@
 
 import { monthly, rub } from '@/lib/home/price-model';
 import type { Plan, SectionsData } from '@/lib/home/types';
-import { plural } from '@/lib/plural';
-import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
+import { primaryCtaHref, primaryCtaLabel, signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 
 type Price = SectionsData['price'];
 
@@ -32,6 +31,8 @@ export function PlanCard({ price, plan, people, year }: CardProps) {
     year ? `${rub(month * 12)} ₽ за год` : '',
     people > 1 ? `${rub(month / people)} ₽ на человека` : '',
   ].filter(Boolean);
+  // Тариф по счёту и договору пробного периода не имеет: после запуска его кнопка ведёт к контактам
+  const byInvoice = !WAITLIST_MODE && plan.price === 0;
 
   return (
     <div className="cost-plan" aria-live="polite">
@@ -68,10 +69,10 @@ export function PlanCard({ price, plan, people, year }: CardProps) {
         </>
       )}
       <div className="cost-plan__foot">
-        <a href={primaryCtaHref('https://app.komplid.ru/signup')} className="hs-btn hs-btn--main" data-goal="cta_click" data-goal-source="pricing">
-          {primaryCtaLabel('Попробовать бесплатно')}
+        <a href={byInvoice ? '/company/contact' : primaryCtaHref(signupHref('home'))} className="hs-btn hs-btn--main" data-goal="cta_click" data-goal-source="pricing">
+          {byInvoice ? 'Обсудить условия' : primaryCtaLabel('Попробовать бесплатно')}
         </a>
-        {plan.price > 0 && <span>{price.trial}</span>}
+        {plan.price > 0 && <span>{WAITLIST_MODE ? price.trial : price.trialLive}</span>}
       </div>
     </div>
   );
@@ -115,7 +116,11 @@ export function PlanTable({ price, chosen, year, onPick }: TableProps) {
           {price.plans.map((p) => (
             <tr key={p.id} data-on={p.id === chosen.id} onClick={() => onPick(p)}>
               <td>
-                {p.name}
+                {/* Название — кнопка: строку таблицы с клавиатуры не выбрать, а читалка экрана
+                    не скажет, какая выбрана. Нажатие всплывает к строке, своего обработчика нет. */}
+                <button type="button" className="cost-table__pick" aria-pressed={p.id === chosen.id}>
+                  {p.name}
+                </button>
                 <small>{p.who}</small>
               </td>
               <td>{limit(p.seats)}</td>
@@ -129,9 +134,4 @@ export function PlanTable({ price, chosen, year, onPick }: TableProps) {
       </table>
     </div>
   );
-}
-
-/** «8 человек», «больше 50 человек» — подпись над ползунком */
-export function stopLabel(value: number, forms: readonly [string, string, string], over: string): string {
-  return value ? `${value} ${plural(value, forms)}` : over;
 }

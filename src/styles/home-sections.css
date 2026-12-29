@@ -133,6 +133,9 @@
 .cost-table tr:last-child td { border-bottom: 0; }
 .cost-table tbody tr { cursor: pointer; }
 .cost-table tbody tr:hover td { background: var(--panel3); }
+/* Название тарифа — кнопка: строку выбирают и с клавиатуры, читалка экрана слышит, какая выбрана */
+.cost-table__pick { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.cost-table__pick:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; border-radius: 4px; }
 .cost-table tbody tr[data-on='true'] td { background: var(--accSoft); }
 .cost-table td:first-child { font-weight: 600; color: var(--t1); }
 .cost-table td:first-child small { display: block; font-size: 14px; font-weight: 400; color: var(--t4); }
@@ -175,6 +178,7 @@
 .free-list--plain a { grid-template-columns: minmax(0, 1fr) auto; }
 .free-list--plain small { font-family: var(--font-ui); }
 .free-empty { margin: 16px 0 0; font-size: 16px; color: var(--t3); }
+.free-empty:empty { margin: 0; }
 .free-groups { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .free-groups li { padding: 6px 11px; border: 1px solid var(--line2); border-radius: 8px; font-size: 14.5px; color: var(--t2); }
 .free-groups b { margin-left: 6px; font-weight: 500; color: var(--t4); }

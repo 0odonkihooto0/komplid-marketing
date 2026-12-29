@@ -5,7 +5,8 @@ import { MODULES_LABEL } from '@/lib/proof-data';
 
 interface CtaProps {
   title: string;
-  description: string;
+  /** Необязательно: заголовка и доводов справа бывает достаточно */
+  description?: string;
   primary: { label: string; href: string };
   secondary?: { label: string; href: string };
   eyebrow?: string;
@@ -13,14 +14,15 @@ interface CtaProps {
 }
 
 /**
- * Пункты по умолчанию — для страниц без своего списка (калькуляторы).
+ * Пункты по умолчанию — для страниц без своего списка (главная, калькуляторы).
+ * Блок показывают только после запуска (`!WAITLIST_MODE`), поэтому слов «после запуска» в нём нет.
  * Только проверяемое по коду приложения (CLAUDE.md §21): пробный период 14 дней
  * на всех платных тарифах, один набор модулей, бесплатные гости. Прежние
  * «7 дней на Базовом», «настройка за 1 день» и часы поддержки сняты 24.12.2026:
  * первое расходилось с приложением, остальное ничем не подтверждалось.
  */
 const DEFAULT_BENEFITS = [
-  'После запуска — 14 дней пробного периода на платных тарифах',
+  '14 дней пробного периода на платных тарифах',
   `Все ${MODULES_LABEL} — в любом платном тарифе`,
   'Заказчик и стройконтроль заходят гостями — бесплатно',
   'Данные в РФ · ФЗ-152',
@@ -30,16 +32,14 @@ export function Cta({ title, description, primary, secondary, eyebrow, benefits 
   return (
     <section className="section" style={{ paddingTop: 0 }}>
       <div className="wrap">
+        {/* Сетка и поля — классом .cta-box: их меняет ширина экрана, а инлайновый стиль
+            медиазапрос перебить не даёт (до 29.12.2026 блок на телефоне стоял в две колонки) */}
         <div
+          className="cta-box"
           style={{
             background: 'var(--bg-invert)',
             color: 'var(--ink-invert)',
             borderRadius: 16,
-            padding: '56px',
-            display: 'grid',
-            gridTemplateColumns: '1.2fr 1fr',
-            gap: 48,
-            alignItems: 'center',
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -76,10 +76,12 @@ export function Cta({ title, description, primary, secondary, eyebrow, benefits 
             >
               {title}
             </h2>
-            <p style={{ margin: '0 0 24px', color: 'var(--ink-invert-mute)', fontSize: 15, lineHeight: 1.55 }}>
-              {description}
-            </p>
-            <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+            {description && (
+              <p style={{ margin: '0 0 24px', color: 'var(--ink-invert-mute)', fontSize: 15, lineHeight: 1.55 }}>
+                {description}
+              </p>
+            )}
+            <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: description ? 0 : 10 }}>
               {isExternal(primary.href) ? (
                 <a href={primary.href} className="btn-accent">
                   {primary.label} <ArrowRight size={14} />
@@ -125,12 +127,6 @@ export function Cta({ title, description, primary, secondary, eyebrow, benefits 
           </div>
         </div>
       </div>
-
-      <style>{`
-        @media (max-width: 900px) {
-          .cta-inner { grid-template-columns: 1fr !important; padding: 36px 28px !important; }
-        }
-      `}</style>
     </section>
   );
 }

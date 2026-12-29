@@ -186,14 +186,19 @@ export interface SectionsData {
     guests: string;
     plans: Plan[];
     yearOff: number;
+    /** Подпись под кнопкой до запуска и после него (NEXT_PUBLIC_WAITLIST_MODE=0) */
     trial: string;
+    trialLive: string;
     solo: { text: string; links: [string, string][] };
     notes: string[];
   };
-  free: { title: string; lead: string; binders: Binder[]; ticker: string[] };
+  /** leadLive — подводка после запуска: «открываем по очереди» тогда уже неправда */
+  free: { title: string; lead: string; leadLive: string; binders: Binder[]; ticker: string[] };
   fair: {
     title: string;
+    /** До запуска — «пока открыт не всем»; после него эта фраза неправда, идёт leadLive */
     lead: string;
+    leadLive: string;
     now: { title: string; items: [string, string][] };
     soon: { title: string; items: [string, string][] };
     note: string;

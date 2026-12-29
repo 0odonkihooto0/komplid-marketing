@@ -1,3 +1,4 @@
+import { plural } from '../plural';
 import type { Plan } from './types';
 
 /**
@@ -21,6 +22,14 @@ export function monthly(plan: Plan, year: boolean, yearOff: number): number {
 /** «12 000» — рубли с разделителем разрядов */
 export function rub(amount: number): string {
   return Math.round(amount).toLocaleString('ru-RU');
+}
+
+/**
+ * «8 человек», «больше 50 человек» — подпись над ползунком. Ноль — крайнее деление:
+ * больше, чем `max`, предел старшего тарифа с лимитом (число берётся из данных, а не текстом).
+ */
+export function stopLabel(value: number, forms: readonly [string, string, string], max: number): string {
+  return value ? `${value} ${plural(value, forms)}` : `больше ${max} ${plural(max, forms)}`;
 }
 
 /** Деление ползунка, на котором стоит значение; нет такого — последнее («больше») */

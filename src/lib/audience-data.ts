@@ -10,6 +10,8 @@
  * Про функции действует правило §21: заявляем только поставленное, даже если
  * карточка тарифа в самом приложении обещает больше.
  */
+import { WAITLIST_MODE } from './waitlist';
+
 
 import { MODULES_LABEL } from './proof-data';
 
@@ -95,6 +97,8 @@ export interface Tariff {
   description: string;
   items: readonly string[];
   cta: string;
+  /** Тариф по счёту и договору: после запуска кнопка ведёт к контактам, а не в регистрацию */
+  byInvoice?: boolean;
   /** Выделенный тариф — рекомендуемый */
   featured?: boolean;
   /**
@@ -151,7 +155,7 @@ export const TARIFFS: readonly Tariff[] = [
       'Хранилище 1 ТБ',
       'Ассистент — 200 вопросов в месяц',
     ],
-    cta: 'Занять место в бете',
+    cta: WAITLIST_MODE ? 'Занять место в бете' : 'Выбрать «Команду»',
     featured: true,
   },
   {
@@ -174,6 +178,7 @@ export const TARIFFS: readonly Tariff[] = [
     ],
     soon: ['Прямая передача в ИСУП', 'API для интеграций'],
     cta: 'Обсудить условия',
+    byInvoice: true,
   },
 ];
 

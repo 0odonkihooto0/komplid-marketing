@@ -3,12 +3,15 @@
 import { useId, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { SECTIONS } from '@/lib/home/data';
-import { fitPlan, stopIndex } from '@/lib/home/price-model';
+import { fitPlan, stopIndex, stopLabel } from '@/lib/home/price-model';
 import type { Plan } from '@/lib/home/types';
-import { PlanCard, PlanTable, stopLabel } from './PriceParts';
+import { PlanCard, PlanTable } from './PriceParts';
 
 const P = SECTIONS.price;
 const fill = (index: number, length: number) => ({ '--fill': `${(index / (length - 1)) * 100}%` }) as CSSProperties;
+/** Пределы старшего тарифа с лимитом — для подписи крайнего деления «больше …» */
+const MAX_SEATS = Math.max(...P.plans.map((p) => p.seats));
+const MAX_OBJECTS = Math.max(...P.plans.map((p) => p.objects));
 
 /**
  * «Сколько стоит»: два ползунка подбирают тариф по лимитам приложения, ниже — все
@@ -55,12 +58,12 @@ export function PriceFinder() {
           <div className="cost-pick">
             <div>
               <label htmlFor={peopleId}>Сколько человек работает в системе</label>
-              <output htmlFor={peopleId}>{stopLabel(headcount, ['человек', 'человека', 'человек'], 'больше 50 человек')}</output>
+              <output htmlFor={peopleId}>{stopLabel(headcount, ['человек', 'человека', 'человек'], MAX_SEATS)}</output>
               <input id={peopleId} type="range" min={0} max={P.people.length - 1} step={1} value={people} style={fill(people, P.people.length)} onChange={(e) => setPeople(Number(e.target.value))} />
             </div>
             <div>
               <label htmlFor={objectsId}>Сколько объектов идёт одновременно</label>
-              <output htmlFor={objectsId}>{stopLabel(sites, ['объект', 'объекта', 'объектов'], 'больше 10 объектов')}</output>
+              <output htmlFor={objectsId}>{stopLabel(sites, ['объект', 'объекта', 'объектов'], MAX_OBJECTS)}</output>
               <input id={objectsId} type="range" min={0} max={P.objects.length - 1} step={1} value={objects} style={fill(objects, P.objects.length)} onChange={(e) => setObjects(Number(e.target.value))} />
             </div>
             <p className="cost-pick__note">{P.guests}</p>

@@ -3,7 +3,7 @@
 import { AppScreen } from '@/components/app-window/AppScreen';
 import { DESK, HOME_COPY } from '@/lib/home/data';
 import { screenAt, updatesAt } from '@/lib/home/record-model';
-import { primaryCtaHref } from '@/lib/waitlist';
+import { primaryCtaHref, signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 import { RecordWall } from './RecordWall';
 import { useRecordFlow } from './useRecordFlow';
 
@@ -30,13 +30,16 @@ export function RecordFlow() {
             <button type="button" className="rec__btn" onClick={flow.next}>
               {current?.button}
             </button>
-            <a href={primaryCtaHref('https://app.komplid.ru/signup')} className="rec__btn rec__btn--ghost" data-goal="cta_click" data-goal-source="record">
-              Ранний доступ
+            <a href={primaryCtaHref(signupHref('home'))} className="rec__btn rec__btn--ghost" data-goal="cta_click" data-goal-source="record">
+              {/* Короткая подпись, как в шапке; после запуска кнопка ведёт на регистрацию — и зовёт туда же */}
+              {WAITLIST_MODE ? 'Ранний доступ' : 'Попробовать'}
             </a>
           </div>
           <p className="rec__say" aria-live="polite">
             {current?.say}
           </p>
+          {/* Окна и цифры вымышлены — подпись «пример» рядом с каждым макетом (src/lib/home/data.ts, CLAUDE.md §21) */}
+          <p className="rec__note">{HOME_COPY.example}</p>
         </div>
 
         <div className="rec__stage" ref={flow.stage} data-nosnippet>

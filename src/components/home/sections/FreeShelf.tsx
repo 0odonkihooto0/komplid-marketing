@@ -1,21 +1,16 @@
 'use client';
 
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { SECTIONS } from '@/lib/home/data';
-import type { Binder } from '@/lib/home/types';
+import type { ShelfDoc } from '@/lib/home/shelf-search';
 import { plural } from '@/lib/plural';
-
-/** Документ открытой базы: адрес, обозначение («СП 48.13330.2019») и название */
-export interface ShelfDoc {
-  slug: string;
-  designation: string;
-  title: string;
-}
+import { WAITLIST_MODE } from '@/lib/waitlist';
+import { DocSearch } from './DocSearch';
 
 interface Props {
-  /** Все своды правил базы — поиск идёт по ним, а не по примеру из данных */
-  docs: readonly ShelfDoc[];
+  /** Ходовые своды правил — их карточка показывает без запроса; остальные ищет DocSearch */
+  popular: readonly ShelfDoc[];
   /** Настоящее число материалов в разделе: id папки → число */
   counts: Readonly<Record<string, number>>;
   /** Свежие статьи для папки «Статьи»: [заголовок, адрес] */
@@ -23,46 +18,13 @@ interface Props {
 }
 
 const F = SECTIONS.free;
-const SHOWN_DOCS = 5;
-
-function DocSearch({ binder, docs }: { binder: Binder; docs: readonly ShelfDoc[] }) {
-  const [query, setQuery] = useState('');
-  const found = useMemo(() => {
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    // Без запроса — ходовые своды правил из данных, а не первые по порядку реестра
-    if (words.length === 0) {
-      const bySlug = new Map(docs.map((d) => [d.slug, d]));
-      const popular = (binder.docs ?? []).flatMap(([slug]) => bySlug.get(slug) ?? []);
-      return (popular.length ? popular : docs).slice(0, SHOWN_DOCS);
-    }
-    return docs.filter((d) => words.every((w) => `${d.designation} ${d.title}`.toLowerCase().includes(w))).slice(0, SHOWN_DOCS);
-  }, [binder.docs, docs, query]);
-
-  return (
-    <>
-      <input type="search" value={query} placeholder={binder.search} aria-label="Поиск по сводам правил" onChange={(e) => setQuery(e.target.value)} />
-      <ul className="free-list">
-        {found.map((d) => (
-          <li key={d.slug}>
-            {/* Страницы сводов правил — статические файлы: обычная ссылка, без клиентского перехода */}
-            <a href={`/normativ/${d.slug}`}>
-              <small>{d.designation}</small>
-              {d.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {found.length === 0 && <p className="free-empty">Такого документа в базе нет. Проверьте номер или откройте всю базу.</p>}
-    </>
-  );
-}
 
 /**
  * «Этим можно пользоваться уже сегодня» — полка с папками открытых разделов сайта.
  * Заменила полосу счётчиков, «Что берём на себя» и «Свежие материалы». Все карточки
  * лежат в разметке (скрытые — с атрибутом hidden): ссылки на разделы нужны поисковику.
  */
-export function FreeShelf({ docs, counts, posts }: Props) {
+export function FreeShelf({ popular, counts, posts }: Props) {
   const [active, setActive] = useState(0);
 
   return (
@@ -70,7 +32,7 @@ export function FreeShelf({ docs, counts, posts }: Props) {
       <div className="hs__in free__in">
         <div>
           <h2 className="hs__title">{F.title}</h2>
-          <p className="hs__lead">{F.lead}</p>
+          <p className="hs__lead">{WAITLIST_MODE ? F.lead : F.leadLive}</p>
           <div className="free-shelf" role="group" aria-label="Открытые разделы сайта">
             {F.binders.map((b, i) => (
               <button
@@ -100,7 +62,7 @@ export function FreeShelf({ docs, counts, posts }: Props) {
                 </h3>
                 <p>{b.text}</p>
                 {b.search ? (
-                  <DocSearch binder={b} docs={docs} />
+                  <DocSearch binder={b} popular={popular} />
                 ) : (
                   <ul className="free-list free-list--plain">
                     {items.map(([title, href, note]) => (

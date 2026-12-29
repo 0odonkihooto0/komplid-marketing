@@ -30,7 +30,7 @@ describe('данные эталона дизайна', () => {
 
   it('заголовки и абзацы первых двух блоков стоят в эталоне теми же словами', () => {
     const html = read('design/landing-reference.html').replace(/&nbsp;/g, ' ');
-    for (const text of [HOME_COPY.title, HOME_COPY.lead, HOME_COPY.sit, HOME_COPY.back, HOME_COPY.recordTitle, HOME_COPY.recordLead]) {
+    for (const text of [HOME_COPY.title, HOME_COPY.lead, HOME_COPY.sit, HOME_COPY.back, HOME_COPY.recordTitle, HOME_COPY.recordLead, HOME_COPY.example]) {
       expect(html, text).toContain(text);
     }
   });

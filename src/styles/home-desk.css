@@ -503,6 +503,7 @@ button.desk__item:hover { transform: translateY(calc(var(--u) * -5)); }
 .rec__btn--ghost { background: none; color: var(--rec-ink); }
 .rec__btn--ghost:hover { background: var(--rec-ink); color: #fff; }
 .rec__say { max-width: 36ch; min-height: 4.6em; margin: 18px 0 0; font-weight: 500; line-height: 1.55; }
+.rec__note { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: oklch(0.36 0.04 60); }
 
 .rec__stage { position: relative; display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 0 46px; align-items: center; min-height: 620px; }
 .rec-form {
