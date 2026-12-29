@@ -1,7 +1,8 @@
-import { NORM_TICKER } from '@/lib/home-data';
+import { SECTIONS } from '@/lib/home/data';
 
 /**
- * Бегущая строка нормативов. Лента дублируется дважды и сдвигается на половину
+ * Бегущая строка нормативов: только своды правил, которые есть в открытой базе сайта
+ * (тест сверяет список с реестром). Лента дублируется дважды и сдвигается на половину
  * своей ширины — так шов не виден. При prefers-reduced-motion анимация
  * отключается в CSS, строка просто стоит.
  */
@@ -11,7 +12,7 @@ export function NormTicker() {
       <div className="ticker__track">
         {[0, 1].map((copy) => (
           <div className="ticker__group" key={copy}>
-            {NORM_TICKER.map((item) => (
+            {SECTIONS.free.ticker.map((item) => (
               <span key={item}>{item}</span>
             ))}
           </div>

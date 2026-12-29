@@ -5,7 +5,9 @@ import { WAITLIST_MODE } from '@/lib/waitlist';
 
 export const metadata: Metadata = {
   title: 'Регистрация в Комплид',
-  description: 'Ранний доступ к Комплид — ERP для строительных проектов.',
+  description: WAITLIST_MODE
+    ? 'Ранний доступ к Комплид — ERP для строительных проектов.'
+    : 'Регистрация в «Комплид» — системе управления строительством.',
   // Страница-переходник: в поиске ей делать нечего.
   robots: { index: false, follow: true },
 };

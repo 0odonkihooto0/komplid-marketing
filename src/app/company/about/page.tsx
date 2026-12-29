@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { BreadcrumbSchema } from '@/components/seo/BreadcrumbSchema';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { DEFAULT_AUTHOR, authorPath } from '@/lib/authors';
+import { WAITLIST_MODE } from '@/lib/waitlist';
 
 export const metadata: Metadata = {
   title: 'О компании Комплид — ERP для строительных проектов',
@@ -48,7 +49,7 @@ export default function AboutPage() {
           собой: АОСР создаётся из записи общего журнала, КС-2 — из сметы договора или подписанных
           актов, а сверка КС-2 с исполнительной документацией предупреждает о расхождении ещё до
           отправки заказчику. Данные вводятся один раз и не переписываются из документа в
-          документ. Сейчас приложение в закрытой бете.
+          документ.{WAITLIST_MODE && ' Сейчас приложение в закрытой бете.'}
         </p>
 
         <h2 className="mb-3 text-2xl font-semibold" style={{ color: 'var(--ink)' }}>

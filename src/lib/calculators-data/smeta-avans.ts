@@ -1,3 +1,4 @@
+import { PRODUCT_STATUS_NOTE } from '../waitlist';
 import type { CalculatorMeta } from './index';
 
 export const SMETA_AVANS: CalculatorMeta = {
@@ -98,7 +99,7 @@ export const SMETA_AVANS: CalculatorMeta = {
     {
       question: 'Как «Комплид» помогает с авансами?',
       answer:
-        'В «Комплид» платежи по договору — аванс, оплаты, гарантийное удержание — видны в карточке договора рядом с актами КС-2 и КС-3. Приложение сейчас в закрытой бете — оставьте заявку на ранний доступ.',
+        `В «Комплид» платежи по договору — аванс, оплаты, гарантийное удержание — видны в карточке договора рядом с актами КС-2 и КС-3. ${PRODUCT_STATUS_NOTE}`,
     },
   ],
 };

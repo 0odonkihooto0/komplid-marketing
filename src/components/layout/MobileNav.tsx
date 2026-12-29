@@ -11,7 +11,7 @@ import {
   SheetClose,
 } from '@/components/ui/sheet';
 
-import { NAV_LINKS } from './nav-links';
+import { MOBILE_LINKS } from './nav-links';
 import { company } from '@/lib/company';
 import { ThemeToggle } from './ThemeToggle';
 import { WAITLIST_MODE } from '@/lib/waitlist';
@@ -50,7 +50,7 @@ export function MobileNav() {
             marginTop: 16,
           }}
         >
-          {NAV_LINKS.map((link) => (
+          {MOBILE_LINKS.map((link) => (
             <SheetClose asChild key={link.href}>
               <Link
                 href={link.href}

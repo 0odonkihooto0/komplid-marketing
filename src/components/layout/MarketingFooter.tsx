@@ -32,9 +32,10 @@ export function MarketingFooter() {
           {/* Продукт */}
           <div className="foot-col">
             <h5>Продукт</h5>
-            <Link href="/#stages">Контур объекта</Link>
+            <Link href="/#stages">Этапы стройки</Link>
             <Link href="/#modules">Модули</Link>
-            <Link href="/#price">Тарифы</Link>
+            {/* Страница тарифов, а не якорь главной: якорь «Цены» стоит в шапке */}
+            <Link href="/pricing">Тарифы</Link>
             <Link href="/blog">Блог</Link>
             <Link href="/shablony">Шаблоны документов</Link>
             <Link href="/normativ">База СП (нормативы)</Link>
@@ -68,6 +69,10 @@ export function MarketingFooter() {
             <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
               Telegram · {TELEGRAM_HANDLE}
             </a>
+            {/* Единственные ссылки сайта на эти две страницы: без них они висят без входящих
+                и поисковик узнаёт о них только из карты. Не убирать. */}
+            <Link href="/company/about">О компании</Link>
+            <Link href="/company/contact">Контакты и реквизиты</Link>
             <p>Работаем онлайн по всей России&nbsp;· поддержка 10:00–19:00 МСК</p>
           </div>
         </div>

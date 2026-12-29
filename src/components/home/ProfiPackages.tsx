@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { PROFI_ROLES, PROFI_NOTE } from '@/lib/audience-data';
-import { primaryCtaHref } from '@/lib/waitlist';
+import { primaryCtaHref, signupHref, WAITLIST_MODE } from '@/lib/waitlist';
 import { CheckItem } from './CheckItem';
 
 /**
@@ -114,12 +114,12 @@ export function ProfiPackages() {
           </p>
           <div style={{ marginTop: 'auto', paddingTop: 18, display: 'grid', gap: 8 }}>
             <a
-              href={primaryCtaHref('https://app.komplid.ru/signup')}
+              href={primaryCtaHref(signupHref('pricing'))}
               className="btn-accent"
               data-goal="pricing_click"
               data-goal-plan={role.pack}
             >
-              Занять место в бете
+              {WAITLIST_MODE ? 'Занять место в бете' : 'Попробовать бесплатно'}
             </a>
             <Link href={role.href} className="btn-outline">
               Подробнее о пакете

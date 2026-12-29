@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect } from 'vitest';
 import {
   SITE_URL,
@@ -89,6 +91,35 @@ describe('разделы sitemap', () => {
   it('главная — с косой чертой, как в её canonical', async () => {
     const [home] = await getSitemapSection('osnovnoe');
     expect(home!.url).toBe(`${SITE_URL}/`);
+  });
+});
+
+/** Исходники шапки, подвала и меню — сквозная навигация сайта. */
+function layoutSources(): string {
+  const dir = path.join(process.cwd(), 'src', 'components', 'layout');
+  return fs
+    .readdirSync(dir)
+    .filter((name) => /\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+    .map((name) => fs.readFileSync(path.join(dir, name), 'utf8'))
+    .join('\n');
+}
+
+describe('входящие ссылки', () => {
+  it('каждая отдельная страница стоит в шапке, подвале или меню', async () => {
+    // 29.12.2026: на проде на «О компании» и «Контакты» не вела ни одна ссылка, на «Тарифы» —
+    // одна, со страницы генподрядчика. Поисковик узнаёт о такой странице только из sitemap
+    // и ставит её в конец очереди. Страницы разделов перечисляет их хаб, поэтому проверяются
+    // только отдельные страницы.
+    const layout = layoutSources();
+    for (const entry of await getSitemapSection('osnovnoe')) {
+      const page = entry.url.slice(SITE_URL.length);
+      // Главная — это логотип; на автора ведут его статьи, адрес собирает authorPath()
+      if (page === '/' || page.startsWith('/avtor/')) continue;
+      // Адрес вставляется в выражение буквально: точка или плюс в пути не должны стать шаблоном
+      const escaped = page.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const link = new RegExp(`["'\`]${escaped}["'\`#?]`);
+      expect(link.test(layout), `${page} нет в шапке и подвале — добавьте ссылку в src/components/layout`).toBe(true);
+    }
   });
 });
 

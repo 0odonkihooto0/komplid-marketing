@@ -1,3 +1,4 @@
+import { PRODUCT_STATUS_NOTE } from '../waitlist';
 import type { CalculatorMeta } from './index';
 
 export const KS2_NDSFREE: CalculatorMeta = {
@@ -86,7 +87,7 @@ export const KS2_NDSFREE: CalculatorMeta = {
     {
       question: 'Как «Комплид» помогает с КС-2?',
       answer:
-        'В «Комплид» акт КС-2 заполняется из сметы договора или из подписанных актов скрытых работ за период, справка КС-3 создаётся из КС-2. Приложение сейчас в закрытой бете — оставьте заявку на ранний доступ.',
+        `В «Комплид» акт КС-2 заполняется из сметы договора или из подписанных актов скрытых работ за период, справка КС-3 создаётся из КС-2. ${PRODUCT_STATUS_NOTE}`,
     },
   ],
 };

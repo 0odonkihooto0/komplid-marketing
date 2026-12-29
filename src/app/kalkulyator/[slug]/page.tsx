@@ -31,7 +31,7 @@ import { SnegCalculator } from '@/components/calculators/SnegCalculator';
 import { VeterCalculator } from '@/components/calculators/VeterCalculator';
 import { PandusCalculator } from '@/components/calculators/PandusCalculator';
 import { LestnitsaCalculator } from '@/components/calculators/LestnitsaCalculator';
-import { primaryCtaHref, primaryCtaLabel } from '@/lib/waitlist';
+import { primaryCtaHref, primaryCtaLabel, WAITLIST_MODE } from '@/lib/waitlist';
 import { WaitlistSection } from '@/components/blocks/WaitlistSection';
 import { DocHubLinks } from '@/components/blocks/DocHubLinks';
 import { seoTitle, seoDescription } from '@/lib/seo';
@@ -180,18 +180,21 @@ export default async function CalcPage({ params }: Props) {
         items={calc.faq}
       />
 
-      <Cta
-        eyebrow="Комплид · Ранний доступ"
-        title="Упростите работу — попробуйте Комплид"
-        description="Автоматические КС-2, КС-3, расчёт аванса и сроков прямо в системе управления проектом."
-        primary={{
-          label: primaryCtaLabel('Попробовать бесплатно'),
-          href: primaryCtaHref(
-            'https://app.komplid.ru/signup?utm_source=landing&utm_medium=organic&utm_campaign=calculator',
-          ),
-        }}
-        secondary={{ label: 'Изучить ИД-Мастер', href: '/pto' }}
-      />
+      {/* До запуска внизу один призыв — форма раннего доступа; этот блок встанет вместо неё */}
+      {!WAITLIST_MODE && (
+        <Cta
+          eyebrow="Пробный период 14 дней без карты"
+          title="Упростите работу — попробуйте Комплид"
+          description="Автоматические КС-2, КС-3, расчёт аванса и сроков прямо в системе управления проектом."
+          primary={{
+            label: primaryCtaLabel('Попробовать бесплатно'),
+            href: primaryCtaHref(
+              'https://app.komplid.ru/signup?utm_source=landing&utm_medium=organic&utm_campaign=calculator',
+            ),
+          }}
+          secondary={{ label: 'Изучить ИД-Мастер', href: '/pto' }}
+        />
+      )}
 
       <DocHubLinks path={`/kalkulyator/${slug}`} />
 

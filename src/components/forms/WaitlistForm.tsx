@@ -101,9 +101,11 @@ export function WaitlistForm({
             <p className="font-semibold" style={{ color: 'var(--ink)' }}>
               Вы в списке раннего доступа
             </p>
+            {/* Рассылку не обещаем: форма берёт только согласие на обработку ПДн, а реклама
+                письмом требует отдельного согласия (ст. 18 ФЗ «О рекламе»). Форма главной
+                говорит то же: «Без спама и рассылок» (BetaAccessForm, эталон дизайна). */}
             <p className="mt-1 text-sm" style={{ color: 'var(--ink-soft)' }}>
-              Напишем на {email}, когда откроем регистрацию. Пока продукт готовится, будем
-              присылать разборы нормативки и новые шаблоны — не чаще раза в неделю.
+              Напишем на {email}, когда откроем регистрацию.
             </p>
           </div>
         </div>
@@ -118,9 +120,10 @@ export function WaitlistForm({
       className="rounded-xl p-6"
       style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}
     >
-      <h2 className="mb-1 font-semibold" style={{ color: 'var(--ink)', fontSize: '15px' }}>
+      {/* Не заголовок: у блока раннего доступа он уже есть, второй h2 подряд дублировал его */}
+      <p className="mb-1 font-semibold" style={{ color: 'var(--ink)', fontSize: '15px' }}>
         {title}
-      </h2>
+      </p>
       <p className="mb-5 text-sm" style={{ color: 'var(--ink-mute)' }}>
         {description}
       </p>

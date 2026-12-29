@@ -101,6 +101,13 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
         ],
       },
+      {
+        // Шрифты страниц сводов правил (docs/fonts.md). Next отдаёт public/ с max-age=0,
+        // и шрифт перепроверялся бы на каждом заходе. Месяц, а не «навсегда»: имена файлов
+        // постоянные (они вписаны в 349 страниц), так что обновлённый файл должен дойти.
+        source: '/fonts/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
+      },
     ];
   },
   images: {
